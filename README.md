@@ -1,19 +1,19 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only -->
-# KAPA 열린 학습 허브
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+# kapanet 열린 학습 허브
 
-[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pacappkor/pacappkor.github.io/traffic/.traffic/badge-views.json)](https://github.com/pacappkor/pacappkor.github.io)
-[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pacappkor/pacappkor.github.io/traffic/.traffic/badge-clones.json)](https://github.com/pacappkor/pacappkor.github.io)
+[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapanet.github.io/traffic/.traffic/badge-views.json)](https://github.com/kapanet/kapanet.github.io)
+[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapanet.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet/kapanet.github.io)
 
-감정평가사 시험 공개 학습 자료와 도구를 소개하는 `pacappkor` 조직 허브의 **로컬 초안**입니다.
-MkDocs Material로 정적 사이트를 생성합니다. 예정 주소는 <https://pacappkor.github.io/>입니다.
+감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet` 조직 허브의 **로컬 초안**입니다.
+MkDocs Material로 정적 사이트를 생성합니다. 예정 주소는 <https://kapanet.github.io/>입니다.
 원격 저장소 생성·업로드·배포는 이 초안 작업에 포함되지 않습니다.
 배지와 이 저장소를 가리키는 링크는 공개 저장소 준비 및 첫 집계 전에는 동작하지 않을 수 있습니다.
 
 ## 내용
 
-- [시작하기](docs/index.md): 다섯 공개 저장소, MCP·Skills 사이트, 공개 시장 데이터셋
+- [시작하기](docs/index.md): 공개 저장소 7개, 에이전트 도구 가이드, 공개 데이터셋 3개
 - [자료와 이용 안내](docs/resources.md): 출처·안전 경계·재이용 조건
-- [보안 정책](SECURITY.md) · [이용 조건](NOTICE.md) · [GPL-3.0-only](LICENSE)
+- [보안 정책](SECURITY.md) · [이용 조건](NOTICE.md) · [AGPL-3.0-only](LICENSE)
 
 1차·2차 학습 사이트는 **준비 중**으로 표시합니다. 소개 변경 시 해당 저장소 README를 확인하고,
 원문에 없는 기능·공식 정답·법률 검증을 주장하지 마세요.
