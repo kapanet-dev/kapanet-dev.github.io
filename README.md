@@ -23,26 +23,116 @@ MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <htt
 
 ## 로컬 빌드
 
-Python 3.12와 uv를 준비한 뒤 저장소 루트에서 실행하세요. 전역 Python에 설치하지 않습니다.
+### 도구 준비
 
-```sh
-uv venv --python 3.12 .venv
+Windows PowerShell (설치했다면 새 터미널을 여세요):
+
+```powershell
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { winget install --exact --id Git.Git --source winget --accept-package-agreements --accept-source-agreements }
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) { winget install --exact --id astral-sh.uv --source winget --accept-package-agreements --accept-source-agreements }
 ```
+
+macOS (Homebrew가 없으면 [공식 설치 안내](https://brew.sh/)를 먼저 따르세요):
+
+```bash
+brew install git uv
+```
+
+Ubuntu·Debian (sudo가 물으면 로그인 암호 입력):
+
+```bash
+sudo apt-get update && sudo apt-get install -y git curl
+if ! command -v uv >/dev/null; then (set -e; d=$(mktemp -d); curl -fsSL https://astral.sh/uv/install.sh -o "$d/install.sh"; sh "$d/install.sh"); fi
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### 전용 복제본 열기
+
+아래부터 같은 터미널을 사용하세요. 이미 복제했다면 기존 파일을 그대로 사용합니다. 다른 저장소이면 중단하세요.
 
 Windows PowerShell:
 
 ```powershell
-uv pip install --python .venv/Scripts/python.exe -r requirements-docs.txt
-.venv/Scripts/python.exe -m mkdocs build --strict
-.venv/Scripts/python.exe -m mkdocs serve
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapanet-dev.github.io'
+$url = 'https://github.com/kapanet-dev/kapanet-dev.github.io.git'
+if (-not (Test-Path -LiteralPath $repo)) { git clone --depth 1 $url $repo }
+if ((git -C $repo remote get-url origin) -ne $url) { throw 'Unexpected checkout' }
+Set-Location -LiteralPath $repo
 ```
 
-Linux/macOS:
+macOS·Linux (bash/zsh):
 
-```sh
+```bash
+repo="$HOME/KAPA-local/kapanet-dev.github.io"
+url='https://github.com/kapanet-dev/kapanet-dev.github.io.git'
+mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "$repo"; } && test "$(git -C "$repo" remote get-url origin)" = "$url" && cd "$repo"
+```
+
+### 사이트 만들기
+
+uv가 Python 3.12를 준비합니다. 전역 환경은 바꾸지 않습니다. 이미 만든 전용 가상환경은 재사용합니다.
+
+Windows PowerShell:
+
+```powershell
+if (-not (Test-Path .venv/Scripts/python.exe)) { uv venv --python 3.12 .venv }
+uv pip install --python .venv/Scripts/python.exe -r requirements-docs.txt
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+test -x .venv/bin/python || uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-docs.txt
-.venv/bin/python -m mkdocs build --strict
+```
+
+엄격 빌드가 성공하면 `site/index.html`이 표시됩니다.
+
+Windows PowerShell:
+
+```powershell
+./.venv/Scripts/python.exe -m mkdocs build --strict
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+Get-Item site/index.html
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+.venv/bin/python -m mkdocs build --strict && ls site/index.html
+```
+
+미리보기는 http://127.0.0.1:8000/ 에서 확인하고 Ctrl+C로 종료합니다.
+
+Windows PowerShell:
+
+```powershell
+./.venv/Scripts/python.exe -m mkdocs serve
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
 .venv/bin/python -m mkdocs serve
+```
+
+### 사용 중지
+
+도구를 닫고 아래를 실행하면 이 안내 전용 복제본이 `.saved`로 이동합니다. 원고·생성물은 보존합니다. 백업 이름이 이미 있으면 덮어쓰지 않습니다. 완전히 제거하려면 보존할 변경이 없는지 확인한 뒤 파일 관리자에서 이 `.saved` 폴더만 휴지통으로 옮기세요. 공유 도구는 제거하지 않습니다.
+
+Windows PowerShell:
+
+```powershell
+Set-Location $env:USERPROFILE
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapanet-dev.github.io'
+if ((Test-Path -LiteralPath $repo) -and -not (Test-Path -LiteralPath "$repo.saved")) { Move-Item -LiteralPath $repo -Destination "$repo.saved" }
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+cd "$HOME" && repo="$HOME/KAPA-local/kapanet-dev.github.io"
+if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 ```
 
 `site/`는 생성물이며 커밋하지 않습니다. 빌드에 필요한 패키지와 버전은
