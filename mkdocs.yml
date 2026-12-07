@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-site_name: kapanet 열린 학습
-site_description: 감정평가사 시험 학습 자료와 도구를 연결하는 kapanet 프로젝트 안내
-site_url: https://kapanet.github.io/
-repo_url: https://github.com/kapanet/kapanet.github.io
-repo_name: kapanet/kapanet.github.io
+site_name: kapanet-dev 열린 학습
+site_description: 감정평가사 시험 학습 자료와 도구를 연결하는 kapanet-dev 프로젝트 안내
+site_url: https://kapanet-dev.github.io/
+repo_url: https://github.com/kapanet-dev/kapanet-dev.github.io
+repo_name: kapanet-dev/kapanet-dev.github.io
 strict: true
 theme:
   name: material

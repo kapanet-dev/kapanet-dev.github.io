@@ -1,12 +1,11 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# kapanet 열린 학습 허브
+# kapanet-dev 열린 학습 허브
 
-[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapanet.github.io/traffic/.traffic/badge-views.json)](https://github.com/kapanet/kapanet.github.io)
-[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapanet.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet/kapanet.github.io)
+[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
+[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 
-감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet` 조직 허브의 **로컬 초안**입니다.
-MkDocs Material로 정적 사이트를 생성합니다. 예정 주소는 <https://kapanet.github.io/>입니다.
-원격 저장소 생성·업로드·배포는 이 초안 작업에 포함되지 않습니다.
+감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다.
+MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
 배지와 이 저장소를 가리키는 링크는 공개 저장소 준비 및 첫 집계 전에는 동작하지 않을 수 있습니다.
 
 ## 내용
