@@ -6,11 +6,14 @@
 
 감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다.
 MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
-배지와 이 저장소를 가리키는 링크는 공개 저장소 준비 및 첫 집계 전에는 동작하지 않을 수 있습니다.
+
+- **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_edu_1)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_edu_1/tree/main/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_edu_2)에는 문제만 있고 정답·해설은 없습니다.
+- **실무자** — [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 업무를 고른 뒤, [거래사례](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md) 선정이나 [시점수정](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 필요한 자료를 확인하세요. 기출·법령 자료를 로컬 도구에 연결하려면 kapa_mcp의 [한국어 설치 안내](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)를 따르세요.
+- **에이전트 설정** — 새 컴퓨터에서는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 운영체제별 준비 절차와 공통 스킬을 확인하세요. 추가 도구는 [도구 목록에서 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)하고, 감정평가 자료는 [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)로 연결하세요.
 
 ## 내용
 
-- [시작하기](docs/index.md): 공개 저장소 7개, 에이전트 도구 가이드, 공개 데이터셋 3개
+- [시작하기](docs/index.md): 대상별 시작 경로, 프로젝트 목록, 공개 시장 데이터
 - [자료와 이용 안내](docs/resources.md): 출처·안전 경계·재이용 조건
 - [보안 정책](SECURITY.md) · [이용 조건](NOTICE.md) · [AGPL-3.0-only](LICENSE)
 
@@ -42,8 +45,8 @@ uv pip install --python .venv/bin/python -r requirements-docs.txt
 .venv/bin/python -m mkdocs serve
 ```
 
-`site/`는 생성물이며 커밋하지 않습니다. 문서 의존성은 MCP 사이트와 같은
-`mkdocs==1.6.1`, `mkdocs-material==9.7.0`입니다. 전이 의존성 전체를 고정한 lockfile은 아닙니다.
+`site/`는 생성물이며 커밋하지 않습니다. 빌드에 필요한 패키지와 버전은
+`requirements-docs.txt`에서 확인하세요. 전이 의존성 전체를 고정한 lockfile은 아닙니다.
 
 ## 검증과 배포 정의
 

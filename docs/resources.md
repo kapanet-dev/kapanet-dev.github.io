@@ -14,22 +14,22 @@
 
 ## 라이선스와 출처
 
-허브 고유 문서·설정은 **AGPL-3.0-only**입니다.
-[LICENSE](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/LICENSE)와
-[NOTICE](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/NOTICE.md)를 참고하세요.
+**이용 조건**
 
-연결된 자료에는 각 저장소·데이터셋과 원자료의 이용조건이 적용됩니다.
-특히 시험 자료의 연도별 이용조건은
-[1차 NOTICE](https://github.com/kapanet-dev/kapa_edu_1/blob/main/NOTICE.md)와
-[2차 NOTICE](https://github.com/kapanet-dev/kapa_edu_2/blob/main/NOTICE.md)를 확인하세요.
-공개 저장소라는 사실이나 출처표시만으로 별도의 재이용 권한이 생기지 않습니다.
+| 자료 | 재이용 전에 확인할 사항 |
+| --- | --- |
+| 공통 워크플로 | [.github의 LICENSE](https://github.com/kapanet-dev/.github/blob/main/LICENSE)는 GPL-3.0-only입니다. |
+| 자체 코드·문서 | 허브 고유 문서·설정에는 [AGPL-3.0-only](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/LICENSE)가 적용됩니다. 적용 범위는 [허브 NOTICE](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/NOTICE.md)와 각 저장소의 고지([스킬](https://github.com/kapanet-dev/kapa_skills/blob/main/NOTICE.md) · [지식 자료](https://github.com/kapanet-dev/kapa_knowledge/blob/main/NOTICE.md) · [MCP](https://github.com/kapanet-dev/kapa_mcp/blob/main/NOTICE))를 확인하세요. |
+| 시험 원자료 | 해당 회차의 출처와 이용조건을 확인하세요. 1차: [NOTICE](https://github.com/kapanet-dev/kapa_edu_1/blob/main/NOTICE.md) · [SOURCES](https://github.com/kapanet-dev/kapa_edu_1/blob/main/docs/SOURCES.md), 2차: [NOTICE](https://github.com/kapanet-dev/kapa_edu_2/blob/main/NOTICE.md) · [SOURCES](https://github.com/kapanet-dev/kapa_edu_2/blob/main/docs/SOURCES.md). |
+| 외부 도구·시장 데이터 | [도구 목록](https://github.com/kapanet-dev/agent-kit/tree/main/tools)에 소개된 도구는 각 도구의 라이선스를 따릅니다. [공개 시장 데이터](https://huggingface.co/pacappkor)는 각 데이터셋 카드에서 제공기관과 이용조건을 확인하고 재이용 시 출처를 표기하세요. |
+
+코드 라이선스는 시험지·법령·시장 데이터 등 원자료에 대한 새로운 이용허락이 아닙니다.
 
 ## 오류 수정과 보안 신고
 
-일반적인 설명·링크 오류는 해당 저장소의 기여 절차에 따라 알려 주세요.
-민감한 정보나 취약점 상세는 공개 이슈·PR에 올리지 마세요.
-허브 취약점은 [보안 정책](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/SECURITY.md)의
-비공개 신고 절차를 따릅니다. 비공개 신고가 제공되지 않으면 상세 내용을 공개하지 말고
-관리자에게 기능 활성화를 요청하세요.
+- **설명·링크 오류 (공개)** — [허브 Issues](https://github.com/kapanet-dev/kapanet-dev.github.io/issues)에 해당 페이지 주소, 잘못된 문구나 링크, 기대한 내용과 확인 근거를 적어 주세요. 기출 전사 오류는 해당 시험 저장소에 과목·회차·문항 번호를 함께 알려 주세요.
+- **취약점 (비공개)** — 공개 이슈나 PR 대신 [허브의 비공개 신고 안내](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/SECURITY.md)를 따르세요. 신고 기능이 보이지 않으면 상세 내용을 공개하지 말고 관리자에게 기능 활성화만 요청하세요.
 
-실제 자격증명·개인 경로·운영 데이터는 제출하지 마세요.
+어느 경로에서도 실제 자격증명·개인 경로·운영 데이터를 보내지 마세요.
+
+**English:** Check the notice for the material you plan to reuse; code licenses do not cover third-party sources. Use Issues for corrections and the private security channel for vulnerabilities.
