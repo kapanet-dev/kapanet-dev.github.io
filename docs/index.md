@@ -9,10 +9,9 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 어디서 시작할까요?
 
-- **기출문제를 찾는다면** — 아래 1차·2차 저장소에서 자료와 출처를 확인하세요. 두 학습 사이트는 **준비 중**입니다.
-- **실무기준·관계법령을 읽는다면** — [KAPA Skills 사이트](https://kapanet-dev.github.io/kapa_skills/)에서 시작하세요.
-- **로컬 도구를 연결한다면** — [KAPA MCP 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)를 확인하세요. 공개 서버가 아니라 로컬 전용 도구입니다.
-- **공개 시장 데이터를 찾는다면** — [Hugging Face 데이터셋](https://huggingface.co/datasets/pacappkor/kapa-market-data)의 설명과 이용조건을 확인하세요.
+- **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_edu_1)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_edu_1/tree/main/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_edu_2)에는 문제만 있고 정답·해설은 없습니다.
+- **실무자** — [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 업무를 고른 뒤, [거래사례](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md) 선정이나 [시점수정](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 필요한 자료를 확인하세요. 기출·법령 자료를 로컬 도구에 연결하려면 kapa_mcp의 [한국어 설치 안내](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)를 따르세요.
+- **에이전트 설정** — 새 컴퓨터에서는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 운영체제별 준비 절차와 공통 스킬을 확인하세요. 추가 도구는 [도구 목록에서 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)하고, 감정평가 자료는 [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)로 연결하세요.
 
 ## 프로젝트 둘러보기
 
@@ -26,7 +25,8 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 | [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp) | 저장된 문항·지식·원문 조회와 격리된 조판을 연결하는 로컬 전용 MCP 어댑터입니다. | [설치 안내](https://kapanet-dev.github.io/kapa_mcp/) |
 | [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime) | 공공데이터 수집·정규화·데이터 릴리스·업무 상태 런타임입니다. 코드는 공개하며 운영 데이터와 자격증명은 저장소 밖에 둡니다. | 저장소 README 참고 |
 | [kapa_knowledge](https://github.com/kapanet-dev/kapa_knowledge) | 감정평가 관련 지식 자료와 출처를 정리합니다. | 저장소 README 참고 |
-| [.github](https://github.com/kapanet-dev/.github) | 공통 설정과 재사용 워크플로를 관리합니다. | [에이전트 도구 가이드](https://github.com/kapanet-dev/.github/tree/main/agent-tools) |
+| [.github](https://github.com/kapanet-dev/.github) | 공통 설정과 재사용 워크플로를 관리합니다. | 저장소 README 참고 |
+| [agent-kit](https://github.com/kapanet-dev/agent-kit) | 새 컴퓨터 설정 키트와 공통 에이전트 스킬을 제공합니다. | [도구 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools) |
 
 ## 공개 시장 데이터
 
@@ -46,3 +46,5 @@ MCP 설치 안내의 현재 설치 대상이라고 해석하지 마세요.
 [자료와 이용 안내](resources.md)에서 원문 확인, 재이용 조건과 보안 신고 경로를 확인하세요.
 
 [GitHub 계정 둘러보기](https://github.com/kapanet-dev)
+
+**English:** Start with the exam repositories for past papers, the practitioner guide for appraisal work, or agent-kit to set up a new machine. KAPA MCP connects appraisal materials locally.
