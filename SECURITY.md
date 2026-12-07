@@ -4,7 +4,7 @@
 ## 취약점은 비공개로 신고하세요
 
 이 저장소의 GitHub 비공개 취약점 신고 기능을 사용하세요.
-[Report a vulnerability](https://github.com/kapanet/kapanet.github.io/security/advisories/new)
+[Report a vulnerability](https://github.com/kapanet-dev/kapanet-dev.github.io/security/advisories/new)
 
 기능이 제공되지 않으면 취약점 상세를 공개 이슈나 PR에 쓰지 말고,
 관리자에게 비공개 신고 기능 활성화를 요청하세요.
