@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # kapanet-dev 열린 학습 허브
 
+> **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
+>
+> *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
+
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 
@@ -153,5 +157,3 @@ PR에서는 배포용 artifact를 업로드하거나 배포하지 않습니다. 
 4. 비공개 취약점 신고를 활성화하고 `.github/CODEOWNERS` 소유자 접근 권한을 확인합니다.
 5. 중앙 트래픽 집계에 필요한 `TRAFFIC_TOKEN` secret을 관리자가 설정합니다. 매일 실행되는 caller가 기본 브랜치와 동기화된 traffic 브랜치에 집계합니다. secret 값은 파일에 넣지 않습니다.
 6. 실제 배포·외부 링크·배지 동작은 공개 후 따로 확인합니다. 로컬 빌드는 이를 보증하지 않습니다.
-
-이 허브는 비공식 자료입니다. 법적 정확성·공식 정답을 보증하지 않습니다.
