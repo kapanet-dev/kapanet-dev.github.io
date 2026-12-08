@@ -30,9 +30,9 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 공개 시장 데이터
 
-- [pacappkor/kapa-market-data](https://huggingface.co/datasets/pacappkor/kapa-market-data) — 출처: 국토교통부·공공데이터포털.
-- [pacappkor/kapa-market-stats](https://huggingface.co/datasets/pacappkor/kapa-market-stats) — 출처: 국토교통부·공공데이터포털.
-- [pacappkor/rone-stats](https://huggingface.co/datasets/pacappkor/rone-stats) — 출처: 한국부동산원 R-ONE.
+- [kapanet-dev/kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) — 출처: 국토교통부·공공데이터포털.
+- [kapanet-dev/kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) — 출처: 국토교통부·공공데이터포털.
+- [kapanet-dev/rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) — 출처: 한국부동산원 R-ONE.
 
 공개 코드의 라이선스가 원자료의 이용조건을 대체하지 않습니다.
 
