@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 # kapanet-dev 열린 학습
 
+> **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
+>
+> *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
+
 **함께 만드는 열린 학습 도구와 자료.**
 
 KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구를 연결합니다.
@@ -41,8 +45,7 @@ MCP 설치 안내의 현재 설치 대상이라고 해석하지 마세요.
 
 ## 이용 전에
 
-이 프로젝트는 Q-Net 공식 서비스가 아닙니다. 전사·변환 오류가 있을 수 있으며,
-2차 공식 정답이나 법률 검증을 제공한다고 주장하지 않습니다.
+전사·변환 오류가 있을 수 있으며, 2차 공식 정답이나 법률 검증을 제공한다고 주장하지 않습니다.
 [자료와 이용 안내](resources.md)에서 원문 확인, 재이용 조건과 보안 신고 경로를 확인하세요.
 
 [GitHub 계정 둘러보기](https://github.com/kapanet-dev)
