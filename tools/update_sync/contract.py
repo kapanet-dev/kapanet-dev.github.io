@@ -70,7 +70,7 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
                 f"https://github.com/kapanet-dev/kapa_mcp/releases/download/{producer['tag']}/{name}", 'invalid asset mapping')
         path = Path(assets) / name
         require(not path.is_symlink() and path.is_file(), 'missing regular asset')
-        require(type(asset['size']) is int and path.stat().st_size == asset['size'] > 0, 'asset length')
+        require(type(asset['size']) is int and path.stat().st_size == asset['size'] and asset['size'] > 0, 'asset length')
         digest = hashlib.sha256()
         with path.open('rb') as stream:
             for chunk in iter(lambda: stream.read(65536), b''):
@@ -84,6 +84,7 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
     require(type(rows) is dict and rows and set(reports) == set(rows), 'missing or extra host result')
     result = []
     for row, expected in sorted(rows.items()):
+        require(type(row) is str and row.strip(), 'empty row ID')
         fields(expected, 'host evidence_sha256')
         host = expected['host']
         fields(host, 'os arch python client client_version')
@@ -134,5 +135,5 @@ def validate_manifest(m, *, tag, payload_digest, evidence_digest, verified_rows)
     require(m['evidence_sha256'] == evidence_digest, 'manifest evidence digest')
     require(m['rows'] == verified_rows, 'manifest verified rows')
     w = m['withdrawn_sequences']
-    require(type(w) is list and all(type(i) is int and 0 < i < seq for i in w)
+    require(type(w) is list and all(type(i) is int and 0 < i and i < seq for i in w)
             and len(set(w)) == len(w), 'invalid withdrawn sequences')
