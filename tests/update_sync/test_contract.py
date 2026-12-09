@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/update_sync'))
-from contract import Invalid, sha, verify
+from contract import Invalid, sha, verify, validate_manifest
 
 
 def raw(o):
@@ -30,14 +30,14 @@ class ContractTests(unittest.TestCase):
         self.p = dict(schema=1, tag='v1.0.0', pins=pins, knowledge_skills='a'*40, assets=files, capabilities=['read_question'])
         producer = dict(repository='kapanet-dev/kapa_mcp', workflow='.github/workflows/candidate-stage.yml', tag='v1.0.0', commit='b'*40, run=1, attempt=2)
         host = dict(os='windows', arch='amd64', python='3.12', client='fixture', client_version='1')
-        self.e = dict(schema=1, row='win', producer=producer.copy(), host=host, baseline_sha256='c'*64, payload_sha256=sha(raw(self.p)), installed=pins.copy(), assets={n:f['sha256'] for n,f in files.items()}, knowledge_skills='a'*40, capabilities=['read_question'], checks=dict.fromkeys('initialize question activate rollback interrupted_recovery'.split(), True))
+        self.e = dict(schema=1, row='win', producer=producer.copy(), host=host.copy(), baseline_sha256='c'*64, payload_sha256=sha(raw(self.p)), installed=pins.copy(), assets={n:f['sha256'] for n,f in files.items()}, knowledge_skills='a'*40, capabilities=['read_question'], checks=dict.fromkeys('initialize question activate rollback interrupted_recovery'.split(), True))
         self.t = dict(schema=1, producer=producer, baseline_sha256='c'*64, rows={'win':dict(host=host, evidence_sha256=sha(raw(self.e)))})
 
     def check(self):
-        return verify(raw(self.p), self.root, {'win':raw(self.e)}, self.t)
+        return verify(raw(self.p), self.root, {'win':raw(self.e)}, self.t, sequence=2, withdrawn_sequences=[1])
 
     def test_accept(self):
-        self.assertEqual(self.check()[0]['payload_sha256'], sha(raw(self.p)))
+        self.assertEqual(self.check()['rows'][0]['payload_sha256'], sha(raw(self.p)))
 
     def test_changed_file(self):
         f = self.root/'wheel.fixture'
@@ -69,3 +69,11 @@ class ContractTests(unittest.TestCase):
         self.e['checks']['interrupted_recovery'] = False
         self.t['rows']['win']['evidence_sha256'] = sha(raw(self.e))
         with self.assertRaisesRegex(Invalid,'incomplete'): self.check()
+
+    def test_manifest(self):
+        m = self.check()
+        self.assertEqual(m['evidence_sha256'], sha(json.dumps({'win':sha(raw(self.e))}, separators=(',', ':')).encode()))
+        self.assertEqual((m['sequence'], m['withdrawn_sequences']), (2, [1]))
+        schema = json.loads((Path(__file__).resolve().parents[2] / 'tools/update_sync/v1.schema.json').read_bytes())
+        self.assertIn({'$ref':'#/$defs/manifest'}, schema['oneOf'])
+        self.assertEqual(set(m), set(schema['$defs']['manifest']['required']))

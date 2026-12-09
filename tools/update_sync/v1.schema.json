@@ -10,6 +10,9 @@
     },
     {
       "$ref": "#/$defs/trust"
+    },
+    {
+      "$ref": "#/$defs/manifest"
     }
   ],
   "$defs": {
@@ -399,6 +402,114 @@
         "baseline_sha256",
         "producer",
         "rows"
+      ],
+      "additionalProperties": false
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "payload_url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/kapanet-dev/kapa_mcp/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/payload\\.json$"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "row": {
+                "type": "string",
+                "minLength": 1
+              },
+              "host": {
+                "type": "object",
+                "properties": {
+                  "os": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "arch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "python": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "client": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "client_version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "os",
+                  "arch",
+                  "python",
+                  "client",
+                  "client_version"
+                ],
+                "additionalProperties": false
+              },
+              "payload_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "evidence_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "row",
+              "host",
+              "payload_sha256",
+              "evidence_sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "notes_url": {
+          "type": "string",
+          "pattern": "^https://kapanet-dev\\.github\\.io/updates/sets/[1-9][0-9]*/$"
+        },
+        "withdrawn_sequences": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "sequence",
+        "payload_url",
+        "payload_sha256",
+        "evidence_sha256",
+        "rows",
+        "notes_url",
+        "withdrawn_sequences"
       ],
       "additionalProperties": false
     }

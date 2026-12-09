@@ -35,8 +35,8 @@ def matches(value, pattern):
     return type(value) is str and re.fullmatch(pattern, value, re.ASCII) is not None
 
 
-def verify(payload_bytes, assets, reports, trust):
-    """Return compat rows, or fail closed. Never read a trust file from the candidate.
+def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequences=()):
+    """Produce the validated compatibility manifest, or fail closed. Never read a trust file from the candidate.
 
     reports maps row IDs to raw CI result bytes. trust contains authenticated
     success-job artifact digests, not values copied from the uploaded reports.
@@ -102,4 +102,37 @@ def verify(payload_bytes, assets, reports, trust):
         fields(checks, 'initialize question activate rollback interrupted_recovery')
         require(all(v is True for v in checks.values()), 'host checks incomplete')
         result.append({'row': row, 'host': host, 'evidence_sha256': sha(raw), 'payload_sha256': sha(payload_bytes)})
-    return result
+    # Hash a reproducible evidence index: sorted rows, compact canonical JSON.
+    evidence_index = {r['row']: r['evidence_sha256'] for r in result}
+    evidence_digest = sha(json.dumps(evidence_index, sort_keys=True, separators=(',', ':'),
+                                     ensure_ascii=True).encode('ascii'))
+    manifest = dict(schema=1, sequence=sequence, payload_url=payload_url(producer['tag']),
+                    payload_sha256=sha(payload_bytes), evidence_sha256=evidence_digest, rows=result,
+                    notes_url=notes_url(sequence), withdrawn_sequences=list(withdrawn_sequences))
+    validate_manifest(manifest, tag=producer['tag'], payload_digest=sha(payload_bytes),
+                      evidence_digest=evidence_digest, verified_rows=result)
+    return manifest
+
+
+def payload_url(tag):
+    return f'https://github.com/kapanet-dev/kapa_mcp/releases/download/{tag}/payload.json'
+
+
+def notes_url(sequence):
+    return f'https://kapanet-dev.github.io/updates/sets/{sequence}/'
+
+
+def validate_manifest(m, *, tag, payload_digest, evidence_digest, verified_rows):
+    """Check a candidate manifest against independent results from verification."""
+    fields(m, 'schema sequence payload_url payload_sha256 evidence_sha256 rows notes_url withdrawn_sequences')
+    require(type(m['schema']) is int and m['schema'] == 1, 'manifest version')
+    seq = m['sequence']
+    require(type(seq) is int and seq > 0, 'manifest sequence')
+    require(m['payload_url'] == payload_url(tag), 'manifest payload URL')
+    require(m['notes_url'] == notes_url(seq), 'manifest notes URL')
+    require(m['payload_sha256'] == payload_digest, 'manifest payload digest')
+    require(m['evidence_sha256'] == evidence_digest, 'manifest evidence digest')
+    require(m['rows'] == verified_rows, 'manifest verified rows')
+    w = m['withdrawn_sequences']
+    require(type(w) is list and all(type(i) is int and 0 < i < seq for i in w)
+            and len(set(w)) == len(w), 'invalid withdrawn sequences')
