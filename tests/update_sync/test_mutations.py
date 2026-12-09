@@ -39,7 +39,7 @@ CASES = [
     ("type(asset['size']) is int", 'p','assets.wheel.fixture.size',13.0,'asset length'),
     ("path.stat().st_size == asset['size']", 'p','assets.wheel.fixture.size',1,'asset length'),
     ("digest.hexdigest() == asset['sha256']", 'p','assets.wheel.fixture.sha256','0'*64,'asset digest'),
-    ('set(roles) == required','p','assets.dependency.fixture.role','extra','closure roles'),
+    ('set(roles) <= required','p','assets.dependency.fixture.role','extra','closure roles'),
     ("set(reports) == set(rows)", 't','rows.extra',{},'host result'),
     ('type(v) is str','t','rows.win.host.os',1,'host identity'),
     ('v.strip()', 't','rows.win.host.os','  ','host identity'),
@@ -51,7 +51,7 @@ CASES = [
     ("e['host'] == host",'e','host.arch','arm64','producer or host'),
     ("e['payload_sha256'] == sha(payload_bytes)",'e','payload_sha256','1'*64,'tested payload'),
     ("e['baseline_sha256'] == trust['baseline_sha256']",'e','baseline_sha256','1'*64,'tested payload'),
-    ("e['assets'] == {n: f['sha256'] for n, f in files.items()}",'e','assets.wheel.fixture','2'*64,'installed closure'),
+    ("e['assets'] == expected_assets",'e','assets.wheel.fixture','2'*64,'installed closure'),
     ("e['installed'] == pins",'e','installed.kapa_edu_2','2'*40,'installed closure'),
     ("e['knowledge_skills'] == pins['kapa_skills']",'e','knowledge_skills','2'*40,'installed closure'),
     ("e['capabilities'] == caps",'e','capabilities',['unobserved'],'installed closure'),
@@ -171,3 +171,30 @@ def guard_test(expr, component, path, value, diagnostic):
 
 for index, case in enumerate(CASES):
     setattr(Guards, f'test_{index:02}_{case[1]}_{case[2].replace(".","_")}', guard_test(*case))
+
+
+class ManifestOutputMutations(unittest.TestCase):
+    def test_empty_emitted_host(self):
+        # The expected host comes from the fixture, not from the emitted rows.
+        f = fixtures.ContractTests(); f.setUp(); self.addCleanup(f.doCleanups)
+        def check(verify):
+            m = verify(fixtures.raw(f.p), f.root, {'win':fixtures.raw(f.e)}, f.t, sequence=2)
+            self.assertEqual(m['rows'][0]['host'], f.t['rows']['win']['host'])
+        check(contract.verify)
+        check_mutant = self.rewrite("'host': host, 'evidence_sha256'", "'host': {}, 'evidence_sha256'")
+        with self.assertRaises(AssertionError): check(check_mutant)
+
+    def test_manifest_validator_invoked(self):
+        f = fixtures.ContractTests(); f.setUp(); self.addCleanup(f.doCleanups)
+        def check(verify):
+            with self.assertRaisesRegex(contract.Invalid, 'manifest sequence'):
+                verify(fixtures.raw(f.p), f.root, {'win':fixtures.raw(f.e)}, f.t, sequence=0)
+        check(contract.verify)
+        with self.assertRaises(AssertionError): check(self.rewrite('    validate_manifest(manifest,', '    if False: validate_manifest(manifest,'))
+
+    def rewrite(self, old, new):
+        text = inspect.getsource(contract.verify)
+        self.assertEqual(text.count(old), 1)
+        ns = vars(contract).copy()
+        exec(text.replace(old, new), ns)
+        return ns['verify']

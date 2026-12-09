@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Unpublished synthetic fixtures, generated per test. No CI credentials or network."""
+import copy
 import json
 import sys
 import tempfile
@@ -30,6 +31,7 @@ class ContractTests(unittest.TestCase):
         self.p = dict(schema=1, tag='v1.0.0', pins=pins, knowledge_skills='a'*40, assets=files, capabilities=['read_question'])
         producer = dict(repository='kapanet-dev/kapa_mcp', workflow='.github/workflows/candidate-stage.yml', tag='v1.0.0', commit='b'*40, run=1, attempt=2)
         host = dict(os='windows', arch='amd64', python='3.12', client='fixture', client_version='1')
+        self.p['closures'] = {'win':dict(host=host.copy(), assets=list(files))}
         self.e = dict(schema=1, row='win', producer=producer.copy(), host=host.copy(), baseline_sha256='c'*64, payload_sha256=sha(raw(self.p)), installed=pins.copy(), assets={n:f['sha256'] for n,f in files.items()}, knowledge_skills='a'*40, capabilities=['read_question'], checks=dict.fromkeys('initialize question activate rollback interrupted_recovery'.split(), True))
         self.t = dict(schema=1, producer=producer, baseline_sha256='c'*64, rows={'win':dict(host=host, evidence_sha256=sha(raw(self.e)))})
 
@@ -77,3 +79,56 @@ class ContractTests(unittest.TestCase):
         schema = json.loads((Path(__file__).resolve().parents[2] / 'tools/update_sync/v1.schema.json').read_bytes())
         self.assertIn({'$ref':'#/$defs/manifest'}, schema['oneOf'])
         self.assertEqual(set(m), set(schema['$defs']['manifest']['required']))
+
+    def two_hosts(self):
+        files = self.p['assets']
+        dep = 'linux-dep.fixture'
+        data = b'linux-only'
+        (self.root / dep).write_bytes(data)
+        files[dep] = dict(role='dependency', size=len(data), sha256=sha(data),
+                          url=files['wheel.fixture']['url'].replace('wheel.fixture', dep))
+        win = self.p['closures']['win']
+        win['assets'].remove('bootstrap-sh.fixture')
+        linux = copy.deepcopy(win)
+        linux['host']['os'] = 'linux'
+        linux['assets'] = [n for n in win['assets'] if n not in ('bootstrap-ps.fixture', 'dependency.fixture')] + ['bootstrap-sh.fixture', dep]
+        self.p['closures']['linux'] = linux
+        self.t['rows']['linux'] = dict(host=linux['host'].copy())
+        self.reports = {}
+        for row, closure in self.p['closures'].items():
+            e = copy.deepcopy(self.e)
+            e.update(row=row, host=closure['host'].copy(), assets={n:files[n]['sha256'] for n in closure['assets']})
+            self.reports[row] = e
+
+    def verify_hosts(self):
+        reports = {}
+        for row, e in self.reports.items():
+            e['payload_sha256'] = sha(raw(self.p))
+            reports[row] = raw(e)
+            self.t['rows'][row]['evidence_sha256'] = sha(reports[row])
+        return verify(raw(self.p), self.root, reports, self.t, sequence=2)
+
+    def test_distinct_platform_closures(self):
+        self.two_hosts()
+        rows = self.verify_hosts()['rows']
+        self.assertEqual([r['host'] for r in rows], [self.t['rows'][r]['host'] for r in ('linux','win')])
+
+    def test_wrong_platform_dependency(self):
+        self.two_hosts()
+        installed = self.reports['linux']['assets']
+        del installed['linux-dep.fixture']
+        installed['dependency.fixture'] = self.reports['win']['assets']['dependency.fixture']
+        with self.assertRaisesRegex(Invalid, 'installed closure'): self.verify_hosts()
+
+    def test_missing_row_asset(self):
+        self.two_hosts()
+        del self.reports['win']['assets']['wheel.fixture']
+        with self.assertRaisesRegex(Invalid, 'installed closure'): self.verify_hosts()
+
+    def test_orphan_asset(self):
+        self.two_hosts()
+        self.p['closures']['linux']['assets'].remove('linux-dep.fixture')
+        self.p['closures']['linux']['assets'].append('dependency.fixture')
+        self.reports['linux']['assets'].pop('linux-dep.fixture')
+        self.reports['linux']['assets']['dependency.fixture'] = self.reports['win']['assets']['dependency.fixture']
+        with self.assertRaisesRegex(Invalid, 'orphan'): self.verify_hosts()

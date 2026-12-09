@@ -52,7 +52,7 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
             matches(producer['tag'], r'v\d+\.\d+\.\d+') and matches(producer['commit'], '[0-9a-f]{40}') and
             all(type(producer[k]) is int and producer[k] > 0 for k in ('run', 'attempt')), 'unexpected producer')
     payload = parse(payload_bytes)
-    fields(payload, 'schema tag pins knowledge_skills assets capabilities')
+    fields(payload, 'schema tag pins knowledge_skills assets capabilities closures')
     require(type(payload['schema']) is int and payload['schema'] == 1 and payload['tag'] == producer['tag'], 'payload version')
     pins = payload['pins']
     fields(pins, 'kapa_edu_1 kapa_edu_2 kapa_skills kapa_knowledge')
@@ -79,9 +79,11 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
         roles.append(asset['role'])
     # One bundle per snapshot, one app wheel; dependency wheels and shell launchers may be plural.
     required = {'wheel', 'dependency', 'bootstrap-ps', 'bootstrap-sh', 'launcher', *pins}
-    require(set(roles) == required and all(roles.count(k) == 1 for k in required - {'dependency'}), 'closure roles')
+    require(set(roles) <= required and all(roles.count(k) == 1 for k in required - {'dependency', 'bootstrap-ps', 'bootstrap-sh'}), 'closure roles')
     rows = trust['rows']
     require(type(rows) is dict and rows and set(reports) == set(rows), 'missing or extra host result')
+    closures = payload['closures']
+    used = set()
     result = []
     for row, expected in sorted(rows.items()):
         require(type(row) is str and row.strip(), 'empty row ID')
@@ -89,6 +91,18 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
         host = expected['host']
         fields(host, 'os arch python client client_version')
         require(all(type(v) is str and v.strip() for v in host.values()), 'empty host identity')
+        require(type(closures) is dict and row in closures, 'missing candidate closure')
+        closure = closures[row]
+        fields(closure, 'host assets')
+        require(closure['host'] == host, 'candidate host mismatch')
+        names = closure['assets']
+        require(type(names) is list and all(type(n) is str and n in files for n in names)
+                and len(set(names)) == len(names), 'invalid row asset list')
+        shell = 'bootstrap-ps' if host['os'].lower() == 'windows' else 'bootstrap-sh'
+        require({'wheel', 'dependency', 'launcher', shell, *pins} <= {files[n]['role'] for n in names},
+                'missing required row role')
+        used.update(names)
+        expected_assets = {n: files[n]['sha256'] for n in names}
         raw = reports[row]
         require(sha(raw) == expected['evidence_sha256'], 'not the trusted job artifact')
         e = parse(raw)
@@ -97,12 +111,14 @@ def verify(payload_bytes, assets, reports, trust, *, sequence, withdrawn_sequenc
                 json.dumps(e['producer'], sort_keys=True) == json.dumps(producer, sort_keys=True) and
                 e['row'] == row and e['host'] == host, 'wrong producer or host')
         require(e['payload_sha256'] == sha(payload_bytes) and e['baseline_sha256'] == trust['baseline_sha256'], 'wrong tested payload')
-        require(e['assets'] == {n: f['sha256'] for n, f in files.items()} and e['installed'] == pins and
+        require(e['assets'] == expected_assets and e['installed'] == pins and
                 e['knowledge_skills'] == pins['kapa_skills'] and e['capabilities'] == caps, 'different installed closure')
         checks = e['checks']
         fields(checks, 'initialize question activate rollback interrupted_recovery')
         require(all(v is True for v in checks.values()), 'host checks incomplete')
         result.append({'row': row, 'host': host, 'evidence_sha256': sha(raw), 'payload_sha256': sha(payload_bytes)})
+    require(set(closures) == set(rows), 'untested candidate closure')
+    require(used == set(files), 'orphan payload asset')
     # Hash a reproducible evidence index: sorted rows, compact canonical JSON.
     evidence_index = {r['row']: r['evidence_sha256'] for r in result}
     evidence_digest = sha(json.dumps(evidence_index, sort_keys=True, separators=(',', ':'),
