@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+"""Offline v1 contract. The trust input MUST come from the protected CI caller."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+
+class Invalid(ValueError):
+    pass
+
+
+def require(ok, message):
+    if not ok:
+        raise Invalid(message)
+
+
+def fields(obj, names):
+    require(type(obj) is dict and set(obj) == set(names.split()), f'expected fields: {names}')
+
+
+def parse(raw):
+    def unique(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), 'duplicate JSON key')
+        return obj
+    return json.loads(raw.decode('utf-8'), object_pairs_hook=unique)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def matches(value, pattern):
+    return type(value) is str and re.fullmatch(pattern, value, re.ASCII) is not None
+
+
+def verify(payload_bytes, assets, reports, trust):
+    """Return compat rows, or fail closed. Never read a trust file from the candidate.
+
+    reports maps row IDs to raw CI result bytes. trust contains authenticated
+    success-job artifact digests, not values copied from the uploaded reports.
+    No network access or execution of candidate files is needed.
+    """
+    fields(trust, 'schema baseline_sha256 producer rows')
+    require(type(trust['schema']) is int and trust['schema'] == 1, 'unknown trust schema')
+    require(matches(trust['baseline_sha256'], '[0-9a-f]{64}'), 'invalid baseline')
+    producer = trust['producer']
+    fields(producer, 'repository workflow tag commit run attempt')
+    require(producer['repository'] == 'kapanet-dev/kapa_mcp' and
+            producer['workflow'] == '.github/workflows/candidate-stage.yml' and
+            matches(producer['tag'], r'v\d+\.\d+\.\d+') and matches(producer['commit'], '[0-9a-f]{40}') and
+            all(type(producer[k]) is int and producer[k] > 0 for k in ('run', 'attempt')), 'unexpected producer')
+    payload = parse(payload_bytes)
+    fields(payload, 'schema tag pins knowledge_skills assets capabilities')
+    require(type(payload['schema']) is int and payload['schema'] == 1 and payload['tag'] == producer['tag'], 'payload version')
+    pins = payload['pins']
+    fields(pins, 'kapa_edu_1 kapa_edu_2 kapa_skills kapa_knowledge')
+    require(all(matches(x, '[0-9a-f]{40}') for x in pins.values()) and
+            pins['kapa_skills'] == payload['knowledge_skills'], 'conflicting source pins')
+    caps = payload['capabilities']
+    require(type(caps) is list and caps and all(matches(c, '[a-z][a-z0-9_]+') for c in caps)
+            and len(set(caps)) == len(caps), 'invalid capability list')
+    files = payload['assets']
+    require(type(files) is dict and files, 'empty closure')
+    roles = []
+    for name, asset in files.items():
+        fields(asset, 'role url size sha256')
+        require(matches(name, '[A-Za-z0-9][A-Za-z0-9_.-]*') and asset['url'] ==
+                f"https://github.com/kapanet-dev/kapa_mcp/releases/download/{producer['tag']}/{name}", 'invalid asset mapping')
+        path = Path(assets) / name
+        require(not path.is_symlink() and path.is_file(), 'missing regular asset')
+        require(type(asset['size']) is int and path.stat().st_size == asset['size'] > 0, 'asset length')
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(65536), b''):
+                digest.update(chunk)
+        require(digest.hexdigest() == asset['sha256'], 'asset digest')
+        roles.append(asset['role'])
+    # One bundle per snapshot, one app wheel; dependency wheels and shell launchers may be plural.
+    required = {'wheel', 'dependency', 'bootstrap-ps', 'bootstrap-sh', 'launcher', *pins}
+    require(set(roles) == required and all(roles.count(k) == 1 for k in required - {'dependency'}), 'closure roles')
+    rows = trust['rows']
+    require(type(rows) is dict and rows and set(reports) == set(rows), 'missing or extra host result')
+    result = []
+    for row, expected in sorted(rows.items()):
+        fields(expected, 'host evidence_sha256')
+        host = expected['host']
+        fields(host, 'os arch python client client_version')
+        require(all(type(v) is str and v.strip() for v in host.values()), 'empty host identity')
+        raw = reports[row]
+        require(sha(raw) == expected['evidence_sha256'], 'not the trusted job artifact')
+        e = parse(raw)
+        fields(e, 'schema producer row host payload_sha256 baseline_sha256 installed assets knowledge_skills capabilities checks')
+        require(type(e['schema']) is int and e['schema'] == 1 and
+                json.dumps(e['producer'], sort_keys=True) == json.dumps(producer, sort_keys=True) and
+                e['row'] == row and e['host'] == host, 'wrong producer or host')
+        require(e['payload_sha256'] == sha(payload_bytes) and e['baseline_sha256'] == trust['baseline_sha256'], 'wrong tested payload')
+        require(e['assets'] == {n: f['sha256'] for n, f in files.items()} and e['installed'] == pins and
+                e['knowledge_skills'] == pins['kapa_skills'] and e['capabilities'] == caps, 'different installed closure')
+        checks = e['checks']
+        fields(checks, 'initialize question activate rollback interrupted_recovery')
+        require(all(v is True for v in checks.values()), 'host checks incomplete')
+        result.append({'row': row, 'host': host, 'evidence_sha256': sha(raw), 'payload_sha256': sha(payload_bytes)})
+    return result

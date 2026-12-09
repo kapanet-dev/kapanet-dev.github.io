@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: AGPL-3.0-only. Structural contract; contract.verify enforces artifact and trust bindings.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/payload"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    },
+    {
+      "$ref": "#/$defs/trust"
+    }
+  ],
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "pins": {
+          "type": "object",
+          "properties": {
+            "kapa_edu_1": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_edu_2": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_skills": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_knowledge": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          "required": [
+            "kapa_edu_1",
+            "kapa_edu_2",
+            "kapa_skills",
+            "kapa_knowledge"
+          ],
+          "additionalProperties": false
+        },
+        "knowledge_skills": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "assets": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "wheel",
+                  "dependency",
+                  "bootstrap-ps",
+                  "bootstrap-sh",
+                  "launcher",
+                  "kapa_edu_1",
+                  "kapa_edu_2",
+                  "kapa_skills",
+                  "kapa_knowledge"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "role",
+              "url",
+              "size",
+              "sha256"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "tag",
+        "pins",
+        "knowledge_skills",
+        "assets",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "producer": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "kapanet-dev/kapa_mcp"
+            },
+            "workflow": {
+              "const": ".github/workflows/candidate-stage.yml"
+            },
+            "tag": {
+              "type": "string",
+              "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "run": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "repository",
+            "workflow",
+            "tag",
+            "commit",
+            "run",
+            "attempt"
+          ],
+          "additionalProperties": false
+        },
+        "row": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "object",
+          "properties": {
+            "os": {
+              "type": "string",
+              "minLength": 1
+            },
+            "arch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "python": {
+              "type": "string",
+              "minLength": 1
+            },
+            "client": {
+              "type": "string",
+              "minLength": 1
+            },
+            "client_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "os",
+            "arch",
+            "python",
+            "client",
+            "client_version"
+          ],
+          "additionalProperties": false
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "installed": {
+          "type": "object",
+          "properties": {
+            "kapa_edu_1": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_edu_2": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_skills": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "kapa_knowledge": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          },
+          "required": [
+            "kapa_edu_1",
+            "kapa_edu_2",
+            "kapa_skills",
+            "kapa_knowledge"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "knowledge_skills": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          }
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "initialize": {
+              "const": true
+            },
+            "question": {
+              "const": true
+            },
+            "activate": {
+              "const": true
+            },
+            "rollback": {
+              "const": true
+            },
+            "interrupted_recovery": {
+              "const": true
+            }
+          },
+          "required": [
+            "initialize",
+            "question",
+            "activate",
+            "rollback",
+            "interrupted_recovery"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "producer",
+        "row",
+        "host",
+        "payload_sha256",
+        "baseline_sha256",
+        "installed",
+        "assets",
+        "knowledge_skills",
+        "capabilities",
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    "trust": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "producer": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "kapanet-dev/kapa_mcp"
+            },
+            "workflow": {
+              "const": ".github/workflows/candidate-stage.yml"
+            },
+            "tag": {
+              "type": "string",
+              "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "run": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attempt": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "repository",
+            "workflow",
+            "tag",
+            "commit",
+            "run",
+            "attempt"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "object",
+                "properties": {
+                  "os": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "arch": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "python": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "client": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "client_version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "os",
+                  "arch",
+                  "python",
+                  "client",
+                  "client_version"
+                ],
+                "additionalProperties": false
+              },
+              "evidence_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "host",
+              "evidence_sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "baseline_sha256",
+        "producer",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
