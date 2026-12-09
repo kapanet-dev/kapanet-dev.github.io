@@ -1,0 +1,1166 @@
+{
+  "$comment": "SPDX-License-Identifier: AGPL-3.0-only",
+  "sources": {
+    "mcp": [
+      {
+        "id": "edu/1/real_estate/37/27",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/real_estate/37/27.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/33/38",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/33/38.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/35/09",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/35/09.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/36/22",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/36/22.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/27/08",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/27/08.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/21/39",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/21/39.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/37/39",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/37/39.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/29/40",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/29/40.tex:1"
+      },
+      {
+        "id": "edu/1/economics/36/28",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/economics/36/28.tex:1"
+      },
+      {
+        "id": "edu/1/economics/21/37",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/economics/21/37.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/35/38",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/35/38.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/29/35",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/29/35.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/26/20",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/26/20.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/26/10",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/26/10.tex:1"
+      },
+      {
+        "id": "edu/1/economics/25/13",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/economics/25/13.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/27/29",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/27/29.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/19/05",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/19/05.tex:1"
+      },
+      {
+        "id": "edu/1/accounting/20/10",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/accounting/20/10.tex:1"
+      },
+      {
+        "id": "edu/1/economics/22/26",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/economics/22/26.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/23/12",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/23/12.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/23/15",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/23/15.tex:1"
+      },
+      {
+        "id": "edu/1/economics/35/39",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/economics/35/39.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/19/27",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/19/27.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/22/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/22/04.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/21/20",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/21/20.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/29/15",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/29/15.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/29/30",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/29/30.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/24/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/24/04.tex:1"
+      },
+      {
+        "id": "edu/1/civil_law/37/07",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/civil_law/37/07.tex:1"
+      },
+      {
+        "id": "edu/1/real_estate/36/38",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/real_estate/36/38.tex:1"
+      },
+      {
+        "id": "edu/1/real_estate/32/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/real_estate/32/04.tex:1"
+      },
+      {
+        "id": "edu/1/appraisal_law/20/30",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_1/appraisal_law/20/30.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/27/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/27/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/25/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/25/01.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/21/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/21/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/35/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/35/04.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/27/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/27/04.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/28/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/28/03.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/23/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/23/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/31/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/31/03.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/19/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/19/01.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/30/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/30/02.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/28/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/28/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/26/04",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/26/04.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/31/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/31/02.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/33/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/33/02.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/35/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/35/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/27/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/27/03.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/19/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/19/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/24/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/24/01.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/22/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/22/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/20/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/20/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/19/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/19/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/31/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/31/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/22/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/22/02.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/35/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/35/02.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/36/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/36/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/37/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/37/02.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/28/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/28/03.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/26/03",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/26/03.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_practice/33/02",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_practice/33/02.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/31/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/31/01.tex:1"
+      },
+      {
+        "id": "edu/2/appraisal_theory/30/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/appraisal_theory/30/01.tex:1"
+      },
+      {
+        "id": "edu/2/compensation_law/37/01",
+        "at": "kapa_mcp/src/kapa_mcp/readers.py:718",
+        "input": "kapa_edu_2/compensation_law/37/01.tex:1"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "law/001826@9053",
+        "at": "kapa_knowledge/catalogs/materials.json:520"
+      },
+      {
+        "id": "law/006297@55721",
+        "at": "kapa_knowledge/catalogs/materials.json:960"
+      },
+      {
+        "id": "faq/molit/lawgo/2288509",
+        "at": "kapa_knowledge/catalogs/materials.json:1865"
+      },
+      {
+        "id": "law/009295@129825",
+        "at": "kapa_knowledge/catalogs/materials.json:1502"
+      },
+      {
+        "id": "faq/molit/lawgo/2284827",
+        "at": "kapa_knowledge/catalogs/materials.json:1553"
+      },
+      {
+        "id": "law/009295@129823",
+        "at": "kapa_knowledge/catalogs/materials.json:1328"
+      },
+      {
+        "id": "law/006297@36278",
+        "at": "kapa_knowledge/catalogs/materials.json:1160"
+      },
+      {
+        "id": "faq/molit/lawgo/2380945",
+        "at": "kapa_knowledge/catalogs/materials.json:2073"
+      },
+      {
+        "id": "law/002258@10192",
+        "at": "kapa_knowledge/catalogs/materials.json:760"
+      },
+      {
+        "id": "law/009295@129803",
+        "at": "kapa_knowledge/catalogs/materials.json:1386"
+      },
+      {
+        "id": "law/002258@53436",
+        "at": "kapa_knowledge/catalogs/materials.json:680"
+      },
+      {
+        "id": "faq/molit/lawgo/2286795",
+        "at": "kapa_knowledge/catalogs/materials.json:1761"
+      },
+      {
+        "id": "law/002258@10189",
+        "at": "kapa_knowledge/catalogs/materials.json:820"
+      },
+      {
+        "id": "law/006297@36274",
+        "at": "kapa_knowledge/catalogs/materials.json:1240"
+      },
+      {
+        "id": "law/009295@129804",
+        "at": "kapa_knowledge/catalogs/materials.json:1415"
+      },
+      {
+        "id": "law/002258@10079",
+        "at": "kapa_knowledge/catalogs/materials.json:900"
+      },
+      {
+        "id": "law/002258@10188",
+        "at": "kapa_knowledge/catalogs/materials.json:840"
+      },
+      {
+        "id": "law/001826@9050",
+        "at": "kapa_knowledge/catalogs/materials.json:580"
+      },
+      {
+        "id": "law/002258@10193",
+        "at": "kapa_knowledge/catalogs/materials.json:740"
+      },
+      {
+        "id": "faq/molit/lawgo/2287409",
+        "at": "kapa_knowledge/catalogs/materials.json:1813"
+      },
+      {
+        "id": "law/006297@36383",
+        "at": "kapa_knowledge/catalogs/materials.json:1060"
+      },
+      {
+        "id": "faq/molit/lawgo/2285723",
+        "at": "kapa_knowledge/catalogs/materials.json:1709"
+      },
+      {
+        "id": "law/001826@9049",
+        "at": "kapa_knowledge/catalogs/materials.json:600"
+      },
+      {
+        "id": "law/001826@9051",
+        "at": "kapa_knowledge/catalogs/materials.json:560"
+      },
+      {
+        "id": "law/006297@36275",
+        "at": "kapa_knowledge/catalogs/materials.json:1220"
+      },
+      {
+        "id": "law/009295@129807",
+        "at": "kapa_knowledge/catalogs/materials.json:1531"
+      },
+      {
+        "id": "law/006297@36382",
+        "at": "kapa_knowledge/catalogs/materials.json:1080"
+      },
+      {
+        "id": "faq/molit/lawgo/2372927",
+        "at": "kapa_knowledge/catalogs/materials.json:1969"
+      },
+      {
+        "id": "law/006297@36385",
+        "at": "kapa_knowledge/catalogs/materials.json:1020"
+      },
+      {
+        "id": "law/006297@36387",
+        "at": "kapa_knowledge/catalogs/materials.json:980"
+      },
+      {
+        "id": "law/006297@36384",
+        "at": "kapa_knowledge/catalogs/materials.json:1040"
+      },
+      {
+        "id": "faq/molit/lawgo/2285647",
+        "at": "kapa_knowledge/catalogs/materials.json:1657"
+      },
+      {
+        "id": "case/서울고법/2001누9150",
+        "at": "kapa_knowledge/relations/relations.jsonl:22"
+      },
+      {
+        "id": "interp/molit/토지정책과-5599",
+        "at": "kapa_knowledge/relations/relations.jsonl:66"
+      },
+      {
+        "id": "interp/molit/토지정책과-6383",
+        "at": "kapa_knowledge/relations/relations.jsonl:47"
+      },
+      {
+        "id": "interp/molit/토지정책과-1554",
+        "at": "kapa_knowledge/relations/relations.jsonl:54"
+      },
+      {
+        "id": "issue/unpaid-land",
+        "at": "kapa_knowledge/relations/relations.jsonl:64"
+      },
+      {
+        "id": "case/대법원/94누14650",
+        "at": "kapa_knowledge/relations/relations.jsonl:12"
+      },
+      {
+        "id": "interp/molit/토지정책과-308",
+        "at": "kapa_knowledge/relations/relations.jsonl:45"
+      },
+      {
+        "id": "case/수원지법/2009가합22429",
+        "at": "kapa_knowledge/relations/relations.jsonl:23"
+      },
+      {
+        "id": "interp/moleg/11-0073",
+        "at": "kapa_knowledge/relations/relations.jsonl:32"
+      },
+      {
+        "id": "case/대법원/98두13850",
+        "at": "kapa_knowledge/relations/relations.jsonl:18"
+      },
+      {
+        "id": "law/009471@261727#a22",
+        "at": "kapa_knowledge/relations/relations.jsonl:5"
+      },
+      {
+        "id": "case/대법원/98두7770",
+        "at": "kapa_knowledge/relations/relations.jsonl:25"
+      },
+      {
+        "id": "interp/molit/토지정책과-3613",
+        "at": "kapa_knowledge/relations/relations.jsonl:63"
+      },
+      {
+        "id": "case/대법원/92누4833",
+        "at": "kapa_knowledge/relations/relations.jsonl:25"
+      },
+      {
+        "id": "law/009295@289333#a61",
+        "at": "kapa_knowledge/relations/relations.jsonl:4"
+      },
+      {
+        "id": "interp/molit/토지정책과-3609",
+        "at": "kapa_knowledge/relations/relations.jsonl:61"
+      },
+      {
+        "id": "interp/molit/토지정책과-1730",
+        "at": "kapa_knowledge/relations/relations.jsonl:43"
+      },
+      {
+        "id": "case/광주고등법원/(전주)2017누1853",
+        "at": "kapa_knowledge/relations/relations.jsonl:29"
+      },
+      {
+        "id": "case/서울고등법원/2011나81123",
+        "at": "kapa_knowledge/relations/relations.jsonl:31"
+      },
+      {
+        "id": "case/수원지방법원평택지원/2019가합11854",
+        "at": "kapa_knowledge/relations/relations.jsonl:30"
+      },
+      {
+        "id": "interp/molit/토지정책과-318",
+        "at": "kapa_knowledge/relations/relations.jsonl:58"
+      },
+      {
+        "id": "interp/moleg/21-0150",
+        "at": "kapa_knowledge/relations/relations.jsonl:36"
+      },
+      {
+        "id": "case/서울고법/2010나47706",
+        "at": "kapa_knowledge/relations/relations.jsonl:23"
+      },
+      {
+        "id": "case/대법원/2023다295442",
+        "at": "kapa_knowledge/relations/relations.jsonl:4"
+      },
+      {
+        "id": "interp/molit/토지정책과-1552",
+        "at": "kapa_knowledge/relations/relations.jsonl:52"
+      },
+      {
+        "id": "interp/moleg/16-0618",
+        "at": "kapa_knowledge/relations/relations.jsonl:34"
+      },
+      {
+        "id": "case/대법원/2008두22129",
+        "at": "kapa_knowledge/relations/relations.jsonl:66"
+      },
+      {
+        "id": "interp/molit/토지정책과-7109",
+        "at": "kapa_knowledge/relations/relations.jsonl:49"
+      },
+      {
+        "id": "interp/molit/토지정책과-1948",
+        "at": "kapa_knowledge/relations/relations.jsonl:40"
+      },
+      {
+        "id": "case/대법원/92누17259",
+        "at": "kapa_knowledge/relations/relations.jsonl:19"
+      },
+      {
+        "id": "case/서울고등법원/2012누35322",
+        "at": "kapa_knowledge/relations/relations.jsonl:28"
+      },
+      {
+        "id": "law/006140@254883#a9",
+        "at": "kapa_knowledge/relations/relations.jsonl:2"
+      }
+    ],
+    "skills": [
+      {
+        "id": "law/009471@86824.20080418",
+        "at": "kapa_skills/docs/LAW-VERSIONS.md:11",
+        "input": "kapa_skills/sources/laws/land-compensation-act/versions/rule.json:187"
+      },
+      {
+        "id": "law/009471@261727#a17",
+        "at": "kapa_skills/docs/law-index.json:5628"
+      },
+      {
+        "id": "law/012481@250715#a42",
+        "at": "kapa_skills/docs/law-index.json:7473"
+      },
+      {
+        "id": "law/001827@219361#a30",
+        "at": "kapa_skills/docs/law-index.json:673"
+      },
+      {
+        "id": "law/009419@288857#a43",
+        "at": "kapa_skills/docs/law-index.json:4533"
+      },
+      {
+        "id": "law/005036@281273#a20",
+        "at": "kapa_skills/docs/law-index.json:1023"
+      },
+      {
+        "id": "law/009410@284065#a11",
+        "at": "kapa_skills/docs/law-index.json:3293"
+      },
+      {
+        "id": "law/010504@276327#a16",
+        "at": "kapa_skills/docs/law-index.json:6938"
+      },
+      {
+        "id": "law/005036@281273#a59",
+        "at": "kapa_skills/docs/law-index.json:1233"
+      },
+      {
+        "id": "law/012522@273399#a12",
+        "at": "kapa_skills/docs/law-index.json:7558"
+      },
+      {
+        "id": "law/009295@289333#a13",
+        "at": "kapa_skills/docs/law-index.json:2668"
+      },
+      {
+        "id": "law/009524@283327#a13-2",
+        "at": "kapa_skills/docs/law-index.json:6588"
+      },
+      {
+        "id": "law/009419@288857#a70-13",
+        "at": "kapa_skills/docs/law-index.json:4733"
+      },
+      {
+        "id": "law/009521@287285#a57",
+        "at": "kapa_skills/docs/law-index.json:6278"
+      },
+      {
+        "id": "law/009294@284013#a51",
+        "at": "kapa_skills/docs/law-index.json:2323"
+      },
+      {
+        "id": "law/009471@261727#a18",
+        "at": "kapa_skills/docs/law-index.json:5633"
+      },
+      {
+        "id": "law/010162@291149#a154",
+        "at": "kapa_skills/docs/law-index.json:6863"
+      },
+      {
+        "id": "law/009294@284013#a85",
+        "at": "kapa_skills/docs/law-index.json:2568"
+      },
+      {
+        "id": "law/009419@288857#a58",
+        "at": "kapa_skills/docs/law-index.json:4638"
+      },
+      {
+        "id": "law/014519@284073#a22",
+        "at": "kapa_skills/docs/law-index.json:8108"
+      },
+      {
+        "id": "law/009521@287285#a80-3",
+        "at": "kapa_skills/docs/law-index.json:6418"
+      },
+      {
+        "id": "law/006140@254883#a19",
+        "at": "kapa_skills/docs/law-index.json:1413"
+      },
+      {
+        "id": "law/012481@250715#a23",
+        "at": "kapa_skills/docs/law-index.json:7358"
+      },
+      {
+        "id": "law/009294@284013#a38",
+        "at": "kapa_skills/docs/law-index.json:2203"
+      },
+      {
+        "id": "law/009419@288857#a86-3",
+        "at": "kapa_skills/docs/law-index.json:4888"
+      },
+      {
+        "id": "law/001818@284311#a60-3",
+        "at": "kapa_skills/docs/law-index.json:503"
+      },
+      {
+        "id": "law/009521@287285#a85",
+        "at": "kapa_skills/docs/law-index.json:6458"
+      },
+      {
+        "id": "law/010728@276607#a38",
+        "at": "kapa_skills/docs/law-index.json:6978"
+      },
+      {
+        "id": "law/010372@286619#a51",
+        "at": "kapa_skills/docs/law-index.json:6898"
+      },
+      {
+        "id": "law/012651@265547#a12",
+        "at": "kapa_skills/docs/law-index.json:7603"
+      },
+      {
+        "id": "law/009469@289249#a22",
+        "at": "kapa_skills/docs/law-index.json:5438"
+      },
+      {
+        "id": "law/002038@276333#a26",
+        "at": "kapa_skills/docs/law-index.json:923"
+      },
+      {
+        "id": "law/009671@277169#a18",
+        "at": "kapa_skills/docs/law-index.json:6763"
+      },
+      {
+        "id": "apps@2100000229230#620-1.2",
+        "at": "kapa_skills/docs/law-index.json:10786"
+      },
+      {
+        "id": "apps@2100000229230#670-4.3",
+        "at": "kapa_skills/docs/law-index.json:11210"
+      },
+      {
+        "id": "apps@2100000229230#610-3.1.3",
+        "at": "kapa_skills/docs/law-index.json:10662"
+      },
+      {
+        "id": "apps@2100000229230#610-1.7.9",
+        "at": "kapa_skills/docs/law-index.json:10594"
+      },
+      {
+        "id": "apps@2100000229230#610-2.5.4",
+        "at": "kapa_skills/docs/law-index.json:10634"
+      },
+      {
+        "id": "apps@2100000229230#620-1.3.5",
+        "at": "kapa_skills/docs/law-index.json:10810"
+      },
+      {
+        "id": "apps@2100000229230#810-6.2.7",
+        "at": "kapa_skills/docs/law-index.json:11470"
+      },
+      {
+        "id": "apps@2100000229230#400-3.2.1.2",
+        "at": "kapa_skills/docs/law-index.json:10262"
+      },
+      {
+        "id": "apps@2100000229230#840-5",
+        "at": "kapa_skills/docs/law-index.json:11634"
+      },
+      {
+        "id": "apps@2100000229230#610-1.6",
+        "at": "kapa_skills/docs/law-index.json:10510"
+      },
+      {
+        "id": "apps@2100000229230#100",
+        "at": "kapa_skills/docs/law-index.json:10086"
+      },
+      {
+        "id": "apps@2100000229230#200-5.1",
+        "at": "kapa_skills/docs/law-index.json:10162"
+      },
+      {
+        "id": "apps@2100000229230#620-1.1",
+        "at": "kapa_skills/docs/law-index.json:10782"
+      },
+      {
+        "id": "apps@2100000229230#730-3.1",
+        "at": "kapa_skills/docs/law-index.json:11274"
+      },
+      {
+        "id": "apps@2100000229230#610-1.6.3",
+        "at": "kapa_skills/docs/law-index.json:10522"
+      },
+      {
+        "id": "skill/asset-ship",
+        "at": "kapa_skills/docs/graph.json:639"
+      },
+      {
+        "id": "skill/nlp-zoning-restrictions",
+        "at": "kapa_skills/docs/graph.json:4771"
+      },
+      {
+        "id": "skill/lca-objection-litigation",
+        "at": "kapa_skills/docs/graph.json:4054"
+      },
+      {
+        "id": "skill/asset-land-building-composite",
+        "at": "kapa_skills/docs/graph.json:603"
+      },
+      {
+        "id": "skill/pwa-industry-energy",
+        "at": "kapa_skills/docs/graph.json:3442"
+      },
+      {
+        "id": "skill/nlp-spatial-restructuring-plan",
+        "at": "kapa_skills/docs/graph.json:2360"
+      },
+      {
+        "id": "skill/lca-project-preparation",
+        "at": "kapa_skills/docs/graph.json:4063"
+      },
+      {
+        "id": "skill/pwa-transport",
+        "at": "kapa_skills/docs/graph.json:4673"
+      },
+      {
+        "id": "skill/ura-public-operator-special",
+        "at": "kapa_skills/docs/graph.json:5318"
+      },
+      {
+        "id": "skill/asset-suspended-construction",
+        "at": "kapa_skills/docs/graph.json:773"
+      },
+      {
+        "id": "skill/nlp-zoning-designation",
+        "at": "kapa_skills/docs/graph.json:5335"
+      },
+      {
+        "id": "skill/lca-rights-compensation",
+        "at": "kapa_skills/docs/graph.json:3616"
+      },
+      {
+        "id": "skill/asset-condominium",
+        "at": "kapa_skills/docs/graph.json:452"
+      },
+      {
+        "id": "skill/overlay-compensation-rights",
+        "at": "kapa_skills/docs/graph.json:2540"
+      },
+      {
+        "id": "skill/asset-land",
+        "at": "kapa_skills/docs/graph.json:2578"
+      },
+      {
+        "id": "skill/lca-compensation-principles",
+        "at": "kapa_skills/docs/graph.json:4891"
+      }
+    ],
+    "subq": [
+      {
+        "id": "appraisal_theory/30/01#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/23/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/33/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/32/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/36/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/33/01#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/31/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/31/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/34/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/31/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/37/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/35/01#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/20/01#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/30/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/26/03#q2.1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/21/02#q1.2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/22/04#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/19/01#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/34/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/32/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/36/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/31/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/19/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/21/05#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/25/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/37/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/37/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/33/01#q4",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/25/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/21/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/28/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/25/02#q4",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/31/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/22/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/36/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/23/03#q3",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/29/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/28/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/32/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/22/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/19/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/19/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/29/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/31/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/35/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/29/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/37/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/24/01#q4",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/27/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/21/03#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/24/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/29/03#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/24/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/31/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/33/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/37/03#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/21/02#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/27/01#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/37/03#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_practice/22/04#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/36/03#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/26/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "appraisal_theory/26/01#q2",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      },
+      {
+        "id": "compensation_law/28/02#q1",
+        "at": "_orchestrator/exam-topics/subq/inventory.json:1",
+        "context": "edu/2"
+      }
+    ]
+  }
+}

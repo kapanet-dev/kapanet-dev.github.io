@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: AGPL-3.0-only",
+  "title": "kapa-ref/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "source",
+    "revision"
+  ],
+  "properties": {
+    "schema": {
+      "const": "kapa-ref/1"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}(?:[0-9A-Fa-f]{24})?)(?![\\s\\S])"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "git_blob_oid": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{40}(?:[0-9A-Fa-f]{24})?)(?![\\s\\S])"
+        },
+        "git_object_format": {
+          "enum": [
+            "sha1",
+            "sha256"
+          ]
+        },
+        "bytes_sha256": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{64})(?![\\s\\S])"
+        },
+        "edition": {
+          "enum": [
+            "original",
+            "revised"
+          ]
+        },
+        "ledger_sha256": {
+          "type": "string",
+          "pattern": "^(?:[0-9A-Fa-f]{64})(?![\\s\\S])"
+        },
+        "hf_commit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40})(?![\\s\\S])"
+        },
+        "config": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "dependentRequired": {
+        "git_blob_oid": [
+          "git_object_format"
+        ],
+        "git_object_format": [
+          "git_blob_oid"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "git_object_format": {
+                "const": "sha1"
+              }
+            },
+            "required": [
+              "git_object_format"
+            ]
+          },
+          "then": {
+            "properties": {
+              "git_blob_oid": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-Fa-f]{40})(?![\\s\\S])"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-Fa-f]{40})(?![\\s\\S])"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "git_object_format": {
+                "const": "sha256"
+              }
+            },
+            "required": [
+              "git_object_format"
+            ]
+          },
+          "then": {
+            "properties": {
+              "git_blob_oid": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-Fa-f]{64})(?![\\s\\S])"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^(?:[0-9A-Fa-f]{64})(?![\\s\\S])"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "no_emit": {
+      "type": "boolean"
+    },
+    "id": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/question"
+        },
+        {
+          "$ref": "#/$defs/subquestion"
+        },
+        {
+          "$ref": "#/$defs/law"
+        },
+        {
+          "$ref": "#/$defs/standard"
+        },
+        {
+          "$ref": "#/$defs/case"
+        },
+        {
+          "$ref": "#/$defs/interp"
+        },
+        {
+          "$ref": "#/$defs/issue"
+        },
+        {
+          "$ref": "#/$defs/faq"
+        },
+        {
+          "$ref": "#/$defs/hold"
+        },
+        {
+          "$ref": "#/$defs/skill"
+        },
+        {
+          "$ref": "#/$defs/dataset"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "revision": {
+            "required": [
+              "hf_commit"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/dataset"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "question": {
+      "type": "string",
+      "pattern": "^(?:edu/[12]/[a-z][a-z0-9_]*/(?!0{1,3}/)[0-9]{1,3}/(?!00)[0-9]{2})(?![\\s\\S])"
+    },
+    "subquestion": {
+      "type": "string",
+      "pattern": "^(?:edu/2/[a-z][a-z0-9_]*/(?!0{1,3}/)[0-9]{1,3}/(?!00)[0-9]{2}#q[1-9][0-9]*(?:\\.[1-9][0-9]*)?)(?![\\s\\S])"
+    },
+    "law": {
+      "type": "string",
+      "pattern": "^(?:law/[0-9]{6}(?:@[1-9][0-9]*(?:\\.[0-9]{8})?)?(?:#(?:a[1-9][0-9]*(?:-[1-9][0-9]*)?(?:-p[0-9]+)?|annex[0-9]+))?)(?![\\s\\S])"
+    },
+    "standard": {
+      "type": "string",
+      "pattern": "^(?:apps@[0-9]+#[A-Za-z0-9가-힣_.-]+)(?![\\s\\S])"
+    },
+    "case": {
+      "type": "string",
+      "pattern": "^(?:case/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\s@#\\\\`\"<>\\u0000-\\u001f\\u007f]+/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\s@#\\\\`\"<>\\u0000-\\u001f\\u007f]+)(?![\\s\\S])"
+    },
+    "interp": {
+      "type": "string",
+      "pattern": "^(?:interp/[a-z0-9-]+/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\s@#\\\\`\"<>\\u0000-\\u001f\\u007f]+)(?![\\s\\S])"
+    },
+    "issue": {
+      "type": "string",
+      "pattern": "^(?:issue/[a-z0-9-]+)(?![\\s\\S])"
+    },
+    "faq": {
+      "type": "string",
+      "pattern": "^(?:faq/molit/lawgo/[0-9]+)(?![\\s\\S])"
+    },
+    "hold": {
+      "type": "string",
+      "pattern": "^(?:identity-hold/molit/(?!\\.{1,2}(?:/|(?![\\s\\S])))[^/\\s@#\\\\`\"<>\\u0000-\\u001f\\u007f]+)(?![\\s\\S])"
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^(?:skill/[a-z0-9-]+)(?![\\s\\S])"
+    },
+    "dataset": {
+      "type": "string",
+      "pattern": "^(?:hf/datasets/[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*)(?![\\s\\S])"
+    }
+  }
+}
