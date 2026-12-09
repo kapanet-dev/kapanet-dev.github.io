@@ -25,3 +25,13 @@
 허브 루트에서 `python -I -B -m unittest discover -s tests/kapa_ref`로 검증한다.
 
 비공식 프로젝트이며 Q-Net(HRDK)·국토교통부·한국감정평가사협회와 무관하다. Unofficial; not affiliated with Q-Net (HRDK), MOLIT, or the Korea Association of Property Appraisers.
+
+### 정규화와 호환성 표본
+
+HF 인용의 대문자 16진수는 읽되 `revision.hf_commit`과 인용 출력은 소문자로 통일한다. 법령 순번·조·가지 번호는 선행 0 없는 양수다. 지식 경로에서 `.`·`..`는 이름이 아니다.
+
+`canonicalize_law(id, version_table)`는 판본표가 시행일 하나를 증명하면 조문 위치를 유지한 날짜 포함 ID를 반환한다. 예를 들어 `law/011023@155005`에 두 시행일이 있으면 `effective date required`와 후보 목록을, 일치 행이 없으면 같은 상태와 빈 목록을 반환한다. 원래의 날짜 없는 ID는 유일 판본이어도 `emit()`할 수 없다.
+
+[실자료 표본](vectors/real.json)은 출처별 64개씩이다. `at`는 출처 파일과 행 번호다. MCP 소스에는 완성된 문항 ID 리터럴이 없어서 `readers.py`의 생산식 위치와 실제 시험 경로(`input`)를 함께 기록했다. skills 연혁 예시도 설명 행과 판본표를 결합했다. 한 줄짜리 물음 인벤토리에서는 행 번호와 로컬 ID를 함께 조회한다. 일반 테스트는 형제 저장소 없이 동결 표본만 읽는다. 동일한 형제 체크아웃에서 허브 루트의 `python -I -B tools/kapa_ref/extract_samples.py`로 표본을 재생성한다.
+
+**알려진 비준수 자료:** `kapa_knowledge/runs/pilot/held-items-research.json:88–89,131–132`의 `interp/molit/토지정책과-308@20150114` 등 네 `@날짜` 표기는 파일럿의 동일성 조사 후보다. 카탈로그·`docs/SCHEMA.md`의 해석 ID 형식이 아니므로 거부한다. 날짜를 떼어 다른 해석에 자동 연결하지 않는다.

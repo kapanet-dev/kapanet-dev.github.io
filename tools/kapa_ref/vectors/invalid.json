@@ -26,6 +26,21 @@
     "faq/molit/lawgo/no",
     "identity-hold/molit/",
     "skill/abc/def",
-    "issue/foo\n"
+    "issue/foo\n",
+    "case/./n",
+    "case/c/..",
+    "interp/./n",
+    "interp/molit/..",
+    "issue/.",
+    "issue/..",
+    "identity-hold/molit/.",
+    "identity-hold/molit/..",
+    "law/011023#a0",
+    "law/011023#a04",
+    "law/011023#a4-0",
+    "law/011023#a4-02",
+    "law/011023@0",
+    "law/011023@0155005",
+    "interp/molit/토지정책과-308@20150114"
   ]
 }

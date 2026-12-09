@@ -22,6 +22,7 @@ REGISTRY = [
     "not isinstance(revision['hf_commit'], str)", 'not HF_PIN.fullmatch(citation)', 'not law',
     "law[2] != table['lsId']", "row['lsiSeq'] == law[3]", 'not law[4]', 'len(candidates) > 1',
     'law[4]', 'd == _iso(law[4])', 'not candidates',
+    "result['status'] == 'effective date required'", "result['status'] == 'not found'",
 ]
 
 

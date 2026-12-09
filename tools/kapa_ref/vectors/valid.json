@@ -115,8 +115,39 @@
     {
       "input": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789ABCDEF01234567",
       "id": "hf/datasets/kapanet-dev/exam",
-      "hf_commit": "0123456789abcdef0123456789ABCDEF01234567",
-      "no_emit": false
+      "hf_commit": "0123456789abcdef0123456789abcdef01234567",
+      "no_emit": false,
+      "emitted": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "input": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567",
+      "id": "hf/datasets/kapanet-dev/exam",
+      "hf_commit": "0123456789abcdef0123456789abcdef01234567",
+      "no_emit": false,
+      "emitted": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567"
+    }
+  ],
+  "canonicalize_law": [
+    {
+      "input": "law/011023@155005",
+      "dates": [
+        "20141204",
+        "20150604"
+      ],
+      "expected": {
+        "status": "effective date required",
+        "candidate_dates": [
+          "2014-12-04",
+          "2015-06-04"
+        ]
+      }
+    },
+    {
+      "input": "law/011023@155005#a4",
+      "dates": [
+        "20150604"
+      ],
+      "expected": "law/011023@155005.20150604#a4"
     }
   ]
 }

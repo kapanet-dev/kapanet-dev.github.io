@@ -20,7 +20,8 @@ def parse(s, *, exam_context=None) -> dict:
     revision = {}
     pin = HF_PIN.fullmatch(s)
     if pin:
-        s, revision['hf_commit'] = pin.groups()
+        s, digest = pin.groups()
+        revision['hf_commit'] = digest.lower()
     for grammar in GRAMMARS.values():
         if grammar.fullmatch(s):
             break
@@ -51,7 +52,7 @@ def emit(obj) -> str:
         citation = f"{identifier}@{revision['hf_commit']}"
         if not isinstance(revision['hf_commit'], str) or not HF_PIN.fullmatch(citation):
             raise ValueError('invalid HF citation')
-        return citation
+        return f"{identifier}@{revision['hf_commit'].lower()}"
     return identifier
 
 
@@ -72,3 +73,17 @@ def resolve_law(identifier, table):
     if not candidates:
         return {'status': 'not found'}
     return {'status': 'resolved', 'effective_date': candidates[0]}
+
+
+def canonicalize_law(identifier, version_table):
+    """Return a dated ID, or a diagnostic with candidate dates. Preserve locators."""
+    result = resolve_law(identifier, version_table)
+    if result['status'] == 'effective date required':
+        return result
+    if result['status'] == 'not found':
+        return {'status': 'effective date required', 'candidate_dates': []}
+    law = LAW_VERSION.fullmatch(identifier)
+    compact = result['effective_date'].replace('-', '')
+    dated = f"{law[1]}@{law[3]}.{compact}{law[5] or ''}"
+    parse(dated)  # Validate the effective date supplied by the table.
+    return dated

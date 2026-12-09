@@ -25,7 +25,7 @@ class References(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         api.emit(dict(obj, no_emit=False))
                 else:
-                    self.assertEqual(api.emit(obj), row['id'] if 'context' in row else row['input'])
+                    self.assertEqual(api.emit(obj), row['id'] if 'context' in row else row.get('emitted', row['input']))
 
     def test_invalid(self):
         for raw in [*vectors('invalid'), None]:
@@ -69,3 +69,36 @@ class References(unittest.TestCase):
         for raw in ['law/011023', 'law/000001@155005']:
             with self.assertRaises(ValueError):
                 api.resolve_law(raw, table)
+
+    def test_frozen_sources(self):
+        sources = json.loads((TOOLS/'vectors/real.json').read_bytes())['sources']
+        self.assertEqual(set(sources), {'mcp', 'knowledge', 'skills', 'subq'})
+        for rows in sources.values():
+            self.assertEqual(len({r['id'] for r in rows}), 64)
+            for row in rows:
+                with self.subTest(row=row):
+                    self.assertRegex(row['at'], r'^.+:[1-9][0-9]*$')
+                    parsed = api.parse(row['id'], exam_context=row.get('context'))
+                    prefix = 'edu/2/' if row.get('context') else ''
+                    self.assertEqual(parsed['id'], prefix + row['id'])
+
+    def test_canonicalization(self):
+        base = 'law/011023@155005'
+        versions = [{'lsiSeq': '155005', 'efYd': d} for d in ['20141204', '20150604']]
+        table = {'lsId': '011023', 'versions': versions}
+        self.assertEqual(api.canonicalize_law(base, table), {'status': 'effective date required',
+                         'candidate_dates': ['2014-12-04', '2015-06-04']})
+        self.assertEqual(api.canonicalize_law(base+'.20150604#a2', table), base+'.20150604#a2')
+        table['versions'] = versions[1:]
+        self.assertEqual(api.canonicalize_law(base, table), base+'.20150604')
+        self.assertEqual(api.canonicalize_law(base+'#a4-2', table), base+'.20150604#a4-2')
+        with self.assertRaises(ValueError):
+            api.emit(api.parse(base))
+        table['versions'] = []
+        self.assertEqual(api.canonicalize_law(base, table),
+                         {'status': 'effective date required', 'candidate_dates': []})
+
+    def test_law_vectors(self):
+        for row in json.loads((TOOLS/'vectors/valid.json').read_bytes())['canonicalize_law']:
+            table = {'lsId': '011023', 'versions': [{'lsiSeq': '155005', 'efYd': d} for d in row['dates']]}
+            self.assertEqual(api.canonicalize_law(row['input'], table), row['expected'])
