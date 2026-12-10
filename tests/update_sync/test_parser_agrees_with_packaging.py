@@ -36,11 +36,14 @@ MARKERS = [
     "sys_platform == 'win32\"", 'sys_platform == " win32"', 'SYS_PLATFORM == "win32"', 'sys_platform == "win32" AND extra == "cli"',
     '(sys_platform == "win32"', 'sys_platform == "win32")', 'sys_platform == "win32" and', 'or sys_platform == "win32"',
     'python_full_version >= "3.12.5rc1"', 'python_full_version >= "3.12.5.post1"', 'python_full_version >= "3.12.05"',
+    # line breaks and non-space whitespace (folded headers etc.)
+    'sys_platform == "win32"\n and extra == "cli"', 'sys_platform\n == "win32"', 'sys_platform ==\r"win32"',
+    'sys_platform ==\x0b"win32"', 'sys_platform ==\x0c"win32"', 'sys_platform ==\u00a0"win32"', 'sys_platform\u2003== "win32"',
 ]
 REQUIREMENTS = [
     'anyio>=4.5', 'Typing_Extensions (>=4.5)', 'pydantic-core==2.33.2', 'pygments==2.*', 'socksio==1.*', 'pkg!=1.4.*',
     'pyjwt[crypto]>=2.10.1', 'mcp[ cli ]==2.3.0', 'mcp[ CLI , Other_Thing ]==2.3.0', 'mcp [cli] == 2.3.0', 'pkg', 'pkg[]',
-    'pkg >= 1.0 , < 2', 'pkg>=1.0rc1', 'pkg<1.0.post1', 'pkg>1.0.dev0', 'pkg>1.0rc1', 'pkg<1.0', 'pkg>1.0',
+    'pkg >= 1.0 , < 2', 'pkg\t>=\t1.0', 'pkg>=1.0rc1', 'pkg<1.0.post1', 'pkg>1.0.dev0', 'pkg>1.0rc1', 'pkg<1.0', 'pkg>1.0',
     'pkg==1.0.0', 'Pkg.Name_x>=1',
     'missing-package>=1; sys_platform == "does-not-exist"',
     # outside the subset: must be rejected
@@ -48,12 +51,15 @@ REQUIREMENTS = [
     'pkg===1.0', 'pkg>=1.*', 'pkg==1.0rc1.*', 'pkg @ https://example.invalid/p.whl', 'pkg>=1;', 'pkg;', 'pkg[cli',
     'pkg (>=1', 'pkg>=1)', '-pkg', 'pkg_>=1', 'pkg>=1 <2', 'pkg>=1,,<2', 'pkg>=1,', 'pkg==1.0RC1', 'pkg>=1.0a', 'pkg>=1.0-1',
     'pkg>=v1.0', 'pkg[c li]', 'pkg; extra == "cli" or "x" in sys_platform', 'pkg(>=1)[cli]',
+    'mcp\n ==2.3.0', 'mcp==2.3.0\n', 'mcp\r\n ==2.3.0', 'mcp\t==2.3.0;\n sys_platform == "win32"', 'mcp[cli,\n other]==2.3.0',
+    'mcp\x0b==2.3.0', 'mcp\x0c==2.3.0', 'mcp\u00a0==2.3.0', 'mcp==2.3.0\u2003', '\u3000mcp',
 ]
 REQUIRES_PYTHON = [
     '>=3.12', '>= 3.10', '>=3.9, !=3.9.0, !=3.9.1', '>=3.12,!=3.12.5', '<3.13', '<3.12.9', '>=3.12.3', '!=3.12.*',
     '==3.12.*', '==3.12.5.*', '>3.12', '<=3.12.0', '>3.12.39', '',
     # outside the subset: must be rejected
     '>=3.12,!=0!3.12.5', '!=0!3.12.5', '>=3.12rc1', '>=3', '>=3.12.5.1', '~=3.12', '===3.12', '>=3.12+local', '>=3.12,',
+    '>=3.12,\n !=3.12.5', '>=3.12\r', '\x0b>=3.12', '>=\x0c3.12', '>=3.12\u00a0', '\n>=3.12',
 ]
 
 

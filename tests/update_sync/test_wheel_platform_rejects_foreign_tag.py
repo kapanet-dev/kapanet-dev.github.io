@@ -153,6 +153,17 @@ class ForeignTag(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.assets()
 
+    def test_folded_metadata_headers_rejected(self):
+        # Codex P2: a folded header ("mcp\n ==2.3.0") must not pass as a requirement.
+        for line in ['mcp\n ==2.3.0', 'mcp==2.3.0;\n sys_platform == "win32"']:
+            with self.subTest(line=line):
+                self.reset()
+                self.c.wheels[self.c.app] = ([line], '>=3.12', None)
+                self.rejects('unsupported requirement')
+        self.reset()
+        self.c.wheels['anyio-4.9.0-py3-none-any.whl'] = (fx.WHEELS['anyio-4.9.0-py3-none-any.whl'][0], '>=3.9,\n !=3.12.5', None)
+        self.rejects('unsupported specifier')
+
     def test_epoch_forms_rejected(self):
         # Codex P2: explicit epochs (0!3.12.5) must not bypass patch sampling.
         for rp in ['>=3.12,!=0!3.12.5', '!=0!3.12.5']:

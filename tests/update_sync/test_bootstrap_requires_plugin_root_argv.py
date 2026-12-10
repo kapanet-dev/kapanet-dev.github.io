@@ -115,7 +115,7 @@ class PluginRootArgv(unittest.TestCase):
                     e['launch'] = {'contained_bootstrap': True}
                 reports[row] = v.encode(e)
             with self.assertRaisesRegex(ValueError, '^launch fields$'):
-                v.verify_reports(raw, bound, reports, {k: v.sha(r) for k, r in reports.items()})
+                v.verify_reports(raw, bound, reports, {k: v.sha(r) for k, r in reports.items()}, None)
 
 
 if __name__ == '__main__':

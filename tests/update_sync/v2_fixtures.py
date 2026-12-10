@@ -134,15 +134,18 @@ def report(ns, payload, bound, row, *, launch_evidence=None):
                 launch=launch_evidence or launch(spec['host']))
 
 
-def run_flow(ns, fault, tmp):
+def run_flow(ns, fault, tmp, stable=None, sequence=1):
+    """stable: protected current production digest (None = first set); the payload baseline follows it."""
     tmp = Path(tmp)
-    c = Candidate(tmp)
+    c = Candidate(tmp, baseline=stable)
+    if fault == 'baseline': stable = c.payload['baseline_sha256'] = 'not-a-digest'; sequence = 2
+    if fault == 'protected baseline': c.payload['baseline_sha256'] = 'a' * 64; stable = 'b' * 64; sequence = 2
+    if fault == 'promotion baseline': sequence = 2
     if fault == 'unsupported schema': c.payload['schema'] = 1
     if fault == 'payload fields': c.payload['notes'] = 'x'
     if fault == 'source layout': c.payload['layout'] = 'legacy'
     if fault == 'release identity': c.payload['release']['commit'] = 'bad'
     if fault == 'source pins': c.payload['vendor'] = '0' * 40
-    if fault == 'baseline': c.payload['baseline_sha256'] = 'not-a-digest'
     if fault == 'app wheel':
         old = c.app; c.app = 'kapa_mcp-9.9.9-py3-none-any.whl'; c.wheels[c.app] = c.wheels.pop(old); c.payload['wheel'] = c.app
         for r in c.rows.values(): r['files'] = [c.app if n == old else n for n in r['files']]
@@ -201,8 +204,8 @@ def run_flow(ns, fault, tmp):
             if fault == 'isolated launch': L['cwd'] = L['project_cwd']
             if fault == 'package entry': L['entry_sha256'] = '8' * 64
         reports[row] = v.encode(e)
-    promotion = ns['verify_reports'](raw, bound, reports, {k: v.sha(r) for k, r in reports.items()})
-    promotion = ns['publication'](promotion, 0 if fault == 'promotion sequence' else 1, [])
+    promotion = ns['verify_reports'](raw, bound, reports, {k: v.sha(r) for k, r in reports.items()}, stable)
+    promotion = ns['publication'](promotion, 0 if fault == 'promotion sequence' else sequence, [], stable)
     if fault == 'promotion sequence':
         return promotion
     record = graw if fault == 'setup_required' else v.encode(promotion)

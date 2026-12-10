@@ -41,7 +41,7 @@ PAYLOAD_FIELDS = {'schema', 'layout', 'release', 'pins', 'vendor', 'knowledge_sk
 REPORT_FIELDS = {'binding', 'row', 'host', 'installed', 'assets', 'baseline_sha256', 'checks', 'capabilities', 'launch'}
 LAUNCH_FIELDS = {'server_id', 'declared_args', 'observed_argv', 'python', 'plugin_root', 'entry_realpath',
                  'entry_sha256', 'cwd', 'project_cwd', 'env_keys'}
-PROMOTION_FIELDS = {'schema', 'audience', 'binding', 'reports', 'sequence', 'withdrawn_sequences', 'notes_url'}
+PROMOTION_FIELDS = {'schema', 'audience', 'binding', 'reports', 'baseline_sha256', 'sequence', 'withdrawn_sequences', 'notes_url'}
 FORBIDDEN_ENV = re.compile(r'PYTHONPATH|PYTHONHOME|PYTHONUSERBASE|PYTHONSTARTUP|VIRTUAL_ENV|CONDA_PREFIX|(UV|PIP)_.*')
 META_LIMIT = 1 << 20
 
@@ -101,6 +101,13 @@ INF = float('inf')
 MAX_TEXT = 1000
 
 
+def plain(text, reason):
+    """Grammar input: printable ASCII plus space/tab only (no folded lines, \\r, \\x0b, \\x0c or unicode spaces)."""
+    if type(text) is not str or len(text) > MAX_TEXT or re.search(r'[^\t\x20-\x7e]', text):
+        bad(reason)
+    return text
+
+
 def version(text):
     m = VERSION.fullmatch(text) if type(text) is str else None
     if m is None:
@@ -120,13 +127,12 @@ def release(text):
 
 def specifiers(text, python=False):
     """Parse a specifier set into ((op, target, wildcard), ...); reject anything outside the subset."""
-    if type(text) is not str or len(text) > MAX_TEXT:
-        bad('unsupported specifier')
-    if not text.strip():
+    plain(text, 'unsupported specifier')
+    if not text.strip(' \t'):
         return ()
     out = []
     for clause in text.split(','):
-        m = re.fullmatch(r'\s*(==|!=|<=|>=|<|>)\s*([0-9][0-9a-z.]*?)(\.\*)?\s*', clause, re.ASCII)
+        m = re.fullmatch(r'[ \t]*(==|!=|<=|>=|<|>)[ \t]*([0-9][0-9a-z.]*?)(\.\*)?[ \t]*', clause, re.ASCII)
         if m is None or (m[3] and m[1] not in ('==', '!=')):
             bad('unsupported specifier')
         literal = PY_LITERAL if python else (re.compile(r'\d+(?:\.\d+)*') if m[3] else VERSION)
@@ -167,10 +173,9 @@ def satisfies(candidate, spec):
 
 def parse_marker(text):
     """Marker text -> AST ('or'|'and', [nodes]) or ('cmp', variable, op, literal). Syntax only."""
-    if type(text) is not str or len(text) > MAX_TEXT:
-        bad('unsupported marker')
-    tokens = re.findall(r"""\s*(\(|\)|==|!=|<=|>=|<|>|'[^'"]*'|"[^'"]*"|[A-Za-z_][A-Za-z0-9_]*|\S)""", text)
-    if ''.join(tokens).replace(' ', '') != re.sub(r'\s+', '', text) or not tokens:
+    plain(text, 'unsupported marker')
+    tokens = re.findall(r"""[ \t]*(\(|\)|==|!=|<=|>=|<|>|'[^'"]*'|"[^'"]*"|[A-Za-z_][A-Za-z0-9_]*|[^ \t])""", text)
+    if re.sub(r'[ \t]+', '', ''.join(tokens)) != re.sub(r'[ \t]+', '', text) or not tokens:
         bad('unsupported marker')
     tokens.append(None)
     at = [0]
@@ -233,14 +238,14 @@ def evaluate(node, env):
 
 def requirement(text):
     """Requires-Dist line -> (name, extras, specifier clauses, marker AST or None). Strict syntax only."""
-    if type(text) is not str or len(text) > MAX_TEXT:
-        bad('unsupported requirement')
-    m = re.fullmatch(rf'\s*({NAME})\s*(?:\[\s*((?:{NAME})(?:\s*,\s*{NAME})*)?\s*\])?\s*(\([^()]*\)|[^;()\[\]]*?)\s*(?:;(.*))?',
-                     text, re.ASCII | re.DOTALL)
-    if m is None or (m[4] is not None and not m[4].strip()):
+    plain(text, 'unsupported requirement')
+    w = r'[ \t]*'
+    m = re.fullmatch(rf'{w}({NAME}){w}(?:\[{w}((?:{NAME})(?:{w},{w}{NAME})*)?{w}\])?{w}(\([^()]*\)|[^;()\[\]]*?){w}(?:;(.*))?',
+                     text, re.ASCII)
+    if m is None or (m[4] is not None and not m[4].strip(' \t')):
         bad('unsupported requirement')
     spec = m[3][1:-1] if m[3].startswith('(') else m[3]
-    extras = frozenset(canon(e.strip()) for e in (m[2] or '').split(',') if e.strip())
+    extras = frozenset(canon(e.strip(' \t')) for e in (m[2] or '').split(',') if e.strip(' \t'))
     return canon(m[1]), extras, specifiers(spec), (parse_marker(m[4]) if m[4] is not None else None)
 
 
@@ -544,11 +549,14 @@ def check_launch(launch, host):
          'isolated launch')
 
 
-def verify_reports(payload, bound, reports, expected):
+def verify_reports(payload, bound, reports, expected, stable):
+    """stable: protected digest of the current production record (stable.lock), or None only before the first set."""
     p = validate(payload)
     gate(bound['payload_sha256'] == sha(payload) and bound['rows'] == {k: sha(encode(v)) for k, v in p['rows'].items()} and
          set(reports) == set(expected) == set(p['rows']), 'required reports')
-    checks = set(BASE_CHECKS) | ({'rollback'} if p['baseline_sha256'] else set())
+    # The candidate's baseline claim must equal protected state; a stable set makes rollback mandatory.
+    gate(p['baseline_sha256'] == stable, 'protected baseline')
+    checks = set(BASE_CHECKS) | ({'rollback'} if stable is not None else set())
     entries = set()
     for row, raw in sorted(reports.items()):
         e = decode(raw)
@@ -562,12 +570,14 @@ def verify_reports(payload, bound, reports, expected):
         check_launch(e['launch'], spec['host'])
         entries.add(e['launch']['entry_sha256'])
     gate(len(entries) == 1, 'package entry')
-    return dict(schema=SCHEMA, audience='kapa-production', binding=bound, reports=expected)
+    return dict(schema=SCHEMA, audience='kapa-production', binding=bound, reports=expected, baseline_sha256=stable)
 
 
-def publication(result, sequence, withdrawn):
+def publication(result, sequence, withdrawn, stable):
+    """stable: the same protected digest given to verify_reports. Only sequence 1 may have no baseline."""
     gate(type(sequence) is int and sequence > 0 and type(withdrawn) is list and
          all(type(i) is int and 0 < i < sequence for i in withdrawn) and withdrawn == sorted(set(withdrawn)), 'promotion sequence')
+    gate(result.get('baseline_sha256', 0) == stable and (stable is not None) == (sequence > 1), 'promotion baseline')
     return dict(result, sequence=sequence, withdrawn_sequences=withdrawn,
                 notes_url=f'https://kapanet-dev.github.io/updates/sets/{sequence}/')
 
