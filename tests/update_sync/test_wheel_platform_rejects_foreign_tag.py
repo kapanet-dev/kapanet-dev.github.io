@@ -133,13 +133,33 @@ class ForeignTag(unittest.TestCase):
         # Codex P2: only sampling X.Y.0 and a high patch let a 3.12.5-only dependency go missing.
         for mark in ['python_full_version == "3.12.5"', 'python_full_version != "3.12.5"',
                      'python_full_version >= "3.12.5" and python_full_version < "3.12.7"',
-                     'implementation_version == "3.12.5rc1" or python_full_version == "3.12.6"']:
+                     'python_full_version == "3.12.5" or python_full_version == "3.12.6"']:
             with self.subTest(mark=mark):
                 self.reset()
                 self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
                     ['anyio>=4.5', 'pydantic-core==2.33.2', 'pywin32>=310; sys_platform == "win32"',
                      f'missing-package; {mark}'], None, None)
                 self.rejects('undecidable marker')
+
+    def test_inactive_marker_lines_are_still_validated(self):
+        # Codex P2: pip parses every requirement first; a bad specifier behind a false marker is invalid.
+        for line in ['missing-package>=not-a-version; sys_platform == "does-not-exist"',
+                     'missing-package>=1; python_full_version == "0!3.12.5"',
+                     'missing-package>=1; extra == "never" and platform_release == "x"']:
+            with self.subTest(line=line):
+                self.reset()
+                self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
+                    ['anyio>=4.5', 'pydantic-core==2.33.2', 'pywin32>=310; sys_platform == "win32"', line], None, None)
+                with self.assertRaises(ValueError):
+                    self.assets()
+
+    def test_epoch_forms_rejected(self):
+        # Codex P2: explicit epochs (0!3.12.5) must not bypass patch sampling.
+        for rp in ['>=3.12,!=0!3.12.5', '!=0!3.12.5']:
+            with self.subTest(rp=rp):
+                self.reset()
+                self.c.wheels['anyio-4.9.0-py3-none-any.whl'] = (fx.WHEELS['anyio-4.9.0-py3-none-any.whl'][0], rp, None)
+                self.rejects('unsupported specifier')
 
     def test_patch_invariant_markers_accepted(self):
         self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
@@ -273,33 +293,48 @@ class ForeignTag(unittest.TestCase):
 
 class Parsers(unittest.TestCase):
     def test_specifiers(self):
-        yes = [('2.33.2', '==2.33.2'), ('4.9.0', '>=4.5,<5'), ('1.4.2', '~=1.4'), ('2.0', '==2.0.0'),
-               ('1.5.3', '!=1.4.*'), ('0.9', '<1.0'), ('1.0.1', '>1.0'), ('1.0rc1', '<1.0rc2'), ('1.0.post2', '>1.0.post1'), ('3.12.0', '>=3.12'), ('3', '')]
-        no = [('4.4', '>=4.5'), ('2.0.0', '~=1.4'), ('1.4.9', '!=1.4.*'), ('1.0.dev1', '>=1.0'), ('3.12.999', '<3.12.5'), ('1.0rc1', '<1.0'), ('1.0.dev1', '<1.0'), ('1.0.post1', '>1.0')]
+        yes = [('2.33.2', '==2.33.2'), ('4.9.0', '>=4.5,<5'), ('2.0', '==2.0.0'), ('1.5.3', '!=1.4.*'), ('0.9', '<1.0'),
+               ('1.0.1', '>1.0'), ('1.0rc1', '<1.0rc2'), ('1.0.post2', '>1.0.post1'), ('3.12.0', '>= 3.12'), ('3', ''),
+               ('2.5', '==2.*')]
+        no = [('4.4', '>=4.5'), ('1.4.9', '!=1.4.*'), ('1.0.dev1', '>=1.0'), ('3.12.999', '<3.12.5'), ('1.0rc1', '<1.0'),
+              ('1.0.dev1', '<1.0'), ('1.0.post1', '>1.0'), ('3.0', '==2.*')]
         for value, spec in yes:
             self.assertTrue(v.satisfies(value, spec), (value, spec))
         for value, spec in no:
             self.assertFalse(v.satisfies(value, spec), (value, spec))
-        for value, spec in [('1.0+local', '>=1'), ('1.0', '>=foo'), ('1.0', '=>1'), ('1.0', '~=1')]:
-            with self.assertRaises(ValueError):
+        for value, spec in [('1.0+local', '>=1'), ('1!1.0', '>=1'), ('1.0', '>=1!1.0'), ('1.0', '>=1.0+x'),
+                            ('1.0', '>=foo'), ('1.0', '=>1'), ('1.0', '~=1.4'), ('1.0', '===1.0'), ('1.0', '>=1.*'),
+                            ('1.0', '==1.0rc1.*'), ('1.0RC1', '>=1'), ('1.0', '>=1.0,'), ('1.0', '>=1.0 <2')]:
+            with self.assertRaises(ValueError, msg=(value, spec)):
                 v.satisfies(value, spec)
+        for spec in ['>=3.12.5.1', '>=3', '>=3.12rc1', '!=0!3.12.5', '>=3.12,<4.0.0+x']:
+            with self.assertRaises(ValueError, msg=spec):
+                v.specifiers(spec, python=True)
 
     def test_markers(self):
         env = v.environments(fx.LINUX)[0]
-        self.assertTrue(v.marker('sys_platform == "linux" and (python_version >= "3.10" or os_name == "nt")', env))
-        self.assertFalse(v.marker("platform_python_implementation != 'CPython'", env))
-        self.assertTrue(v.marker("'linux' in sys_platform and implementation_name not in 'pypy'", env))
-        for text in ['platform_release == "6"', 'sys_platform < "linux"', 'python_version >= "3" garbage', '(os_name == "nt"']:
-            with self.assertRaises(ValueError):
-                v.marker(text, env)
+        node = v.parse_marker('sys_platform == "linux" and (python_version >= "3.10" or platform_system == "Windows")')
+        self.assertTrue(v.evaluate(node, env))
+        self.assertFalse(v.evaluate(v.parse_marker("platform_python_implementation != 'CPython'"), env))
+        for text in ['platform_release == "6"', 'sys_platform < "linux"', 'python_version >= "3.10" garbage',
+                     '(sys_platform == "nt"', '"linux" == sys_platform', "'linux' in sys_platform",
+                     'python_full_version == "0!3.12.5"', 'python_full_version == "3.12.5+local"',
+                     'python_version == "3.12.5"', 'python_version ~= "3.12"', 'python_version === "3.12"',
+                     'extra != "cli"', 'os_name == "nt"', 'implementation_version >= "3.12"', 'sys_platform == linux',
+                     'sys_platform == " linux"', '', ' ', 'and', 'sys_platform == "linux" and', '((((((((((sys_platform == "linux"))))))))))']:
+            with self.assertRaises(ValueError, msg=text):
+                v.parse_marker(text)
 
     def test_requirements(self):
-        self.assertEqual(v.requirement('Typing_Extensions (>=4.5) ; python_version < "3.13"'),
-                         ('typing-extensions', set(), '>=4.5', 'python_version < "3.13"'))
-        self.assertEqual(v.requirement('uvicorn[Standard]>=0.31.1'), ('uvicorn', {'standard'}, '>=0.31.1', ''))
+        self.assertEqual(v.requirement('Typing_Extensions (>=4.5) ; python_version < "3.13"')[:3],
+                         ('typing-extensions', frozenset(), (('>=', '4.5', False),)))
+        self.assertEqual(v.requirement('uvicorn[Standard]>=0.31.1')[1], {'standard'})
         self.assertEqual(v.requirement('mcp[ cli ,  Rich_Text ]==2.3.0')[1], {'cli', 'rich-text'})
-        with self.assertRaises(ValueError):
-            v.requirement('pkg @ https://example.invalid/pkg.whl')
+        for text in ['pkg @ https://example.invalid/pkg.whl', 'missing-package>=not-a-version; sys_platform == "nope"',
+                     'pkg>=1;', 'pkg[cli', 'pkg (>=1', 'pkg>=0!1.0', 'pkg==1.0+local', 'pkg~=1.0', 'pkg===1.0',
+                     '-pkg', 'pkg; os_name == "nt"', 'pkg>=1 ; "12.5" in python_full_version']:
+            with self.assertRaises(ValueError, msg=text):
+                v.requirement(text)
 
 
 if __name__ == '__main__':
