@@ -1,0 +1,1 @@
+- 허브 `docs/index.md`·`docs/resources.md`·README를 역할 선택·공지의 단일 입구로 정리했다. 기본 로컬 `kapa`와 선택 `kapa-data`의 구분, 조회 0건과 ACTIVE 스냅샷 부재·손상의 구분, 서버 간 호출·자격 공유·공개 endpoint·네트워크 대체 조회가 없다는 점을 명시하고 설치 절차는 kapa_mcp 안내로만 연결한다.
