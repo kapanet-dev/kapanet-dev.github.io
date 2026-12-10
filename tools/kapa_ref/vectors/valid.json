@@ -1,0 +1,153 @@
+{
+  "$comment": "SPDX-License-Identifier: AGPL-3.0-only",
+  "vectors": [
+    {
+      "input": "edu/1/civil_law/1/01",
+      "id": "edu/1/civil_law/1/01",
+      "no_emit": false
+    },
+    {
+      "input": "edu/2/appraisal_practice/01/09",
+      "id": "edu/2/appraisal_practice/01/09",
+      "no_emit": false
+    },
+    {
+      "input": "edu/2/appraisal_practice/001/99",
+      "id": "edu/2/appraisal_practice/001/99",
+      "no_emit": false
+    },
+    {
+      "input": "edu/2/appraisal_practice/100/01#q1",
+      "id": "edu/2/appraisal_practice/100/01#q1",
+      "no_emit": false
+    },
+    {
+      "input": "edu/2/appraisal_practice/19/01#q1.2",
+      "id": "edu/2/appraisal_practice/19/01#q1.2",
+      "no_emit": false
+    },
+    {
+      "input": "law/011023",
+      "id": "law/011023",
+      "no_emit": false
+    },
+    {
+      "input": "law/011023@155005.20150604",
+      "id": "law/011023@155005.20150604",
+      "no_emit": false
+    },
+    {
+      "input": "law/011023@155005.20141204#a4-2",
+      "id": "law/011023@155005.20141204#a4-2",
+      "no_emit": false
+    },
+    {
+      "input": "law/011023#a4",
+      "id": "law/011023#a4",
+      "no_emit": false
+    },
+    {
+      "input": "apps@2100000229230#100-1",
+      "id": "apps@2100000229230#100-1",
+      "no_emit": false
+    },
+    {
+      "input": "case/광주고등법원/(전주)2017누1853",
+      "id": "case/광주고등법원/(전주)2017누1853",
+      "no_emit": false
+    },
+    {
+      "input": "interp/molit/토지정책과-1948",
+      "id": "interp/molit/토지정책과-1948",
+      "no_emit": false
+    },
+    {
+      "input": "issue/unpaid-land",
+      "id": "issue/unpaid-land",
+      "no_emit": false
+    },
+    {
+      "input": "faq/molit/lawgo/2284827",
+      "id": "faq/molit/lawgo/2284827",
+      "no_emit": false
+    },
+    {
+      "input": "identity-hold/molit/토지정책과-1730",
+      "id": "identity-hold/molit/토지정책과-1730",
+      "no_emit": false
+    },
+    {
+      "input": "skill/appraisal-practice",
+      "id": "skill/appraisal-practice",
+      "no_emit": false
+    },
+    {
+      "input": "hf/datasets/kapanet-dev/exam",
+      "id": "hf/datasets/kapanet-dev/exam",
+      "no_emit": false
+    },
+    {
+      "input": "law/011023@155005",
+      "id": "law/011023@155005",
+      "no_emit": true
+    },
+    {
+      "input": "law/011023@155005#a4",
+      "id": "law/011023@155005#a4",
+      "no_emit": true
+    },
+    {
+      "input": "law/011023@155005.20141204#a4-2-p3",
+      "id": "law/011023@155005.20141204#a4-2-p3",
+      "no_emit": true
+    },
+    {
+      "input": "law/011023#annex2",
+      "id": "law/011023#annex2",
+      "no_emit": true
+    },
+    {
+      "input": "appraisal_practice/19/01#q1",
+      "context": "edu/2",
+      "id": "edu/2/appraisal_practice/19/01#q1",
+      "no_emit": false
+    },
+    {
+      "input": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789ABCDEF01234567",
+      "id": "hf/datasets/kapanet-dev/exam",
+      "hf_commit": "0123456789abcdef0123456789abcdef01234567",
+      "no_emit": false,
+      "emitted": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567"
+    },
+    {
+      "input": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567",
+      "id": "hf/datasets/kapanet-dev/exam",
+      "hf_commit": "0123456789abcdef0123456789abcdef01234567",
+      "no_emit": false,
+      "emitted": "hf/datasets/kapanet-dev/exam@0123456789abcdef0123456789abcdef01234567"
+    }
+  ],
+  "canonicalize_law": [
+    {
+      "input": "law/011023@155005",
+      "dates": [
+        "20141204",
+        "20150604"
+      ],
+      "expected": {
+        "status": "effective date required",
+        "candidate_dates": [
+          "2014-12-04",
+          "2015-06-04"
+        ]
+      }
+    },
+    {
+      "input": "law/011023@155005#a4",
+      "dates": [
+        "20150604"
+      ],
+      "expected": "law/011023@155005.20150604#a4"
+    }
+  ]
+}
