@@ -1,16 +1,57 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Offline marketplace v2. Receipts and expected digests come from independent protected inputs."""
+"""Offline update-sync contract v2 (3-pin kapa_exam layout only). Canonical verifier.
+
+Receipts, expected digests and the single-use ledger come from independent protected
+inputs, never from the candidate. Policy checks use gate() with a unique reason;
+syntax errors in wheel/marker/version text use bad() and always fail closed.
+kapa_mcp vendors this file byte-for-byte; see README.md in this directory.
+"""
 import hashlib
 import json
+import ntpath
+import os
+import posixpath
 import re
+import zipfile
+from email.parser import BytesHeaderParser
+from pathlib import Path
 
-REPOS = {'kapa_edu_1', 'kapa_edu_2', 'kapa_skills', 'kapa_knowledge'}
-CHECKS = {'install','update','verify','rollback','interrupted_recovery','contained_bootstrap'}
+SCHEMA = 2
+LAYOUT = 'kapa_exam-first-second-shared'
+REPOS = ('kapa_exam', 'kapa_knowledge', 'kapa_skills')
+APP = 'kapa-mcp'
+PYTHON = '3.12'
+CLIENT = 'claude-code'
+SERVER_ID = 'plugin:kapa:kapa'
+ROOT_TOKEN = '${CLAUDE_PLUGIN_ROOT}'
+ENTRY = ROOT_TOKEN + '/entry.py'
+CAPABILITIES = ('kapa_get_comparisons', 'kapa_read_question')
+BASE_CHECKS = ('install', 'interrupted_recovery', 'update', 'verify')
+MAX_GLIBC = 28        # manylinux_2_28 or older
+MAX_MACOS = 14        # macosx_14_* or older
+# (os, arch) -> marker environment. Anything else is an unsupported platform.
+HOSTS = {
+    ('windows', 'x86_64'): dict(os_name='nt', sys_platform='win32', platform_system='Windows', platform_machine='AMD64'),
+    ('linux', 'x86_64'): dict(os_name='posix', sys_platform='linux', platform_system='Linux', platform_machine='x86_64'),
+    ('linux', 'aarch64'): dict(os_name='posix', sys_platform='linux', platform_system='Linux', platform_machine='aarch64'),
+    ('macos', 'arm64'): dict(os_name='posix', sys_platform='darwin', platform_system='Darwin', platform_machine='arm64'),
+}
+PAYLOAD_FIELDS = {'schema', 'layout', 'release', 'pins', 'vendor', 'knowledge_skills', 'wheel', 'files', 'rows', 'baseline_sha256'}
+REPORT_FIELDS = {'binding', 'row', 'host', 'installed', 'assets', 'baseline_sha256', 'checks', 'capabilities', 'launch'}
+LAUNCH_FIELDS = {'server_id', 'declared_args', 'observed_argv', 'python', 'plugin_root', 'entry_realpath',
+                 'entry_sha256', 'cwd', 'project_cwd', 'env_keys'}
+PROMOTION_FIELDS = {'schema', 'audience', 'binding', 'reports', 'sequence', 'withdrawn_sequences', 'notes_url'}
+FORBIDDEN_ENV = re.compile(r'PYTHONPATH|PYTHONHOME|PYTHONUSERBASE|PYTHONSTARTUP|VIRTUAL_ENV|CONDA_PREFIX|(UV|PIP)_.*')
+META_LIMIT = 1 << 20
 
 
 def gate(ok, reason):
     if not ok:
         raise ValueError(reason)
+
+
+def bad(reason):
+    raise ValueError(reason)
 
 
 def encode(obj):
@@ -24,68 +65,458 @@ def sha(raw):
 def decode(raw):
     def unique(pairs):
         result = dict(pairs)
-        gate(len(result) == len(pairs), 'duplicate key')
+        if len(result) != len(pairs):
+            bad('duplicate key')
         return result
     return json.loads(raw, object_pairs_hook=unique)
 
 
 def hexid(value, n=64):
-    return isinstance(value,str) and re.fullmatch(f'[0-9a-f]{{{n}}}', value) is not None
+    return type(value) is str and re.fullmatch(f'[0-9a-f]{{{n}}}', value) is not None
 
 
+def canon(name):
+    return re.sub(r'[-_.]+', '-', name).lower()
+
+
+# ---- PEP 440 subset (canonical forms only) ----
+VERSION = re.compile(r'(?:(\d+)!)?(\d+(?:\.\d+)*)(?:(a|b|rc)(\d+))?(?:\.post(\d+))?(?:\.dev(\d+))?')
+INF = float('inf')
+
+
+def version(text):
+    m = VERSION.fullmatch(text) if type(text) is str else None
+    if m is None:
+        bad('unsupported version')
+    rel = [int(x) for x in m[2].split('.')]
+    while len(rel) > 1 and rel[-1] == 0:
+        rel.pop()
+    pre = (('a', 'b', 'rc').index(m[3]), int(m[4])) if m[3] else None
+    post, dev = m[5], m[6]
+    prekey = pre or ((-INF,) if dev is not None and post is None else (INF,))
+    return (int(m[1] or 0), tuple(rel), prekey, (-INF,) if post is None else (int(post),),
+            (INF,) if dev is None else (int(dev),))
+
+
+def release(text):
+    return [int(x) for x in VERSION.fullmatch(text)[2].split('.')]
+
+
+def satisfies(candidate, spec):
+    """True if version text satisfies a comma-separated specifier set ('' = any)."""
+    v = version(candidate)
+    for clause in filter(None, (c.strip() for c in spec.split(','))):
+        m = re.fullmatch(r'(===|~=|==|!=|<=|>=|<|>)\s*(\S+)', clause)
+        if m is None:
+            bad('unsupported specifier')
+        op, target = m.groups()
+        if op == '===':
+            ok = candidate == target
+        elif op in ('==', '!=') and target.endswith('.*'):
+            base = version(target[:-2])
+            prefix = release(target[:-2])
+            ok = (release(candidate) + [0] * len(prefix))[:len(prefix)] == prefix and v[0] == base[0]
+            ok = ok if op == '==' else not ok
+        elif op == '~=':
+            floor = version(target)
+            parts = release(target)
+            if len(parts) < 2:
+                bad('unsupported specifier')
+            ok = v >= floor and satisfies(candidate, '==' + '.'.join(map(str, parts[:-1])) + '.*')
+        else:
+            t = version(target)
+            ok = {'==': v == t, '!=': v != t, '<=': v <= t, '>=': v >= t, '<': v < t, '>': v > t}[op]
+            # Exclusive ordering: <V excludes pre-releases of V, >V excludes post-releases of V.
+            if op == '<' and (t[2], t[4]) == ((INF,), (INF,)) and v[:2] == t[:2] and (v[2], v[4]) != ((INF,), (INF,)):
+                ok = False
+            if op == '>' and t[3] == (-INF,) and v[:3] == t[:3] and v[3] != (-INF,):
+                ok = False
+        if not ok:
+            return False
+    return True
+
+
+# ---- PEP 508 markers and requirements ----
+TOKEN = re.compile(r"\s*(\(|\)|===|==|!=|<=|>=|~=|<|>|not\s+in\b|in\b|and\b|or\b|'[^']*'|\"[^\"]*\"|[a-z_]+)")
+VERSION_VARS = {'python_version', 'python_full_version', 'implementation_version'}
+
+
+def marker(text, env):
+    tokens, pos = [], 0
+    text = text.strip()
+    while pos < len(text):
+        m = TOKEN.match(text, pos)
+        if m is None:
+            bad('unsupported marker')
+        tokens.append('not in' if m[1].startswith('not') else m[1])
+        pos = m.end()
+    tokens.append(None)
+    at = [0]
+
+    def take():
+        at[0] += 1
+        return tokens[at[0] - 1]
+
+    def value():
+        t = take()
+        if t and t[0] in '\'"':
+            return False, t[1:-1]
+        if t not in env:
+            bad('unsupported marker')
+        return t in VERSION_VARS, env[t]
+
+    def atom():
+        if tokens[at[0]] == '(':
+            take()
+            result = expr()
+            if take() != ')':
+                bad('unsupported marker')
+            return result
+        lv, left = value()
+        op = take()
+        if op not in ('==', '!=', '<=', '>=', '<', '>', '~=', '===', 'in', 'not in'):
+            bad('unsupported marker')
+        rv, right = value()
+        if 'extra' in (tokens[at[0] - 3], tokens[at[0] - 1]):
+            left, right = canon(left), canon(right)
+        if op == 'in':
+            return left in right
+        if op == 'not in':
+            return left not in right
+        if lv or rv:
+            return satisfies(left, op + right)
+        if op not in ('==', '!='):
+            bad('unsupported marker')
+        return (left == right) == (op == '==')
+
+    def conj():
+        result = atom()
+        while tokens[at[0]] == 'and':
+            take()
+            result = atom() and result
+        return result
+
+    def expr():
+        result = conj()
+        while tokens[at[0]] == 'or':
+            take()
+            result = conj() or result
+        return result
+
+    result = expr()
+    if tokens[at[0]] is not None:
+        bad('unsupported marker')
+    return result
+
+
+def requirement(text):
+    left, _, mark = text.partition(';')
+    m = re.fullmatch(r'\s*([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*(?:\[([^\]]*)\])?\s*(.*?)\s*', left)
+    if m is None or m[3].startswith('@'):
+        bad('unsupported requirement')
+    spec = m[3][1:-1].strip() if m[3].startswith('(') and m[3].endswith(')') else m[3]
+    extras = {canon(e) for e in (m[2] or '').split(',') if e.strip()}
+    return canon(m[1]), extras, spec, mark.strip()
+
+
+def environments(host, extra=''):
+    """Marker environments spanning the supported patch range; decisions must agree."""
+    base = dict(HOSTS[(host['os'], host['arch'])], python_version=host['python'], extra=extra,
+                implementation_name='cpython', platform_python_implementation='CPython')
+    return [dict(base, python_full_version=f"{host['python']}.{p}", implementation_version=f"{host['python']}.{p}")
+            for p in (0, 999)]
+
+
+def applies(mark, host, extras):
+    if not mark:
+        return True
+    result = False
+    for extra in sorted(extras | {''}):   # each requested extra is decided separately
+        decisions = {marker(mark, env) for env in environments(host, extra)}
+        if len(decisions) != 1:
+            bad('undecidable marker')   # differs within the supported patch range
+        result = result or True in decisions
+    return result
+
+
+# ---- wheel tags ----
+def wheel_name(name):
+    m = re.fullmatch(r'([A-Za-z0-9](?:[A-Za-z0-9._]*[A-Za-z0-9])?)-([^-]+)(?:-\d[^-]*)?-([^-]+)-([^-]+)-([^-]+)\.whl', name)
+    if m is None:
+        bad('unsupported wheel name')
+    version(m[2])
+    tags = {(i, a, p) for i in m[3].split('.') for a in m[4].split('.') for p in m[5].split('.')}
+    return canon(m[1]), m[2], tags
+
+
+def platform_ok(tag, host):
+    arch = host['arch']
+    if tag == 'any':
+        return True
+    if host['os'] == 'windows':
+        return tag == 'win_amd64'
+    if host['os'] == 'linux':
+        legacy = {'manylinux2014_' + arch} | ({'manylinux1_x86_64', 'manylinux2010_x86_64'} if arch == 'x86_64' else set())
+        m = re.fullmatch(r'manylinux_2_(\d+)_' + arch, tag)
+        return tag in legacy or (m is not None and int(m[1]) <= MAX_GLIBC)
+    m = re.fullmatch(r'macosx_(\d+)_(\d+)_(arm64|universal2)', tag)
+    return m is not None and int(m[1]) <= MAX_MACOS
+
+
+def tag_ok(tag, host):
+    i, a, p = tag
+    minor = int(host['python'].split('.')[1])
+    cp = re.fullmatch(r'cp3(\d+)', i)
+    py = re.fullmatch(r'py3(\d*)', i)
+    python_ok = ((i == f'cp3{minor}' and a in {f'cp3{minor}', 'abi3', 'none'}) or
+                 (cp is not None and int(cp[1]) <= minor and a == 'abi3') or
+                 (py is not None and (py[1] == '' or int(py[1]) <= minor) and a == 'none'))
+    return python_ok and platform_ok(p, host)
+
+
+# ---- payload ----
 def validate(raw):
     p = decode(raw)
-    gate(set(p)=={'schema','release','pins','vendor','knowledge_skills','wheel','files','rows','baseline_sha256'} and type(p['schema']) is int and p['schema']==2,'marketplace schema')
-    r=p['release']; pins=p['pins']; files=p['files']; rows=p['rows']
-    gate(set(r)=={'repo','tag','commit'} and r['repo']=='kapanet-dev/kapa_mcp' and re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+',r['tag']) and hexid(r['commit'],40),'release identity')
-    gate(set(pins)==REPOS and all(hexid(v,40) for v in pins.values()) and pins['kapa_skills']==p['knowledge_skills']==p['vendor'] and hexid(p['baseline_sha256']),'source pins')
-    gate(p['wheel']==f"kapa_mcp-{r['tag'][1:]}-py3-none-any.whl",'app wheel')
-    for n,f in files.items():
-        gate(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+-]*',n) and set(f)=={'size','sha256','url'} and type(f['size']) is int and f['size']>0 and hexid(f['sha256']) and f['url']==f"https://github.com/{r['repo']}/releases/download/{r['tag']}/B-{n}",'asset metadata')
-    used=set(); common={p['wheel'],*(n+'.bundle' for n in REPOS)}
-    gate(type(rows) is dict and rows,'empty rows')
-    for row, entry in rows.items():
-        host=entry['host']; names=entry['files']
-        gate(re.fullmatch(r'[a-z0-9.-]+',row) and set(entry)=={'host','files'} and set(host)=={'os','arch','client','client_version','python'} and all(type(x) is str and x.strip() for x in host.values()) and host['client']=='claude-code','unsupported host')
-        gate(type(names) is list and names==sorted(set(names)) and common < set(names) <= set(files) and all(n.endswith('.whl') for n in set(names)-common),'row closure')
+    gate(type(p) is dict and type(p.get('schema')) is int and p['schema'] == SCHEMA, 'unsupported schema')
+    gate(set(p) == PAYLOAD_FIELDS, 'payload fields')
+    r, pins, files, rows = p['release'], p['pins'], p['files'], p['rows']
+    gate(p['layout'] == LAYOUT and type(pins) is dict and sorted(pins) == list(REPOS), 'source layout')
+    gate(type(r) is dict and set(r) == {'repo', 'tag', 'commit'} and r['repo'] == 'kapanet-dev/kapa_mcp' and
+         re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', r['tag']) is not None and hexid(r['commit'], 40), 'release identity')
+    gate(all(hexid(v, 40) for v in pins.values()) and pins['kapa_skills'] == p['knowledge_skills'] == p['vendor'], 'source pins')
+    gate(p['baseline_sha256'] is None or hexid(p['baseline_sha256']), 'baseline')
+    gate(p['wheel'] == f"kapa_mcp-{r['tag'][1:]}-py3-none-any.whl", 'app wheel')
+    gate(type(files) is dict and all(
+        re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.+-]*', n) and type(f) is dict and set(f) == {'size', 'sha256', 'url'} and
+        type(f['size']) is int and f['size'] > 0 and hexid(f['sha256']) and
+        f['url'] == f"https://github.com/{r['repo']}/releases/download/{r['tag']}/B-{n}" for n, f in files.items()), 'asset metadata')
+    gate(type(rows) is dict and rows, 'empty rows')
+    used = set()
+    common = {p['wheel'], *(n + '.bundle' for n in REPOS)}
+    for row, entry in sorted(rows.items()):
+        host = entry.get('host') if type(entry) is dict else None
+        gate(re.fullmatch(r'[a-z0-9.-]+', row) is not None and type(entry) is dict and set(entry) == {'host', 'files'} and type(host) is dict and
+             set(host) == {'os', 'arch', 'client', 'client_version', 'python'} and
+             all(type(x) is str and x.strip() for x in host.values()), 'row fields')
+        gate((host['os'], host['arch']) in HOSTS and host['python'] == PYTHON and host['client'] == CLIENT, 'unsupported host')
+        names = entry['files']
+        gate(type(names) is list and names == sorted(set(names)) and common <= set(names) <= set(files) and
+             all(n.endswith('.whl') for n in set(names) - common), 'row closure')
+        parsed = [wheel_name(n) for n in names if n.endswith('.whl')]
+        gate(len({d for d, _, _ in parsed}) == len(parsed), 'duplicate distribution')
+        gate(all(any(tag_ok(t, host) for t in tags) for _, _, tags in parsed), 'wheel platform')
         used.update(names)
-    gate(used==set(files),'orphan file')
+    gate(used == set(files), 'orphan file')
     return p
 
 
-def binding(payload, candidate, package_sha256):
-    p=validate(payload)
-    gate(all(p['release'][k]==candidate[k] for k in p['release']) and hexid(candidate['artifact_sha256']) and type(candidate['artifact_id']) is int and candidate['artifact_id']>0 and hexid(package_sha256),'candidate identity')
-    return dict(candidate=candidate,payload_sha256=sha(payload),package_sha256=package_sha256,
-                rows={k:sha(encode(v)) for k,v in p['rows'].items()})
+def file_digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 16), b''):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def authorize_trial(raw, protected_digest, bound, run, attempt, now):
-    a=decode(raw)
-    gate(sha(raw)==protected_digest,'staging authorization digest')
-    gate(a['audience']=='kapa-u4' and a['schema']==2 and a['binding']==bound,'staging scope')
-    gate((a['run'],a['attempt'])==(run,attempt) and type(a['expires']) is int and now<a['expires'],'expired or wrong rehearsal')
+def wheel_metadata(path):
+    with zipfile.ZipFile(path) as z:
+        roots = {i.filename.split('/', 1)[0] for i in z.infolist()}
+        info = [d for d in roots if d.endswith('.dist-info')]
+        if len(info) != 1:
+            bad('unsupported wheel layout')
+        out = []
+        for member in ('METADATA', 'WHEEL'):
+            entry = z.getinfo(f'{info[0]}/{member}')
+            if entry.file_size > META_LIMIT:
+                bad('unsupported wheel layout')
+            out.append(BytesHeaderParser().parsebytes(z.read(entry)))
+    return out
+
+
+def bundle_head(path):
+    with path.open('rb') as stream:
+        head = stream.read(1 << 16)
+    lines = head.split(b'\n')
+    if lines[0] not in (b'# v2 git bundle', b'# v3 git bundle') or b'' not in lines[1:]:
+        bad('unsupported bundle')
+    body = [x.decode('ascii', 'replace') for x in lines[1:lines.index(b'', 1)]]
+    caps = [x for x in body if x.startswith('@')]
+    return caps, [x for x in body if not x.startswith('@')]
+
+
+def verify_assets(raw, assets):
+    """Bytes, bundle heads and per-row transitive wheel closure from real files (not producer claims)."""
+    p = validate(raw)
+    root = Path(assets)
+    for name, info in sorted(p['files'].items()):
+        path = root / name
+        gate(not path.is_symlink() and path.is_file() and path.stat().st_size == info['size'] and
+             file_digest(path) == info['sha256'], 'asset bytes')
+    for repo in REPOS:
+        caps, refs = bundle_head(root / (repo + '.bundle'))
+        gate(caps in ([], ['@object-format=sha1']) and refs == [f"{p['pins'][repo]} refs/heads/snapshot"], 'bundle head')
+    for row, entry in sorted(p['rows'].items()):
+        host = entry['host']
+        dists = {}
+        for name in (n for n in entry['files'] if n.endswith('.whl')):
+            dist, ver, tags = wheel_name(name)
+            meta, wheel = wheel_metadata(root / name)
+            gate(canon(meta.get('Name', '')) == dist and meta.get('Version') == ver and
+                 {tuple(t.split('-')) for t in wheel.get_all('Tag') or []} == tags, 'wheel metadata')
+            needs = meta.get('Requires-Python') or ''
+            gate(all(satisfies(f"{host['python']}.{x}", needs) for x in (0, 999)), 'requires python')
+            dists[dist] = (ver, meta.get_all('Requires-Dist') or [])
+        reached, todo = {}, [(APP, frozenset())]
+        while todo:
+            dist, extras = todo.pop()
+            if extras <= reached.get(dist, frozenset()) and dist in reached:
+                continue
+            reached[dist] = reached.get(dist, frozenset()) | extras
+            for line in dists[dist][1]:
+                name, want, spec, mark = requirement(line)
+                if applies(mark, host, set(reached[dist])):
+                    gate(name in dists and satisfies(dists[name][0], spec), 'missing dependency')
+                    todo.append((name, frozenset(want)))
+        gate(set(reached) == set(dists), 'unrequired wheel')
+    return p
+
+
+def binding(payload, candidate, package_sha256, assets):
+    p = verify_assets(payload, assets)
+    gate(type(candidate) is dict and all(candidate.get(k) == p['release'][k] for k in p['release']) and
+         hexid(candidate.get('artifact_sha256')) and type(candidate.get('artifact_id')) is int and
+         candidate['artifact_id'] > 0 and hexid(package_sha256), 'candidate identity')
+    return dict(candidate=candidate, payload_sha256=sha(payload), package_sha256=package_sha256,
+                rows={k: sha(encode(v)) for k, v in sorted(p['rows'].items())})
+
+
+# ---- U4 approval: single use ----
+class DirectoryLedger:
+    """Durable claim store. Must live outside every trial/candidate directory and outlive the attempt."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        if self.root.is_symlink() or not self.root.is_dir():
+            bad('ledger unavailable')
+
+    def claim(self, key, record):
+        path = self.root / key
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0), 0o600)
+        except FileExistsError:
+            return False
+        try:
+            os.write(fd, record)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        if hasattr(os, 'O_DIRECTORY'):
+            d = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(d)
+            finally:
+                os.close(d)
+        return True
+
+
+def consume_trial(raw, protected_digest, bound, run, attempt, now, ledger):
+    """Authorize one U4 rehearsal. The claim is recorded before any trial runs and is never released."""
+    a = decode(raw)
+    gate(sha(raw) == protected_digest, 'staging authorization digest')
+    gate(type(a) is dict and set(a) == {'schema', 'audience', 'binding', 'run', 'attempt', 'expires'} and
+         a['audience'] == 'kapa-u4' and a['schema'] == SCHEMA and a['binding'] == bound, 'staging scope')
+    gate(type(run) is int and type(attempt) is int and run > 0 and attempt > 0 and
+         (a['run'], a['attempt']) == (run, attempt) and type(a['expires']) is int and type(now) is int and
+         now < a['expires'], 'expired or wrong rehearsal')
+    gate(ledger.claim(f'u4-{run}-{attempt}', encode(dict(approval_sha256=sha(raw), run=run, attempt=attempt, at=now))) is True,
+         'approval already used')
+
+
+# ---- reports, promotion, production ----
+def contained(path, root, windows):
+    mod = ntpath if windows else posixpath
+    path, root = (mod.normcase(mod.normpath(x)) for x in (path, root))
+    return path != root and path.startswith(root.rstrip(mod.sep) + mod.sep)
+
+
+def check_launch(launch, host):
+    win = host['os'] == 'windows'
+    mod = ntpath if win else posixpath
+    gate(type(launch) is dict and set(launch) == LAUNCH_FIELDS and launch['server_id'] == SERVER_ID and
+         all(type(launch[k]) is str and mod.isabs(launch[k]) for k in ('python', 'plugin_root', 'entry_realpath', 'cwd', 'project_cwd')) and
+         type(launch['declared_args']) is list and type(launch['observed_argv']) is list and hexid(launch['entry_sha256']) and
+         type(launch['env_keys']) is list and all(type(x) is str for x in launch['declared_args'] + launch['observed_argv'] + launch['env_keys']),
+         'launch fields')
+    args = launch['declared_args']
+    gate(args.count(ENTRY) == 1 and args[:args.index(ENTRY)] == ['-I', '-B'] and
+         sum(ROOT_TOKEN in x for x in args) == 1, 'plugin root argv')
+    root = launch['plugin_root']
+    expected = [launch['python']] + [x.replace(ROOT_TOKEN, root) for x in args]
+    gate(len(launch['observed_argv']) == len(expected) and all('${' not in x for x in launch['observed_argv']) and
+         all(mod.normcase(mod.normpath(o)) == mod.normcase(mod.normpath(e)) for o, e in zip(launch['observed_argv'], expected)),
+         'host substitution')
+    gate(contained(launch['entry_realpath'], root, win) and
+         mod.normcase(mod.normpath(launch['entry_realpath'])) == mod.normcase(mod.normpath(expected[3])), 'contained bootstrap')
+    gate(mod.normcase(mod.normpath(launch['cwd'])) != mod.normcase(mod.normpath(launch['project_cwd'])) and
+         not contained(launch['cwd'], launch['project_cwd'], win) and
+         not contained(launch['python'], launch['project_cwd'], win) and
+         'KAPA_TRANSPORT' in launch['env_keys'] and not any(FORBIDDEN_ENV.fullmatch(k.upper()) for k in launch['env_keys']),
+         'isolated launch')
 
 
 def verify_reports(payload, bound, reports, expected):
-    p=validate(payload)
-    gate(bound['payload_sha256']==sha(payload) and set(reports)==set(expected)==set(p['rows']),'required reports')
-    for row,raw in reports.items():
-        e=decode(raw); spec=p['rows'][row]
-        gate(sha(raw)==expected[row] and e['binding']==bound and e['row']==row and e['host']==spec['host'],'report provenance')
-        gate(e['installed']==p['pins'] and e['assets']=={n:p['files'][n]['sha256'] for n in spec['files']} and e['baseline_sha256']==p['baseline_sha256'],'observed closure')
-        gate(set(e['checks'])==CHECKS and all(v is True for v in e['checks'].values()) and 'kapa_read_question' in e['capabilities'] and 'kapa_get_comparisons' in e['capabilities'],'host evidence')
-    return dict(schema=2,audience='kapa-production',binding=bound,reports=expected)
+    p = validate(payload)
+    gate(bound['payload_sha256'] == sha(payload) and bound['rows'] == {k: sha(encode(v)) for k, v in p['rows'].items()} and
+         set(reports) == set(expected) == set(p['rows']), 'required reports')
+    checks = set(BASE_CHECKS) | ({'rollback'} if p['baseline_sha256'] else set())
+    entries = set()
+    for row, raw in sorted(reports.items()):
+        e = decode(raw)
+        spec = p['rows'][row]
+        gate(sha(raw) == expected[row] and type(e) is dict and set(e) == REPORT_FIELDS and e['binding'] == bound and
+             e['row'] == row and e['host'] == spec['host'], 'report provenance')
+        gate(e['installed'] == p['pins'] and e['assets'] == {n: p['files'][n]['sha256'] for n in spec['files']} and
+             e['baseline_sha256'] == p['baseline_sha256'], 'observed closure')
+        gate(type(e['checks']) is dict and set(e['checks']) == checks and all(v is True for v in e['checks'].values()) and
+             type(e['capabilities']) is list and set(CAPABILITIES) <= set(e['capabilities']), 'host evidence')
+        check_launch(e['launch'], spec['host'])
+        entries.add(e['launch']['entry_sha256'])
+    gate(len(entries) == 1, 'package entry')
+    return dict(schema=SCHEMA, audience='kapa-production', binding=bound, reports=expected)
 
 
 def publication(result, sequence, withdrawn):
     gate(type(sequence) is int and sequence > 0 and type(withdrawn) is list and
-         all(type(i) is int and 0 < i < sequence for i in withdrawn) and withdrawn==sorted(set(withdrawn)), 'promotion sequence')
+         all(type(i) is int and 0 < i < sequence for i in withdrawn) and withdrawn == sorted(set(withdrawn)), 'promotion sequence')
     return dict(result, sequence=sequence, withdrawn_sequences=withdrawn,
                 notes_url=f'https://kapanet-dev.github.io/updates/sets/{sequence}/')
 
 
 def serve(record, stable_digest, bound, row):
-    """Production launch predicate. No staging token, environment override or fallback slot."""
-    p=decode(record)
-    gate(stable_digest==sha(record) and p.get('audience')=='kapa-production' and p.get('schema')==2 and type(p.get('sequence')) is int and p['sequence']>0 and p.get('binding')==bound and row in bound['rows'] and set(p['reports'])==set(bound['rows']),'setup_required')
+    """Production launch predicate. No U4 approval, environment override or fallback slot."""
+    p = decode(record)
+    gate(type(p) is dict and set(p) == PROMOTION_FIELDS and stable_digest == sha(record) and
+         p['audience'] == 'kapa-production' and p['schema'] == SCHEMA and type(p['sequence']) is int and
+         p['sequence'] > 0 and p['binding'] == bound and row in bound['rows'] and set(p['reports']) == set(bound['rows']),
+         'setup_required')
+
+
+def verifier_sha256():
+    return file_digest(Path(__file__))
+
+
+if __name__ == '__main__':
+    import argparse
+    import sys
+    ap = argparse.ArgumentParser(description='Verify an update-sync v2 payload against staged files (offline).')
+    ap.add_argument('payload', type=Path)
+    ap.add_argument('assets', type=Path)
+    a = ap.parse_args()
+    try:
+        raw = a.payload.read_bytes()
+        p = verify_assets(raw, a.assets)
+    except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
+        print(json.dumps({'ok': False, 'reason': str(error)}))
+        sys.exit(1)
+    print(json.dumps({'ok': True, 'payload_sha256': sha(raw), 'verifier_sha256': verifier_sha256(),
+                      'rows': {k: sha(encode(v)) for k, v in sorted(p['rows'].items())}}, sort_keys=True))

@@ -1,0 +1,166 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+"""P2 gate (1): Python/ABI and OS/arch wheel tags, real wheel metadata and per-row transitive closure."""
+import tempfile
+import unittest
+
+import v2_fixtures as fx
+from v2_fixtures import v
+
+LINUX = 'linux-x86-64-claude'
+WIN = 'windows-x86-64-claude'
+
+
+class ForeignTag(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.c = fx.Candidate(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def reset(self):
+        self.tearDown()
+        self.setUp()
+
+    def assets(self):
+        return v.verify_assets(self.c.build(), self.c.assets)
+
+    def rejects(self, reason):
+        with self.assertRaisesRegex(ValueError, '^' + reason + '$'):
+            self.assets()
+
+    def swap(self, row, old, new, requires=(), rp=None, tags=None):
+        self.c.wheels[new] = (list(requires), rp, tags)
+        files = self.c.rows[row]['files']
+        files[files.index(old)] = new
+
+    def test_two_platform_rows_accepted(self):
+        p = self.assets()
+        self.assertIn('pywin32-312-cp312-cp312-win_amd64.whl', p['rows'][WIN]['files'])
+        self.assertNotIn('pywin32-312-cp312-cp312-win_amd64.whl', p['rows'][LINUX]['files'])
+
+    def test_windows_only_wheel_on_linux_row(self):
+        self.swap(LINUX, fx.LINUX_CORE, fx.WIN_CORE)
+        self.rejects('wheel platform')
+
+    def test_renamed_windows_wheel_on_linux_row(self):
+        self.c.wheels[fx.LINUX_CORE] = ([], '>=3.9', ['cp312-cp312-win_amd64'])
+        self.rejects('wheel metadata')
+
+    def test_foreign_python_and_platform_tags(self):
+        for name in ['pydantic_core-2.33.2-cp313-cp313-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-musllinux_1_2_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux_2_34_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux_2_17_aarch64.whl',
+                     'pydantic_core-2.33.2-pp310-pypy310_pp73-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-macosx_11_0_arm64.whl',
+                     'pydantic_core-2.33.2-cp313-abi3-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-none-linux_x86_64.whl']:
+            with self.subTest(name=name):
+                self.reset()
+                self.swap(LINUX, fx.LINUX_CORE, name)
+                self.rejects('wheel platform')
+
+    def test_compatible_tags_accepted(self):
+        for name in ['pydantic_core-2.33.2-cp39-abi3-manylinux_2_28_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux1_x86_64.whl',
+                     'pydantic_core-2.33.2-py2.py3-none-any.whl']:
+            with self.subTest(name=name):
+                self.reset()
+                self.swap(LINUX, fx.LINUX_CORE, name)
+                self.assets()
+
+    def test_marker_only_dependency_must_follow_the_row(self):
+        self.c.rows[WIN]['files'].remove('pywin32-312-cp312-cp312-win_amd64.whl')
+        self.rejects('missing dependency')
+        self.reset()
+        self.c.rows[LINUX]['files'].append('pywin32-312-cp312-cp312-win_amd64.whl')
+        self.rejects('wheel platform')
+
+    def test_transitive_dependency_missing_or_wrong_version(self):
+        self.c.rows[LINUX]['files'].remove('typing_extensions-4.14.0-py3-none-any.whl')
+        self.rejects('missing dependency')
+        self.reset()
+        self.swap(LINUX, fx.LINUX_CORE, 'pydantic_core-2.33.1-cp312-cp312-manylinux_2_17_x86_64.whl')
+        self.rejects('missing dependency')
+
+    def test_unrequested_extra_and_unused_wheels_rejected(self):
+        self.c.wheels['typer-0.16.0-py3-none-any.whl'] = ([], None, None)
+        self.c.rows[LINUX]['files'].append('typer-0.16.0-py3-none-any.whl')
+        self.rejects('unrequired wheel')
+
+    def test_requested_extra_is_followed(self):
+        self.c.wheels[self.c.app] = (['mcp[cli]==2.3.0'], '>=3.12', None)
+        self.rejects('missing dependency')
+        self.c.wheels['typer-0.16.0-py3-none-any.whl'] = ([], None, None)
+        for row in self.c.rows.values():
+            row['files'].append('typer-0.16.0-py3-none-any.whl')
+        self.assets()
+
+    def test_requires_python(self):
+        self.c.wheels['anyio-4.9.0-py3-none-any.whl'] = ([], '<3.12', None)
+        self.rejects('requires python')
+
+    def test_undecidable_patch_marker(self):
+        self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (['anyio>=4.5; python_full_version < "3.12.4"', 'pydantic-core==2.33.2',
+                                                        'pywin32>=310; sys_platform == "win32"'], None, None)
+        self.rejects('undecidable marker')
+
+    def test_unsupported_hosts(self):
+        for key, value in [('os', 'freebsd'), ('arch', 'arm64'), ('python', '3.13'), ('python', '3.12.1'), ('client', 'codex')]:
+            with self.subTest(**{key: value}):
+                self.reset()
+                self.c.rows[LINUX]['host'][key] = value
+                self.rejects('unsupported host')
+
+    def test_legacy_four_pin_layout_and_v1_rejected(self):
+        self.c.payload['pins'] = dict(kapa_edu_1='1' * 40, kapa_edu_2='2' * 40, kapa_skills='a' * 40, kapa_knowledge='f' * 40)
+        self.rejects('source layout')
+        self.reset()
+        self.c.payload['schema'] = 1
+        self.rejects('unsupported schema')
+        for raw in [b'{"schema":"2"}', b'[]', b'{"schema":true}']:
+            with self.assertRaisesRegex(ValueError, '^unsupported schema$'):
+                v.validate(raw)
+
+    def test_bundle_head_must_be_the_pin(self):
+        self.c.bundles['kapa_skills'] = b'# v2 git bundle\n-' + b'1' * 40 + b' base\n' + fx.PINS['kapa_skills'].encode() + \
+            b' refs/heads/snapshot\n\nPACK'
+        self.rejects('bundle head')
+        self.reset()
+        self.c.bundles['kapa_skills'] = fx.bundle_bytes(fx.PINS['kapa_skills'], version=3)
+        self.assets()
+
+
+class Parsers(unittest.TestCase):
+    def test_specifiers(self):
+        yes = [('2.33.2', '==2.33.2'), ('4.9.0', '>=4.5,<5'), ('1.4.2', '~=1.4'), ('2.0', '==2.0.0'),
+               ('1.5.3', '!=1.4.*'), ('0.9', '<1.0'), ('1.0.1', '>1.0'), ('1.0rc1', '<1.0rc2'), ('1.0.post2', '>1.0.post1'), ('3.12.0', '>=3.12'), ('3', '')]
+        no = [('4.4', '>=4.5'), ('2.0.0', '~=1.4'), ('1.4.9', '!=1.4.*'), ('1.0.dev1', '>=1.0'), ('3.12.999', '<3.12.5'), ('1.0rc1', '<1.0'), ('1.0.dev1', '<1.0'), ('1.0.post1', '>1.0')]
+        for value, spec in yes:
+            self.assertTrue(v.satisfies(value, spec), (value, spec))
+        for value, spec in no:
+            self.assertFalse(v.satisfies(value, spec), (value, spec))
+        for value, spec in [('1.0+local', '>=1'), ('1.0', '>=foo'), ('1.0', '=>1'), ('1.0', '~=1')]:
+            with self.assertRaises(ValueError):
+                v.satisfies(value, spec)
+
+    def test_markers(self):
+        env = v.environments(fx.LINUX)[0]
+        self.assertTrue(v.marker('sys_platform == "linux" and (python_version >= "3.10" or os_name == "nt")', env))
+        self.assertFalse(v.marker("platform_python_implementation != 'CPython'", env))
+        self.assertTrue(v.marker("'linux' in sys_platform and implementation_name not in 'pypy'", env))
+        for text in ['platform_release == "6"', 'sys_platform < "linux"', 'python_version >= "3" garbage', '(os_name == "nt"']:
+            with self.assertRaises(ValueError):
+                v.marker(text, env)
+
+    def test_requirements(self):
+        self.assertEqual(v.requirement('Typing_Extensions (>=4.5) ; python_version < "3.13"'),
+                         ('typing-extensions', set(), '>=4.5', 'python_version < "3.13"'))
+        self.assertEqual(v.requirement('uvicorn[Standard]>=0.31.1'), ('uvicorn', {'standard'}, '>=0.31.1', ''))
+        with self.assertRaises(ValueError):
+            v.requirement('pkg @ https://example.invalid/pkg.whl')
+
+
+if __name__ == '__main__':
+    unittest.main()

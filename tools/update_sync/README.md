@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+# update-sync 계약 v2 검증기
+
+`marketplace_v2.py` 한 파일이 업데이트 동기화 계약 v2의 **정본 검증기**다. 표준 라이브러리만 쓰고, 네트워크에 접속하지 않으며, 후보 파일을 실행하지 않는다. kapa_mcp는 이 파일을 `tools/vendor/marketplace_v2.py`에 **바이트 그대로** 복사하고 SHA-256을 테스트로 고정한다. 허브 PR을 먼저 병합하고, 병합된 main에서 이 파일의 해시를 다시 대조한 뒤 MCP PR을 병합한다.
+
+지원 범위는 3핀 레이아웃 `kapa_exam-first-second-shared`(`kapa_exam`, `kapa_skills`, `kapa_knowledge`) 하나다. 예전 4핀(`kapa_edu_1/2`)과 v1 계약(`contract.py`, `v1.schema.json`, launcher·셸 bootstrap 역할)은 소비자가 없어 제거했다. `schema`가 2가 아니면 거부하며, v1으로 낮춰 해석하지 않는다. 이 검증기는 HF 데이터셋이나 runtime ACTIVE를 갱신하지 않는다.
+
+## 호출 순서 (MCP 쪽)
+
+| 단계 | 함수 | 입력의 출처 |
+|---|---|---|
+| 후보 확인 | `verify_assets(payload, assets_dir)` 또는 CLI | 보호된 staging artifact의 `payload.v2.json`과 그 파일들 |
+| 결속 | `binding(payload, candidate, package_sha256, assets_dir)` | Actions API로 확인한 후보 identity(`repo tag commit artifact_id artifact_sha256` 포함), 동결 패키지 digest |
+| U4 승인 소비 | `consume_trial(grant, protected_digest, bound, run, attempt, now, ledger)` | 보호 환경의 승인 digest, 신뢰한 현재 run/attempt, 시도보다 오래 남는 ledger |
+| 시험 결과 | `verify_reports(payload, bound, reports, expected)` | 행별 보고 원문 바이트, 보호 Actions에서 얻은 행별 digest |
+| 승격 기록 | `publication(result, sequence, withdrawn)` | 운영 승인자가 정한 sequence·철회 목록 |
+| 운영 기동 | `serve(record, stable_digest, bound, row)` | 승격 기록 원문, 독립 보호된 `stable.lock` digest |
+
+CLI: `python -I -B tools/update_sync/marketplace_v2.py <payload.v2.json> <assets_dir>` — 성공하면 종료 코드 0과 `{"ok":true,"payload_sha256":…,"rows":{행:digest},"verifier_sha256":…}`, 실패하면 종료 코드 1과 `{"ok":false,"reason":…}`을 출력한다. 워크플로의 staging CLI는 이 명령을 실제 산출물에 대해 실행해야 하며, 이 호출을 지우면 MCP 쪽 왕복 시험(`test_workflow_producer_roundtrip`)이 실패해야 한다.
+
+## 검증 내용
+
+- **payload**: 필드 집합 정확히 일치, release identity, 세 핀과 `knowledge_skills == vendor == pins.kapa_skills`, `baseline_sha256`은 `null`(kapa_exam 배치의 이전 릴리스가 아직 없음) 또는 64자리 digest, 앱 wheel 이름, 파일별 크기·digest·`B-` 릴리스 URL, 고아 파일 금지.
+- **행(P2-1)**: 지원 호스트는 Claude Code + Python 3.12 + `windows/x86_64`, `linux/x86_64`, `linux/aarch64`, `macos/arm64`다. 그 밖의 OS/arch/Python/클라이언트는 `unsupported host`다. 실제 지원 표시 여부는 별도로 그 행의 실호스트 U4 증거가 결정한다. Codex 스킬 전용 행은 MCP payload에 넣지 않는다(PR ④ 카탈로그 계약).
+- **wheel(P2-1)**: 파일명 태그가 행의 Python/ABI(`cp312`, `abi3`, `py3`/`none`)와 OS/arch(`win_amd64`, `manylinux_2_28` 이하, `macosx_14` 이하)에 맞아야 한다. 실제 wheel의 `WHEEL` 태그가 파일명과 같아야 하고(이름만 바꾼 Windows wheel 거부), `METADATA`의 이름·버전·`Requires-Python`이 맞아야 한다. 앱 wheel에서 시작해 행 환경으로 marker를 평가한 `Requires-Dist` 전이 closure가 행의 wheel 집합과 **정확히** 같아야 한다(누락·버전 불일치·불필요 wheel·같은 배포 두 판 거부). Python 패치 버전에 따라 결과가 달라지는 marker는 거부한다.
+- **bundle**: 각 Git bundle의 머리에 prerequisite 없이 `refs/heads/snapshot` 하나가 해당 핀을 가리켜야 한다.
+- **U4 승인(P2-2)**: 승인 바이트 digest, `audience=kapa-u4`, binding, run/attempt, 만료를 확인한 다음 ledger에 `u4-<run>-<attempt>`를 원자적으로(`O_CREAT|O_EXCL`, fsync) 기록한다. 시험 콜백보다 먼저 기록하고 되돌리지 않는다. 새 디렉터리·동시 실행·재실행·같은 attempt의 다른 승인은 `approval already used`, 다른 attempt는 `expired or wrong rehearsal`이다. `DirectoryLedger`는 한 runner 안의 내구 저장소다. 여러 job이나 runner에 걸친 단일 사용은 MCP 쪽이 같은 `claim(key, record) -> bool` 규약으로 원자적 원격 기록(예: 이미 있으면 실패하는 ref 생성)을 구현해 넘긴다. `claim`은 정확히 `True`를 돌려줄 때만 성공으로 본다.
+- **보고(P2-3)**: 보고 필드 집합, binding, 행·호스트, 설치된 세 HEAD, 행별 파일 digest, baseline, `checks`(`install update verify interrupted_recovery`, baseline이 있으면 `rollback`), 필수 도구가 맞아야 한다. Claude 행의 `launch`에는 `.mcp.json` 선언 인수 `["-I","-B","${CLAUDE_PLUGIN_ROOT}/entry.py",…]`, 호스트가 실제로 치환한 관측 argv(리터럴 `${` 금지), 절대 Python 경로, 플러그인 루트, 루트 안으로 해석된 `entry.py` 실제 경로와 digest, 프로젝트 cwd와 다른 실행 cwd, allowlist 환경 키(`PYTHONPATH`·`VIRTUAL_ENV`·`UV_*`·`PIP_*` 등 금지)가 있어야 한다. 프로젝트 안의 Python(`.venv`)은 거부한다. 모든 행의 `entry_sha256`은 같아야 한다. `contained_bootstrap: true` 같은 불리언만 있는 보고는 거부한다.
+- **운영(P2-2)**: `serve`는 승격 기록의 필드 집합이 정확히 같고 `audience=kapa-production`일 때만 통과한다. 정상 U4 승인을 넣어도 `setup_required`다. 환경 변수나 플래그로 바꿀 수 없다.
+
+## 시험
+
+허브 루트에서 `python -I -B -m unittest discover -s tests/update_sync`. `test_marketplace_v2.py`는 `gate()`마다 그 검사만 막는 결함을 넣어 원본은 거부하고, 그 검사만 지운 메모리 내 변이는 전체 흐름을 통과함을 확인한다. P2 음성 시험 파일은 `test_wheel_platform_rejects_foreign_tag.py`, `test_u4_approval_single_use_across_dirs.py`, `test_bootstrap_requires_plugin_root_argv.py`다. 실제 호스트 기동 자체는 이 저장소에서 재현하지 않는다. 보호 U4 job의 보고 digest가 그 증거를 결속한다.
+
+비공식 프로젝트이며 Q-Net(HRDK)·국토교통부·한국감정평가사협회와 무관하다. Unofficial; not affiliated with Q-Net (HRDK), MOLIT, or the Korea Association of Property Appraisers.
