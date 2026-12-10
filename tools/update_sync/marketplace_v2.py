@@ -215,24 +215,43 @@ def requirement(text):
     if m is None or m[3].startswith('@'):
         bad('unsupported requirement')
     spec = m[3][1:-1].strip() if m[3].startswith('(') and m[3].endswith(')') else m[3]
-    extras = {canon(e) for e in (m[2] or '').split(',') if e.strip()}
+    extras = {canon(e.strip()) for e in (m[2] or '').split(',') if e.strip()}
     return canon(m[1]), extras, spec, mark.strip()
 
 
-def environments(host, extra=''):
-    """Marker environments spanning the supported patch range; decisions must agree."""
+def patches(text, host):
+    """Integer patch levels that cover every region the version literals in text can split X.Y.* into.
+
+    A comparison against a literal X.Y.k[...] can only change value at k, so evaluating
+    0, k-1, k, k+1 for every such k and max(k)+1 decides it for every X.Y.p interpreter.
+    """
+    minor = tuple(int(x) for x in host['python'].split('.'))
+    levels = {0}
+    for literal in re.findall(r'[0-9][0-9A-Za-z.!+]*', text):
+        m = VERSION.fullmatch(literal.rstrip('.'))
+        if m is None or m[1]:
+            continue
+        parts = tuple(int(x) for x in m[2].split('.'))
+        if parts[:2] == minor and len(parts) > 2:
+            levels |= {max(parts[2] - 1, 0), parts[2], parts[2] + 1}
+    return sorted(levels | {max(levels) + 1})
+
+
+def environments(host, extra='', levels=(0,)):
+    """Marker environments for each sampled patch level; decisions must agree."""
     base = dict(HOSTS[(host['os'], host['arch'])], python_version=host['python'], extra=extra,
                 implementation_name='cpython', platform_python_implementation='CPython')
     return [dict(base, python_full_version=f"{host['python']}.{p}", implementation_version=f"{host['python']}.{p}")
-            for p in (0, 999)]
+            for p in levels]
 
 
 def applies(mark, host, extras):
     if not mark:
         return True
     result = False
+    levels = patches(mark, host)
     for extra in sorted(extras | {''}):   # each requested extra is decided separately
-        decisions = {marker(mark, env) for env in environments(host, extra)}
+        decisions = {marker(mark, env) for env in environments(host, extra, levels)}
         if len(decisions) != 1:
             bad('undecidable marker')   # differs within the supported patch range
         result = result or True in decisions
@@ -268,10 +287,11 @@ def tag_ok(tag, host):
     minor = int(host['python'].split('.')[1])
     cp = re.fullmatch(r'cp3(\d+)', i)
     py = re.fullmatch(r'py3(\d*)', i)
-    python_ok = ((i == f'cp3{minor}' and a in {f'cp3{minor}', 'abi3', 'none'}) or
-                 (cp is not None and int(cp[1]) <= minor and a == 'abi3') or
-                 (py is not None and (py[1] == '' or int(py[1]) <= minor) and a == 'none'))
-    return python_ok and platform_ok(p, host)
+    if a == 'none':      # pure or interpreter-only: any platform, or a supported concrete one
+        return (i == f'cp3{minor}' or (py is not None and (py[1] == '' or int(py[1]) <= minor))) and platform_ok(p, host)
+    # Compiled ABIs need a concrete supported platform; 'any' never carries a binary ABI.
+    return p != 'any' and platform_ok(p, host) and (
+        (a == f'cp3{minor}' and i == f'cp3{minor}') or (a == 'abi3' and cp is not None and int(cp[1]) <= minor))
 
 
 # ---- payload ----
@@ -364,7 +384,7 @@ def verify_assets(raw, assets):
             gate(canon(meta.get('Name', '')) == dist and meta.get('Version') == ver and
                  {tuple(t.split('-')) for t in wheel.get_all('Tag') or []} == tags, 'wheel metadata')
             needs = meta.get('Requires-Python') or ''
-            gate(all(satisfies(f"{host['python']}.{x}", needs) for x in (0, 999)), 'requires python')
+            gate(all(satisfies(f"{host['python']}.{x}", needs) for x in patches(needs, host)), 'requires python')
             dists[dist] = (ver, meta.get_all('Requires-Dist') or [])
         reached, todo = {}, [(APP, frozenset())]
         while todo:

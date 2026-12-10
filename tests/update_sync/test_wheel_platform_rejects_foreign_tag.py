@@ -106,6 +106,61 @@ class ForeignTag(unittest.TestCase):
                                                         'pywin32>=310; sys_platform == "win32"'], None, None)
         self.rejects('undecidable marker')
 
+    def test_interior_patch_marker_is_not_skipped(self):
+        # Codex P2: only sampling X.Y.0 and a high patch let a 3.12.5-only dependency go missing.
+        for mark in ['python_full_version == "3.12.5"', 'python_full_version != "3.12.5"',
+                     'python_full_version >= "3.12.5" and python_full_version < "3.12.7"',
+                     'implementation_version == "3.12.5rc1" or python_full_version == "3.12.6"']:
+            with self.subTest(mark=mark):
+                self.reset()
+                self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
+                    ['anyio>=4.5', 'pydantic-core==2.33.2', 'pywin32>=310; sys_platform == "win32"',
+                     f'missing-package; {mark}'], None, None)
+                self.rejects('undecidable marker')
+
+    def test_patch_invariant_markers_accepted(self):
+        self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
+            ['anyio>=4.5; python_full_version < "3.13"', 'pydantic-core==2.33.2; python_full_version >= "3.9.2"',
+             'pywin32>=310; sys_platform == "win32"', 'missing-package; python_full_version < "3.12"'], None, None)
+        self.assets()
+
+    def test_requires_python_interior_exclusion(self):
+        for spec in ['>=3.12,!=3.12.5', '>=3.12.3', '<3.12.9', '!=3.12.*']:
+            with self.subTest(spec=spec):
+                self.reset()
+                self.c.wheels['anyio-4.9.0-py3-none-any.whl'] = (fx.WHEELS['anyio-4.9.0-py3-none-any.whl'][0], spec, None)
+                self.rejects('requires python')
+        self.reset()
+        self.c.wheels['anyio-4.9.0-py3-none-any.whl'] = (fx.WHEELS['anyio-4.9.0-py3-none-any.whl'][0], '>=3.12,!=3.11.5,<3.13', None)
+        self.assets()
+
+    def test_spaced_extras_are_followed(self):
+        # Codex P2: "mcp[ cli ]" must still pull in the extra == "cli" closure.
+        for req in ['mcp[ cli ]==2.3.0', 'mcp[ CLI , other ]==2.3.0', 'mcp [cli] == 2.3.0']:
+            with self.subTest(req=req):
+                self.reset()
+                self.c.wheels[self.c.app] = ([req], '>=3.12', None)
+                self.rejects('missing dependency')
+
+    def test_binary_abi_requires_concrete_platform(self):
+        # Codex P2: python/ABI and platform are one triple; cp312/abi3 with "any" is not a real tag.
+        for name in ['pydantic_core-2.33.2-cp312-cp312-any.whl', 'pydantic_core-2.33.2-cp39-abi3-any.whl',
+                     'pydantic_core-2.33.2-py3-cp312-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-py3-abi3-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp313-none-any.whl',
+                     'pydantic_core-2.33.2-py313-none-any.whl']:
+            with self.subTest(name=name):
+                self.reset()
+                self.swap(LINUX, fx.LINUX_CORE, name)
+                self.rejects('wheel platform')
+        for name in ['pydantic_core-2.33.2-cp312-none-any.whl', 'pydantic_core-2.33.2-py3-none-manylinux_2_17_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-none-manylinux_2_17_x86_64.whl']:
+            with self.subTest(name=name):
+                self.reset()
+                self.swap(LINUX, fx.LINUX_CORE, name)
+                self.assets()
+
     def test_unsupported_hosts(self):
         for key, value in [('os', 'freebsd'), ('arch', 'arm64'), ('python', '3.13'), ('python', '3.12.1'), ('client', 'codex')]:
             with self.subTest(**{key: value}):
@@ -158,6 +213,7 @@ class Parsers(unittest.TestCase):
         self.assertEqual(v.requirement('Typing_Extensions (>=4.5) ; python_version < "3.13"'),
                          ('typing-extensions', set(), '>=4.5', 'python_version < "3.13"'))
         self.assertEqual(v.requirement('uvicorn[Standard]>=0.31.1'), ('uvicorn', {'standard'}, '>=0.31.1', ''))
+        self.assertEqual(v.requirement('mcp[ cli ,  Rich_Text ]==2.3.0')[1], {'cli', 'rich-text'})
         with self.assertRaises(ValueError):
             v.requirement('pkg @ https://example.invalid/pkg.whl')
 
