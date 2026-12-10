@@ -6,8 +6,8 @@
 - **1차 기출문제·정답**: [kapa_exam 1차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/first/README.md)의 출처와 정확성 안내를 확인하세요. 수록 정답은 공식 최종 정답의 전사본이며 변환·전사 오류가 있을 수 있습니다.
 - **2차 기출문제**: [kapa_exam 2차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/second/README.md)를 확인하세요. 논술형 시험의 공식 정답은 공개되지 않으며 저장소에도 정답·해설이 없습니다.
 - **실무기준·관계법령**: [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)의 입구와 읽기 규칙을 따르세요. 요약만으로 판단하지 말고 원문과 판본을 확인하세요.
-- **로컬 MCP**: [kapa_mcp 설치 사이트](https://kapanet-dev.github.io/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
-- **시장 자료**: [공개 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)과 [kapa_runtime README](https://github.com/kapanet-dev/kapa_runtime#readme)의 범위·제외·미확인 사항을 확인하세요.
+- **로컬 MCP(`kapa`)**: [kapa_mcp 설치 사이트](https://kapanet-dev.github.io/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 설치·문제 해결은 그곳만 기준입니다. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
+- **시장 자료**: [공개 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)과 [kapa_runtime README](https://github.com/kapanet-dev/kapa_runtime#readme)의 범위·제외·미확인 사항을 확인하세요. 선택 조회 서버 `kapa-data`는 `kapa`와 별도 등록이며 [시작하기](index.md)의 “기본 설치와 선택 거래 조회”를 따릅니다. 조회 0건과 ACTIVE 스냅샷 부재·손상은 다른 상태입니다.
 
 시험 관련 원본은 [Q-Net 감정평가사](https://www.q-net.or.kr/cst003.do?id=cst00309&gSite=L&gId=60)에서 확인하세요.
 이 허브는 원본 시험지, 법령 본문이나 운영 데이터를 재배포하지 않고 각 자료의 입구를 연결합니다.

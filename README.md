@@ -11,9 +11,7 @@
 감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다.
 MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
 
-- **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 문제만 있고 정답·해설은 없습니다.
-- **실무자** — [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 업무를 고른 뒤, [거래사례](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md) 선정이나 [시점수정](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 필요한 자료를 확인하세요. 기출·법령 자료를 로컬 도구에 연결하려면 kapa_mcp의 [한국어 설치 안내](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)를 따르세요.
-- **에이전트 설정** — 새 컴퓨터에서는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 운영체제별 준비 절차와 공통 스킬을 확인하세요. 추가 도구는 [도구 목록에서 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)하고, 감정평가 자료는 [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)로 연결하세요.
+**역할 선택과 공지의 단일 입구는 [시작하기](docs/index.md)입니다.** 수험생·실무자·개발자 경로, 기본 `kapa`와 선택 `kapa-data` 구분, 공지를 한곳에 둡니다. 설치와 문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 법령·실무는 [kapa_skills 안내](https://kapanet-dev.github.io/kapa_skills/), 선택 거래 조회는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 새 컴퓨터 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
 
 ## 내용
 
