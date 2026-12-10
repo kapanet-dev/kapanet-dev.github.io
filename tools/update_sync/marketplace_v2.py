@@ -28,7 +28,7 @@ ENTRY = ROOT_TOKEN + '/entry.py'
 CAPABILITIES = ('kapa_get_comparisons', 'kapa_read_question')
 BASE_CHECKS = ('install', 'interrupted_recovery', 'update', 'verify')
 MAX_GLIBC = 28        # manylinux_2_28 or older
-MAX_MACOS = 14        # macosx_14_* or older
+MACOS = (14, 0)       # a macos row means a macOS 14.0 host: wheels must install there
 # (os, arch) -> marker environment. Anything else is an unsupported platform.
 HOSTS = {
     ('windows', 'x86_64'): dict(os_name='nt', sys_platform='win32', platform_system='Windows', platform_machine='AMD64'),
@@ -179,6 +179,8 @@ def marker(text, env):
         rv, right = value()
         if 'extra' in (tokens[at[0] - 3], tokens[at[0] - 1]):
             left, right = canon(left), canon(right)
+        if op in ('in', 'not in') and (lv or rv):
+            bad('unsupported marker')   # substring tests on versions escape patch sampling
         if op == 'in':
             return left in right
         if op == 'not in':
@@ -278,8 +280,17 @@ def platform_ok(tag, host):
         legacy = {'manylinux2014_' + arch} | ({'manylinux1_x86_64', 'manylinux2010_x86_64'} if arch == 'x86_64' else set())
         m = re.fullmatch(r'manylinux_2_(\d+)_' + arch, tag)
         return tag in legacy or (m is not None and int(m[1]) <= MAX_GLIBC)
-    m = re.fullmatch(r'macosx_(\d+)_(\d+)_(arm64|universal2)', tag)
-    return m is not None and int(m[1]) <= MAX_MACOS
+    return tag in macos_tags(MACOS)
+
+
+def macos_tags(version):
+    """arm64 tags a macOS >= 11 host accepts, as packaging.tags.mac_platforms generates them.
+
+    From 11 on only X_0 deployment targets exist per major release (down to 11_0) in native
+    arm64 or universal2; targets 10_4..10_16 exist only as universal2 (their x86_64 half).
+    """
+    tags = {f'macosx_{major}_0_{fmt}' for major in range(version[0], 10, -1) for fmt in ('arm64', 'universal2')}
+    return tags | {f'macosx_10_{minor}_universal2' for minor in range(4, 17)}
 
 
 def tag_ok(tag, host):
@@ -344,7 +355,7 @@ def wheel_metadata(path):
         info = [d for d in roots if d.endswith('.dist-info')]
         if len(info) != 1:
             bad('unsupported wheel layout')
-        out = []
+        out = [info[0][:-len('.dist-info')]]
         for member in ('METADATA', 'WHEEL'):
             entry = z.getinfo(f'{info[0]}/{member}')
             if entry.file_size > META_LIMIT:
@@ -380,8 +391,10 @@ def verify_assets(raw, assets):
         dists = {}
         for name in (n for n in entry['files'] if n.endswith('.whl')):
             dist, ver, tags = wheel_name(name)
-            meta, wheel = wheel_metadata(root / name)
-            gate(canon(meta.get('Name', '')) == dist and meta.get('Version') == ver and
+            info, meta, wheel = wheel_metadata(root / name)
+            info_name, _, info_ver = info.rpartition('-')
+            gate(canon(info_name) == dist and VERSION.fullmatch(info_ver) is not None and version(info_ver) == version(ver) and
+                 canon(meta.get('Name', '')) == dist and meta.get('Version') == ver and
                  {tuple(t.split('-')) for t in wheel.get_all('Tag') or []} == tags, 'wheel metadata')
             needs = meta.get('Requires-Python') or ''
             gate(all(satisfies(f"{host['python']}.{x}", needs) for x in patches(needs, host)), 'requires python')
@@ -472,8 +485,11 @@ def check_launch(launch, host):
          sum(ROOT_TOKEN in x for x in args) == 1, 'plugin root argv')
     root = launch['plugin_root']
     expected = [launch['python']] + [x.replace(ROOT_TOKEN, root) for x in args]
-    gate(len(launch['observed_argv']) == len(expected) and all('${' not in x for x in launch['observed_argv']) and
-         all(mod.normcase(mod.normpath(o)) == mod.normcase(mod.normpath(e)) for o, e in zip(launch['observed_argv'], expected)),
+    observed = launch['observed_argv']
+    # Only the interpreter and the entry script are paths; flags and other arguments compare exactly.
+    gate(len(observed) == len(expected) and all('${' not in x for x in observed) and
+         all(mod.normcase(mod.normpath(observed[i])) == mod.normcase(mod.normpath(expected[i])) for i in (0, 3)) and
+         all(o == e for i, (o, e) in enumerate(zip(observed, expected)) if i not in (0, 3)),
          'host substitution')
     gate(contained(launch['entry_realpath'], root, win) and
          mod.normcase(mod.normpath(launch['entry_realpath'])) == mod.normcase(mod.normpath(expected[3])), 'contained bootstrap')

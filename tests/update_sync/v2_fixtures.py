@@ -36,7 +36,7 @@ WHEELS = {
 COMMON_DEPS = ['mcp-2.3.0-py3-none-any.whl', 'anyio-4.9.0-py3-none-any.whl', 'typing_extensions-4.14.0-py3-none-any.whl']
 
 
-def wheel_bytes(name, requires, requires_python, tags=None):
+def wheel_bytes(name, requires, requires_python, tags=None, info=None):
     stem = name[:-4].split('-')
     dist, ver = stem[0], stem[1]
     tags = tags or [f'{i}-{a}-{p}' for i in stem[-3].split('.') for a in stem[-2].split('.') for p in stem[-1].split('.')]
@@ -47,9 +47,10 @@ def wheel_bytes(name, requires, requires_python, tags=None):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w') as z:
         z.writestr(f'{dist}/__init__.py', '')
-        z.writestr(f'{dist}-{ver}.dist-info/METADATA', '\n'.join(meta) + '\n\n')
-        z.writestr(f'{dist}-{ver}.dist-info/WHEEL', '\n'.join(wheel) + '\n\n')
-        z.writestr(f'{dist}-{ver}.dist-info/RECORD', '')
+        info = info or f'{dist}-{ver}'
+        z.writestr(f'{info}.dist-info/METADATA', '\n'.join(meta) + '\n\n')
+        z.writestr(f'{info}.dist-info/WHEEL', '\n'.join(wheel) + '\n\n')
+        z.writestr(f'{info}.dist-info/RECORD', '')
     return buf.getvalue()
 
 
@@ -105,7 +106,7 @@ class Candidate:
                 raw = self.bundles[name[:-7]]
             else:
                 requires, rp, tags = self.wheels[name]
-                raw = wheel_bytes(name, requires, rp, tags)
+                raw = wheel_bytes(name, requires, rp, tags, getattr(self, 'dist_info', {}).get(name))
             (self.assets / name).write_bytes(raw)
             if name not in drop:
                 files[name] = dict(size=len(raw), sha256=hashlib.sha256(raw).hexdigest(),

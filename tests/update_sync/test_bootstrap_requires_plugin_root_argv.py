@@ -51,6 +51,23 @@ class PluginRootArgv(unittest.TestCase):
             with self.subTest(mutate.__name__):
                 self.check(fx.LINUX, mutate, 'host substitution')
 
+    def test_flags_compare_exactly_on_windows(self):
+        # Codex P2: ntpath.normcase must not fold "-I"/"-B" (or other arguments) to lower case.
+        for host in (fx.WINDOWS, fx.LINUX):
+            for i, flag in ((1, '-i'), (2, '-b'), (1, '-I '), (2, '/B')):
+                with self.subTest(host=host['os'], flag=flag):
+                    self.check(host, lambda L, i=i, flag=flag: L['observed_argv'].__setitem__(i, flag), 'host substitution')
+
+            def extra_arg(L):
+                L['declared_args'].append('--Mode=Read')
+                L['observed_argv'].append('--mode=read')
+            with self.subTest(host=host['os'], extra=True):
+                self.check(host, extra_arg, 'host substitution')
+        launch = fx.launch(fx.WINDOWS)       # paths still compare case-insensitively on Windows
+        launch['observed_argv'][0] = launch['observed_argv'][0].upper()
+        launch['observed_argv'][3] = launch['observed_argv'][3].lower()
+        v.check_launch(launch, fx.WINDOWS)
+
     def test_bootstrap_must_resolve_inside_plugin_root(self):
         def escaped(L):
             L['entry_realpath'] = '/home/u/.claude/plugins/cache/kapanet/kapa/1.2.3/../../evil/entry.py'

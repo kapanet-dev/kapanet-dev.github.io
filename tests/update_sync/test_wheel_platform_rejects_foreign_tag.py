@@ -161,6 +161,49 @@ class ForeignTag(unittest.TestCase):
                 self.swap(LINUX, fx.LINUX_CORE, name)
                 self.assets()
 
+    def test_macos_tags_follow_the_row_host_version(self):
+        # Codex P2: a macos row is a macOS 14.0 host; accept exactly packaging's arm64 tag set for it.
+        def macos_row(name):
+            self.reset()
+            self.c.rows[LINUX]['host'].update(os='macos', arch='arm64')
+            self.swap(LINUX, fx.LINUX_CORE, f'pydantic_core-2.33.2-cp312-cp312-{name}.whl')
+        for tag in ['macosx_14_0_arm64', 'macosx_11_0_arm64', 'macosx_13_0_universal2', 'macosx_10_9_universal2',
+                    'macosx_10_16_universal2']:
+            with self.subTest(tag=tag):
+                macos_row(tag)
+                self.assets()
+        for tag in ['macosx_14_1_arm64', 'macosx_15_0_arm64', 'macosx_12_3_universal2', 'macosx_10_9_arm64',
+                    'macosx_10_16_x86_64', 'macosx_10_3_universal2', 'macosx_11_0_x86_64', 'macosx_10_17_universal2',
+                    'macosx_11_0_intel', 'win_amd64']:
+            with self.subTest(tag=tag):
+                macos_row(tag)
+                self.rejects('wheel platform')
+
+    def test_dist_info_directory_must_match_file_name(self):
+        # Codex P2: the single .dist-info directory is the wheel's identity (pip parse_wheel).
+        for info in ['other_pkg-2.33.2', 'pydantic_core-2.33.1', 'pydantic_core-2.33.2.post1', 'pydantic_core',
+                     'pydantic_core-x']:
+            with self.subTest(info=info):
+                self.reset()
+                self.c.dist_info = {fx.LINUX_CORE: info}
+                self.rejects('wheel metadata')
+        for info in ['Pydantic.Core-2.33.2', 'pydantic-core-2.33.2', 'pydantic_core-2.33.2.0']:
+            with self.subTest(info=info):
+                self.reset()
+                self.c.dist_info = {fx.LINUX_CORE: info}
+                self.assets()
+
+    def test_substring_marker_on_version_rejected(self):
+        # Codex security: "in"/"not in" on version variables escapes patch-boundary sampling.
+        for mark in ['"12.5" in python_full_version', '"12.5" not in python_full_version',
+                     'python_version in "3.12 3.13"', 'implementation_version not in "3.12.5"']:
+            with self.subTest(mark=mark):
+                self.reset()
+                self.c.wheels['mcp-2.3.0-py3-none-any.whl'] = (
+                    ['anyio>=4.5', 'pydantic-core==2.33.2', 'pywin32>=310; sys_platform == "win32"',
+                     f'missing-package; {mark}'], None, None)
+                self.rejects('unsupported marker')
+
     def test_unsupported_hosts(self):
         for key, value in [('os', 'freebsd'), ('arch', 'arm64'), ('python', '3.13'), ('python', '3.12.1'), ('client', 'codex')]:
             with self.subTest(**{key: value}):
