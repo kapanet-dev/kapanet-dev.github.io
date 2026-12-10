@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """A -> B -> A rollback vectors (tools/update_sync/fixtures/rollback_aba.v2.json) through the real verifier.
 
-The chain runs every step as one full transaction with the canonical functions. Each vector then
-replays one refused move against that state and must fail with its exact gate reason. A vector
-marked known_gap documents a contract requirement no v2 layer enforces yet: it is an expected
-failure, so a fix turns it into an unexpected success that forces the fixture to be updated.
+The chain runs every step as one full transaction with the canonical functions; publication receives
+the protected bytes of the previous step's record. Each vector then replays one refused move against
+that state and must fail with its exact gate reason.
 """
 import ast
 import re
@@ -34,6 +33,9 @@ class Chain:
 
     def stable(self, name):
         return None if name is None else v.sha(self.done[name]['record'])
+
+    def record(self, name):
+        return None if name is None else self.done[name]['record']
 
     def candidate(self, step, baseline):
         spec = DATA['sets'][step['set']]
@@ -72,7 +74,7 @@ class Chain:
         self.trial(grant, bound, step['u4'])
         reports, expected = self.reports(payload, bound)
         result = v.verify_reports(raw, bound, reports, expected, stable)
-        record = v.encode(v.publication(result, step['sequence'], step['withdrawn'], stable))
+        record = v.encode(v.publication(result, step['sequence'], step['withdrawn'], self.record(step['baseline'])))
         for row in bound['rows']:
             v.serve(record, v.sha(record), bound, row)
         return dict(bound=bound, grant=grant, result=result, record=record)
@@ -88,7 +90,7 @@ class Chain:
             reports, expected = self.reports(payload, bound, vec.get('drop_checks', ()))
             v.verify_reports(raw, bound, reports, expected, self.stable(vec['stable']))
         elif stage == 'publication':
-            v.publication(self.done[vec['step']]['result'], vec['sequence'], vec['withdrawn'], self.stable(vec['stable']))
+            v.publication(self.done[vec['step']]['result'], vec['sequence'], vec['withdrawn'], self.record(vec['stable']))
         elif stage == 'consume_trial':
             bound = self.done[vec['step']]['bound']
             grant = self.done[vec['grant_of']]['grant'] if 'grant_of' in vec else self.grant(bound, vec['u4'])
@@ -107,17 +109,18 @@ class RollbackABA(unittest.TestCase):
     def tearDownClass(cls):
         cls._tmp.cleanup()
 
-    def test_chain_promotes_a_then_b_then_a(self):
+    def test_chain_promotes_a_then_b_then_a_then_c(self):
         done = self.chain.done
-        a1, b2, a3 = (v.decode(done[n]['record']) for n in ('A1', 'B2', 'A3'))
-        self.assertEqual([r['sequence'] for r in (a1, b2, a3)], [1, 2, 3])
-        self.assertEqual([r['baseline_sha256'] for r in (a1, b2, a3)], [None, v.sha(done['A1']['record']), v.sha(done['B2']['record'])])
-        self.assertEqual(a3['withdrawn_sequences'], [2])
+        a1, b2, a3, c4 = (v.decode(done[n]['record']) for n in ('A1', 'B2', 'A3', 'C4'))
+        self.assertEqual([r['sequence'] for r in (a1, b2, a3, c4)], [1, 2, 3, 4])
+        self.assertEqual([r['baseline_sha256'] for r in (a1, b2, a3, c4)],
+                         [None] + [v.sha(done[n]['record']) for n in ('A1', 'B2', 'A3')])
+        self.assertEqual([r['withdrawn_sequences'] for r in (a1, b2, a3, c4)], [[], [], [2], [2]])
         # Rollback re-promotes A's release identity, not A's earlier record.
         self.assertEqual(a1['binding']['candidate']['tag'], a3['binding']['candidate']['tag'])
         self.assertNotEqual(b2['binding']['candidate']['tag'], a3['binding']['candidate']['tag'])
         self.assertNotEqual(done['A1']['record'], done['A3']['record'])
-        self.assertEqual(sorted(p.name for p in (Path(self._tmp.name) / 'ledger').iterdir()), ['u4-20-1', 'u4-21-1', 'u4-22-1'])
+        self.assertEqual(sorted(p.name for p in (Path(self._tmp.name) / 'ledger').iterdir()), ['u4-20-1', 'u4-21-1', 'u4-22-1', 'u4-23-1'])
 
     def test_fixture_shape(self):
         self.assertEqual(DATA['contract'], {'schema': v.SCHEMA, 'layout': v.LAYOUT})
@@ -133,14 +136,12 @@ class RollbackABA(unittest.TestCase):
         gates = {n.args[1].value for n in ast.walk(ast.parse(Path(v.__file__).read_text(encoding='utf-8')))
                  if isinstance(n, ast.Call) and getattr(n.func, 'id', None) == 'gate'}
         for vec in DATA['vectors']:
-            self.assertTrue(vec['expect'] in gates or vec.get('known_gap'), vec['id'])
+            self.assertIn(vec['expect'], gates, vec['id'])
 
     def test_vectors_depend_on_their_gate(self):
         """With only the expected gate removed (in memory), the vector no longer fails with that reason."""
         source = Path(v.__file__).read_text(encoding='utf-8')
         for vec in DATA['vectors']:
-            if vec.get('known_gap'):
-                continue
             tree = ast.parse(source)
 
             class Disable(ast.NodeTransformer):
@@ -165,15 +166,9 @@ class RollbackABA(unittest.TestCase):
 
 def register(vec):
     def test(self):
-        if vec.get('known_gap'):
-            with self.assertRaises(ValueError):
-                self.chain.run(vec)
-        else:
-            with self.assertRaisesRegex(ValueError, '^' + re.escape(vec['expect']) + '$'):
-                self.chain.run(vec)
+        with self.assertRaisesRegex(ValueError, '^' + re.escape(vec['expect']) + '$'):
+            self.chain.run(vec)
     test.__doc__ = vec['why']
-    if vec.get('known_gap'):
-        test = unittest.expectedFailure(test)
     setattr(RollbackABA, 'test_vector_' + vec['id'].replace('-', '_'), test)
 
 
