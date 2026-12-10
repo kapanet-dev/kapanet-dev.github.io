@@ -13,7 +13,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 어디서 시작할까요?
 
-- **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_edu_1)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_edu_1/tree/main/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_edu_2)에는 문제만 있고 정답·해설은 없습니다.
+- **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 문제만 있고 정답·해설은 없습니다.
 - **출제 주제 통계** — 과거 기출의 [1차](topic-stats/1.md)·[2차](topic-stats/2.md) 주제별 출제 비중을 확인하세요. 검토된 비공식 분류이며 미래 출제 예측이 아닙니다.
 - **실무자** — [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 업무를 고른 뒤, [거래사례](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md) 선정이나 [시점수정](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 필요한 자료를 확인하세요. 기출·법령 자료를 로컬 도구에 연결하려면 kapa_mcp의 [한국어 설치 안내](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)를 따르세요.
 - **에이전트 설정** — 새 컴퓨터에서는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 운영체제별 준비 절차와 공통 스킬을 확인하세요. 추가 도구는 [도구 목록에서 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)하고, 감정평가 자료는 [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp#설치와-실행)로 연결하세요.
@@ -24,8 +24,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 | 프로젝트 | 무엇을 담고 있나요? | 안내 사이트 |
 | --- | --- | --- |
-| [kapa_edu_1](https://github.com/kapanet-dev/kapa_edu_1) | Q-Net에 공개된 감정평가사 제1차 시험 기출문제와 최종 정답을 과목별·회차별·문항별 LaTeX 조각 파일로 정리합니다. | 준비 중 |
-| [kapa_edu_2](https://github.com/kapanet-dev/kapa_edu_2) | Q-Net에 공개된 감정평가사 제2차 시험 기출문제를 과목별·회차별·문제별 LaTeX 조각 파일로 정리합니다. 정답·해설은 없습니다. | 준비 중 |
+| [kapa_exam](https://github.com/kapanet-dev/kapa_exam) | Q-Net에 공개된 감정평가사 제1차·제2차 시험 기출문제를 과목별·회차별·문항별 LaTeX 조각 파일로 정리합니다(`first/`, `second/`). 1차는 최종 정답을 포함하고, 2차는 정답·해설이 없습니다. | 준비 중 |
 | [kapa_skills](https://github.com/kapanet-dev/kapa_skills) | 감정평가 업무용 에이전트 스킬 저장소입니다. 실무기준과 관계법령 컬렉션을 제공합니다. | [읽기 안내](https://kapanet-dev.github.io/kapa_skills/) |
 | [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp) | 저장된 문항·지식·원문 조회와 격리된 조판을 연결하는 로컬 전용 MCP 어댑터입니다. | [설치 안내](https://kapanet-dev.github.io/kapa_mcp/) |
 | [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime) | 공공데이터 수집·정규화·데이터 릴리스·업무 상태 런타임입니다. 코드는 공개하며 운영 데이터와 자격증명은 저장소 밖에 둡니다. | 저장소 README 참고 |

@@ -3,8 +3,8 @@
 
 ## 원문을 최종 기준으로
 
-- **1차 기출문제·정답**: [kapa_edu_1 README](https://github.com/kapanet-dev/kapa_edu_1#readme)의 출처와 정확성 안내를 확인하세요. 수록 정답은 공식 최종 정답의 전사본이며 변환·전사 오류가 있을 수 있습니다.
-- **2차 기출문제**: [kapa_edu_2 README](https://github.com/kapanet-dev/kapa_edu_2#readme)를 확인하세요. 논술형 시험의 공식 정답은 공개되지 않으며 저장소에도 정답·해설이 없습니다.
+- **1차 기출문제·정답**: [kapa_exam 1차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/first/README.md)의 출처와 정확성 안내를 확인하세요. 수록 정답은 공식 최종 정답의 전사본이며 변환·전사 오류가 있을 수 있습니다.
+- **2차 기출문제**: [kapa_exam 2차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/second/README.md)를 확인하세요. 논술형 시험의 공식 정답은 공개되지 않으며 저장소에도 정답·해설이 없습니다.
 - **실무기준·관계법령**: [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)의 입구와 읽기 규칙을 따르세요. 요약만으로 판단하지 말고 원문과 판본을 확인하세요.
 - **로컬 MCP**: [kapa_mcp 설치 사이트](https://kapanet-dev.github.io/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
 - **시장 자료**: [공개 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)과 [kapa_runtime README](https://github.com/kapanet-dev/kapa_runtime#readme)의 범위·제외·미확인 사항을 확인하세요.
@@ -20,7 +20,7 @@
 | --- | --- |
 | 공통 워크플로 | [.github의 LICENSE](https://github.com/kapanet-dev/.github/blob/main/LICENSE)는 GPL-3.0-only입니다. |
 | 자체 코드·문서 | 허브 고유 문서·설정에는 [AGPL-3.0-only](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/LICENSE)가 적용됩니다. 적용 범위는 [허브 NOTICE](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/NOTICE.md)와 각 저장소의 고지([스킬](https://github.com/kapanet-dev/kapa_skills/blob/main/NOTICE.md) · [지식 자료](https://github.com/kapanet-dev/kapa_knowledge/blob/main/NOTICE.md) · [MCP](https://github.com/kapanet-dev/kapa_mcp/blob/main/NOTICE))를 확인하세요. |
-| 시험 원자료 | 해당 회차의 출처와 이용조건을 확인하세요. 1차: [NOTICE](https://github.com/kapanet-dev/kapa_edu_1/blob/main/NOTICE.md) · [SOURCES](https://github.com/kapanet-dev/kapa_edu_1/blob/main/docs/SOURCES.md), 2차: [NOTICE](https://github.com/kapanet-dev/kapa_edu_2/blob/main/NOTICE.md) · [SOURCES](https://github.com/kapanet-dev/kapa_edu_2/blob/main/docs/SOURCES.md). |
+| 시험 원자료 | 해당 회차의 출처와 이용조건을 확인하세요. [NOTICE](https://github.com/kapanet-dev/kapa_exam/blob/main/NOTICE.md), 1차 [SOURCES](https://github.com/kapanet-dev/kapa_exam/blob/main/first/docs/SOURCES.md), 2차 [SOURCES](https://github.com/kapanet-dev/kapa_exam/blob/main/second/docs/SOURCES.md). |
 | 외부 도구·시장 데이터 | [도구 목록](https://github.com/kapanet-dev/agent-kit/tree/main/tools)에 소개된 도구는 각 도구의 라이선스를 따릅니다. [공개 시장 데이터](https://huggingface.co/kapanet-dev)는 각 데이터셋 카드에서 제공기관과 이용조건을 확인하고 재이용 시 출처를 표기하세요. |
 
 코드 라이선스는 시험지·법령·시장 데이터 등 원자료에 대한 새로운 이용허락이 아닙니다.

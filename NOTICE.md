@@ -15,8 +15,7 @@ Copyright (C) 2026 kapanet
 소개 문구는 다음 공개 프로젝트의 README를 바탕으로 정리했습니다.
 
 - [기존 프로젝트 소개](https://github.com/kapanet-dev/.github/blob/main/profile/README.md)
-- [kapa_edu_1](https://github.com/kapanet-dev/kapa_edu_1#readme)
-- [kapa_edu_2](https://github.com/kapanet-dev/kapa_edu_2#readme)
+- [kapa_exam](https://github.com/kapanet-dev/kapa_exam#readme)(1차 `first/`, 2차 `second/`)
 - [kapa_skills](https://github.com/kapanet-dev/kapa_skills#readme)
 - [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp#readme)
 - [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#readme)
@@ -31,5 +30,5 @@ Copyright (C) 2026 kapanet
 허브의 AGPL-3.0-only는 원자료 조건을 대체하거나 추가 권리를 부여하지 않습니다.
 
 기출문제·정답의 출처는 한국산업인력공단 Q-Net입니다. 연도별 재이용 조건은
-[1차 NOTICE](https://github.com/kapanet-dev/kapa_edu_1/blob/main/NOTICE.md)와
-[2차 NOTICE](https://github.com/kapanet-dev/kapa_edu_2/blob/main/NOTICE.md)를 따로 확인하세요.
+[kapa_exam NOTICE](https://github.com/kapanet-dev/kapa_exam/blob/main/NOTICE.md)에서
+1차·2차를 구분해 확인하세요.
