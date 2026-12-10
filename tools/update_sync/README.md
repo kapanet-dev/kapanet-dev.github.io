@@ -39,6 +39,6 @@ CLI: `python -I -B tools/update_sync/marketplace_v2.py <payload.v2.json> <assets
 
 ## 시험
 
-허브 루트에서 `python -I -B -m unittest discover -s tests/update_sync`. `test_marketplace_v2.py`는 `gate()`마다 그 검사만 막는 결함을 넣어 원본은 거부하고, 그 검사만 지운 메모리 내 변이는 전체 흐름을 통과함을 확인한다. P2 음성 시험 파일은 `test_wheel_platform_rejects_foreign_tag.py`, `test_u4_approval_single_use_across_dirs.py`, `test_bootstrap_requires_plugin_root_argv.py`다. 실제 호스트 기동 자체는 이 저장소에서 재현하지 않는다. 보호 U4 job의 보고 digest가 그 증거를 결속한다.
+허브 루트에서 `python -I -B -m unittest discover -s tests/update_sync`. `test_marketplace_v2.py`는 `gate()`마다 그 검사만 막는 결함을 넣어 원본은 거부하고, 그 검사만 지운 메모리 내 변이는 전체 흐름을 통과함을 확인한다. `test_rollback_aba_vectors.py`는 `fixtures/rollback_aba.v2.json`의 A→B→A 승격 사슬(A 첫 세트 → B → A를 더 높은 sequence로 다시 승격하며 B 철회)을 실제 함수로 끝까지 실행하고, 포인터만 되돌리기·첫 payload 재사용·이전 기준선·rollback 증거 누락·sequence/철회 오류·이전 세트 U4 승인 재사용을 각각 정확한 gate 사유로 거부하는지, 그 gate만 지운 변이에서는 그 사유가 사라지는지 확인한다. 이 JSON은 합성 값만 담고 MCP 쪽 producer–gate 시험도 그대로 읽을 수 있다. `known_gap` 표시 벡터(`rollback-reuses-b-sequence`)는 아직 어느 v2 층도 막지 않는 요구(sequence high-water: `publication`은 stable digest만 받고 그 기록의 sequence를 모른다)를 기대 실패로 기록한다. 고치면 예상 밖 성공이 되어 fixture 갱신을 강제한다. P2 음성 시험 파일은 `test_wheel_platform_rejects_foreign_tag.py`, `test_u4_approval_single_use_across_dirs.py`, `test_bootstrap_requires_plugin_root_argv.py`다. 실제 호스트 기동 자체는 이 저장소에서 재현하지 않는다. 보호 U4 job의 보고 digest가 그 증거를 결속한다.
 
 비공식 프로젝트이며 Q-Net(HRDK)·국토교통부·한국감정평가사협회와 무관하다. Unofficial; not affiliated with Q-Net (HRDK), MOLIT, or the Korea Association of Property Appraisers.
