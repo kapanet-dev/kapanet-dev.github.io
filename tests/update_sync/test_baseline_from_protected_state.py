@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """SECURITY: the rollback baseline comes from protected production state, never from the candidate.
 
-verify_reports(..., stable) and publication(..., stable) take the protected digest of the current
-production record (stable.lock), or None only before the first set (sequence 1).
+verify_reports(..., stable) takes the protected digest of the current production record (stable.lock) and
+publication(..., stable_record) takes that record's protected bytes; both are None only before the first set.
 """
 import tempfile
 import unittest
@@ -11,7 +11,9 @@ from pathlib import Path
 import v2_fixtures as fx
 from v2_fixtures import v
 
-STABLE = '5' * 64
+RECORD = fx.production_record(1)
+STABLE = v.sha(RECORD)
+OTHER = fx.production_record(1, tag='v1.0.0')
 
 
 class ProtectedBaseline(unittest.TestCase):
@@ -39,7 +41,7 @@ class ProtectedBaseline(unittest.TestCase):
             first = fx.run_flow(vars(v), None, tmp)
         self.assertEqual((first['sequence'], first['baseline_sha256']), (1, None))
         with tempfile.TemporaryDirectory() as tmp:
-            later = fx.run_flow(vars(v), None, tmp, stable=STABLE, sequence=2)
+            later = fx.run_flow(vars(v), None, tmp, stable_record=RECORD, sequence=2)
         self.assertEqual((later['sequence'], later['baseline_sha256']), (2, STABLE))
 
     def test_null_baseline_with_existing_stable_rejected(self):
@@ -66,16 +68,22 @@ class ProtectedBaseline(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
             v.publication(result, 2, [], None)                 # later set without a baseline
         with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
-            v.publication(result, 2, [], STABLE)               # result was verified against no baseline
+            v.publication(result, 2, [], RECORD)               # result was verified against no baseline
         raw, bound, reports, expected = self.prepared(STABLE)
         result = v.verify_reports(raw, bound, reports, expected, STABLE)
         with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
-            v.publication(result, 1, [], STABLE)               # first set cannot have a baseline
+            v.publication(result, 1, [], RECORD)               # first set cannot have a baseline
         with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
             v.publication(dict(result, baseline_sha256=None), 2, [], None)
         with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
-            v.publication({k: x for k, x in result.items() if k != 'baseline_sha256'}, 2, [], STABLE)
-        record = v.encode(v.publication(result, 2, [1], STABLE))
+            v.publication({k: x for k, x in result.items() if k != 'baseline_sha256'}, 2, [], RECORD)
+        with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
+            v.publication(result, 2, [], OTHER)                # a different protected record than verify_reports used
+        with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
+            v.publication(result, 2, [], STABLE)               # a bare digest is not the protected record
+        with self.assertRaisesRegex(ValueError, '^promotion baseline$'):
+            v.publication(result, 2, [], RECORD.replace(b',', b', ', 1))   # non-canonical bytes
+        record = v.encode(v.publication(result, 2, [1], RECORD))
         for row in bound['rows']:
             v.serve(record, v.sha(record), bound, row)
 

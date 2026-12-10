@@ -17,7 +17,7 @@ import v2_fixtures as fx
 from v2_fixtures import v
 
 # Faults that stop early because later steps need the data the fault removes.
-EARLY = {'empty rows', 'promotion sequence'}
+EARLY = {'empty rows', 'promotion sequence', 'baseline'}
 
 
 def gate_reasons(tree):

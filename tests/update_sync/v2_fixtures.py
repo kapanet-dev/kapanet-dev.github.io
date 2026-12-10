@@ -134,12 +134,26 @@ def report(ns, payload, bound, row, *, launch_evidence=None):
                 launch=launch_evidence or launch(spec['host']))
 
 
-def run_flow(ns, fault, tmp, stable=None, sequence=1):
-    """stable: protected current production digest (None = first set); the payload baseline follows it."""
+def production_record(sequence, withdrawn=(), tag=TAG):
+    """Bytes of a protected production record (the stable.lock target) as publication() writes them."""
+    bound = dict(candidate=dict(candidate_identity(), tag=tag), payload_sha256='0' * 64, package_sha256='d' * 64, rows={})
+    return v.encode(dict(schema=2, audience='kapa-production', binding=bound, reports={},
+                         baseline_sha256=None if sequence == 1 else '7' * 64, sequence=sequence,
+                         withdrawn_sequences=list(withdrawn), notes_url=f'https://kapanet-dev.github.io/updates/sets/{sequence}/'))
+
+
+def run_flow(ns, fault, tmp, stable_record=None, sequence=1):
+    """stable_record: protected current production record bytes (None = first set); the payload baseline is its digest."""
     tmp = Path(tmp)
+    withdrawn = []
+    if fault == 'protected baseline': stable_record = production_record(1); sequence = 2
+    if fault == 'sequence high-water': stable_record = production_record(5); sequence = 3
+    if fault == 'withdrawal monotone': stable_record = production_record(2, [1]); sequence = 3
+    if fault == 'rollback withdrawal': stable_record = production_record(2, tag='v9.9.9'); sequence = 3
+    stable = None if stable_record is None else v.sha(stable_record)
     c = Candidate(tmp, baseline=stable)
     if fault == 'baseline': stable = c.payload['baseline_sha256'] = 'not-a-digest'; sequence = 2
-    if fault == 'protected baseline': c.payload['baseline_sha256'] = 'a' * 64; stable = 'b' * 64; sequence = 2
+    if fault == 'protected baseline': c.payload['baseline_sha256'] = 'a' * 64
     if fault == 'promotion baseline': sequence = 2
     if fault == 'unsupported schema': c.payload['schema'] = 1
     if fault == 'payload fields': c.payload['notes'] = 'x'
@@ -205,7 +219,9 @@ def run_flow(ns, fault, tmp, stable=None, sequence=1):
             if fault == 'package entry': L['entry_sha256'] = '8' * 64
         reports[row] = v.encode(e)
     promotion = ns['verify_reports'](raw, bound, reports, {k: v.sha(r) for k, r in reports.items()}, stable)
-    promotion = ns['publication'](promotion, 0 if fault == 'promotion sequence' else sequence, [], stable)
+    if fault == 'baseline':
+        return promotion            # no protected record has a non-digest SHA-256; publication is unreachable
+    promotion = ns['publication'](promotion, 0 if fault == 'promotion sequence' else sequence, withdrawn, stable_record)
     if fault == 'promotion sequence':
         return promotion
     record = graw if fault == 'setup_required' else v.encode(promotion)

@@ -1,0 +1,88 @@
+{
+  "$comment": "SPDX-License-Identifier: AGPL-3.0-only",
+  "format": "kapa-update-sync-vectors/1",
+  "contract": {"schema": 2, "layout": "kapa_exam-first-second-shared"},
+  "description": "A -> B -> A promotion chain for the v2 contract. Synthetic identities only. Each chain step is a full payload -> binding -> single-use U4 -> reports -> publication -> serve transaction whose protected stable record is the record of its baseline step (null = first set). Rollback to A is a new promotion of A's release above the sequence high-water that withdraws B; it is never a pointer switch back to the earlier record. A later forward set C keeps every withdrawal. Vectors name verifier functions (stage) and the exact gate reason they must fail with.",
+  "sets": {
+    "A": {
+      "tag": "v1.2.3",
+      "commit": "cccccccccccccccccccccccccccccccccccccccc",
+      "pins": {
+        "kapa_exam": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "kapa_knowledge": "ffffffffffffffffffffffffffffffffffffffff",
+        "kapa_skills": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "package_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "B": {
+      "tag": "v1.3.0",
+      "commit": "3333333333333333333333333333333333333333",
+      "pins": {
+        "kapa_exam": "1111111111111111111111111111111111111111",
+        "kapa_knowledge": "2222222222222222222222222222222222222222",
+        "kapa_skills": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "package_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "C": {
+      "tag": "v1.4.0",
+      "commit": "5555555555555555555555555555555555555555",
+      "pins": {
+        "kapa_exam": "6666666666666666666666666666666666666666",
+        "kapa_knowledge": "2222222222222222222222222222222222222222",
+        "kapa_skills": "7777777777777777777777777777777777777777"
+      },
+      "package_sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+    }
+  },
+  "chain": [
+    {"name": "A1", "set": "A", "baseline": null, "u4": {"run": 20, "attempt": 1}, "sequence": 1, "withdrawn": []},
+    {"name": "B2", "set": "B", "baseline": "A1", "u4": {"run": 21, "attempt": 1}, "sequence": 2, "withdrawn": []},
+    {"name": "A3", "set": "A", "baseline": "B2", "u4": {"run": 22, "attempt": 1}, "sequence": 3, "withdrawn": [2]},
+    {"name": "C4", "set": "C", "baseline": "A3", "u4": {"run": 23, "attempt": 1}, "sequence": 4, "withdrawn": [2]}
+  ],
+  "vectors": [
+    {"id": "serve-earlier-record-after-b", "stage": "serve", "record": "A1", "stable": "B2", "binding": "A1",
+     "expect": "setup_required", "why": "moving back to A1 without a new promotion is a pointer switch"},
+    {"id": "serve-earlier-record-after-rollback", "stage": "serve", "record": "A1", "stable": "A3", "binding": "A1",
+     "expect": "setup_required", "why": "rollback promotes a new record; the old A1 bytes are not revived"},
+    {"id": "serve-withdrawn-b-after-rollback", "stage": "serve", "record": "B2", "stable": "A3", "binding": "B2",
+     "expect": "setup_required", "why": "a withdrawn set is not served once the protected stable moved"},
+    {"id": "serve-rollback-record-with-b-binding", "stage": "serve", "record": "A3", "stable": "A3", "binding": "B2",
+     "expect": "setup_required", "why": "a record only serves the binding it was verified for"},
+    {"id": "rollback-reuses-first-payload", "stage": "verify_reports", "step": "A3", "payload_baseline": null, "stable": "B2",
+     "expect": "protected baseline", "why": "A's original payload (no baseline) cannot be replayed over a live stable"},
+    {"id": "rollback-claims-pre-b-baseline", "stage": "verify_reports", "step": "A3", "payload_baseline": "A1", "stable": "B2",
+     "expect": "protected baseline", "why": "a baseline approved before B no longer matches protected state"},
+    {"id": "rollback-without-rollback-check", "stage": "verify_reports", "step": "A3", "payload_baseline": "B2", "stable": "B2",
+     "drop_checks": ["rollback"], "expect": "host evidence", "why": "every row must prove rollback while a stable set exists"},
+    {"id": "rollback-published-as-first-set", "stage": "publication", "step": "A3", "sequence": 1, "withdrawn": [], "stable": "B2",
+     "expect": "promotion baseline", "why": "only sequence 1 may lack a baseline"},
+    {"id": "rollback-published-against-earlier-stable", "stage": "publication", "step": "A3", "sequence": 3, "withdrawn": [2], "stable": "A1",
+     "expect": "promotion baseline", "why": "publication must use the same protected stable as verify_reports"},
+    {"id": "rollback-withdraws-own-sequence", "stage": "publication", "step": "A3", "sequence": 3, "withdrawn": [3], "stable": "B2",
+     "expect": "promotion sequence", "why": "withdrawals refer to earlier sequences only"},
+    {"id": "rollback-duplicate-withdrawal", "stage": "publication", "step": "A3", "sequence": 3, "withdrawn": [2, 2], "stable": "B2",
+     "expect": "promotion sequence", "why": "withdrawal list is sorted and unique"},
+    {"id": "rollback-trial-with-b-approval", "stage": "consume_trial", "step": "A3", "grant_of": "B2", "u4": {"run": 22, "attempt": 1},
+     "expect": "staging scope", "why": "an approval bound to B cannot authorize the rollback rehearsal"},
+    {"id": "rollback-trial-reuses-b-attempt", "stage": "consume_trial", "step": "A3", "u4": {"run": 21, "attempt": 1},
+     "expect": "approval already used", "why": "a fresh approval cannot reclaim B's run/attempt"},
+    {"id": "rollback-trial-replayed", "stage": "consume_trial", "step": "A3", "grant_of": "A3", "u4": {"run": 22, "attempt": 1},
+     "expect": "approval already used", "why": "the rollback approval was consumed by its own rehearsal"},
+    {"id": "rollback-reuses-b-sequence", "stage": "publication", "step": "A3", "sequence": 2, "withdrawn": [], "stable": "B2",
+     "expect": "sequence high-water", "why": "a rollback never reuses the stable set's sequence"},
+    {"id": "rollback-keeps-b-live", "stage": "publication", "step": "A3", "sequence": 3, "withdrawn": [], "stable": "B2",
+     "expect": "rollback withdrawal", "why": "republishing an earlier release withdraws the stable set it replaces"},
+    {"id": "rollback-withdraws-wrong-set", "stage": "publication", "step": "A3", "sequence": 3, "withdrawn": [1], "stable": "B2",
+     "expect": "rollback withdrawal", "why": "withdrawing an older set does not withdraw the replaced stable set"},
+    {"id": "forward-reuses-rollback-sequence", "stage": "publication", "step": "C4", "sequence": 3, "withdrawn": [2], "stable": "A3",
+     "expect": "sequence high-water", "why": "a sequence equal to the stable set's is reused"},
+    {"id": "forward-lowers-sequence", "stage": "publication", "step": "C4", "sequence": 2, "withdrawn": [1], "stable": "A3",
+     "expect": "sequence high-water", "why": "a sequence below the stable set's lowers the high-water"},
+    {"id": "forward-drops-withdrawal", "stage": "publication", "step": "C4", "sequence": 4, "withdrawn": [], "stable": "A3",
+     "expect": "withdrawal monotone", "why": "a later set keeps every earlier withdrawal (B stays withdrawn)"},
+    {"id": "serve-rollback-record-after-forward", "stage": "serve", "record": "A3", "stable": "C4", "binding": "A3",
+     "expect": "setup_required", "why": "once C is stable the rollback record is no longer served"}
+  ]
+}
