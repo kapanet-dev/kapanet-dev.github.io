@@ -13,7 +13,7 @@ import os
 import posixpath
 import re
 import zipfile
-from email.parser import BytesHeaderParser
+from email.parser import HeaderParser
 from pathlib import Path
 
 SCHEMA = 2
@@ -360,7 +360,7 @@ def wheel_metadata(path):
             entry = z.getinfo(f'{info[0]}/{member}')
             if entry.file_size > META_LIMIT:
                 bad('unsupported wheel layout')
-            out.append(BytesHeaderParser().parsebytes(z.read(entry)))
+            out.append(HeaderParser().parsestr(z.read(entry).decode('utf-8')))  # str values only
     return out
 
 
@@ -395,7 +395,9 @@ def verify_assets(raw, assets):
             info_name, _, info_ver = info.rpartition('-')
             gate(canon(info_name) == dist and VERSION.fullmatch(info_ver) is not None and version(info_ver) == version(ver) and
                  canon(meta.get('Name', '')) == dist and meta.get('Version') == ver and
-                 {tuple(t.split('-')) for t in wheel.get_all('Tag') or []} == tags, 'wheel metadata')
+                 {tuple(t.split('-')) for t in wheel.get_all('Tag') or []} == tags and
+                 len(wheel.get_all('Wheel-Version') or []) == 1 and
+                 re.fullmatch(r'1\.[0-9]+', wheel['Wheel-Version'].strip(), re.ASCII) is not None, 'wheel metadata')
             needs = meta.get('Requires-Python') or ''
             gate(all(satisfies(f"{host['python']}.{x}", needs) for x in patches(needs, host)), 'requires python')
             dists[dist] = (ver, meta.get_all('Requires-Dist') or [])

@@ -193,6 +193,24 @@ class ForeignTag(unittest.TestCase):
                 self.c.dist_info = {fx.LINUX_CORE: info}
                 self.assets()
 
+    def test_wheel_version_header(self):
+        # Codex P2: WHEEL must carry one Wheel-Version major.minor with major 1 (pip parse_wheel).
+        for value in [None, '2.0', '2.1', '0.9', '1', '1.0.0', '1.x', 'one', '', '١.0']:
+            with self.subTest(value=value):
+                self.reset()
+                self.c.wheel_version = {fx.LINUX_CORE: value}
+                self.rejects('wheel metadata')
+        for value in ['1.0', '1.9', ' 1.10 ']:
+            with self.subTest(value=value):
+                self.reset()
+                self.c.wheel_version = {fx.LINUX_CORE: value}
+                self.assets()
+
+    def test_non_ascii_metadata_values_fail_closed(self):
+        self.c.wheels['typing_extensions-4.14.0-py3-none-any.whl'] = (['caf\u00e9-pkg'], None, None)
+        with self.assertRaises(ValueError):
+            self.assets()
+
     def test_substring_marker_on_version_rejected(self):
         # Codex security: "in"/"not in" on version variables escapes patch-boundary sampling.
         for mark in ['"12.5" in python_full_version', '"12.5" not in python_full_version',
