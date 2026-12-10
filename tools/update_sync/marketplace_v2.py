@@ -27,7 +27,8 @@ ROOT_TOKEN = '${CLAUDE_PLUGIN_ROOT}'
 ENTRY = ROOT_TOKEN + '/entry.py'
 CAPABILITIES = ('kapa_get_comparisons', 'kapa_read_question')
 BASE_CHECKS = ('install', 'interrupted_recovery', 'update', 'verify')
-MAX_GLIBC = 28        # manylinux_2_28 or older
+LINUX_GLIBC = (2, 28)  # a linux row means a glibc 2.28 host
+LEGACY_MANYLINUX = {(2, 17): 'manylinux2014', (2, 12): 'manylinux2010', (2, 5): 'manylinux1'}
 MACOS = (14, 0)       # a macos row means a macOS 14.0 host: wheels must install there
 # (os, arch) -> marker environment. Anything else is an unsupported platform.
 HOSTS = {
@@ -270,39 +271,47 @@ def wheel_name(name):
     return canon(m[1]), m[2], tags
 
 
-def platform_ok(tag, host):
+def platforms(host):
+    """Platform tags in packaging.tags order for the row host (pip's own tag source).
+
+    windows/x86_64: _generic_platforms. linux: _manylinux.platform_tags for a glibc
+    LINUX_GLIBC host down to the per-arch floor (2.5 on x86_64, 2.17 elsewhere) with the
+    legacy aliases packaging emits at those versions, then linux_<arch> (no musl).
+    macos/arm64: mac_platforms(MACOS, 'arm64').
+    """
     arch = host['arch']
-    if tag == 'any':
-        return True
     if host['os'] == 'windows':
-        return tag == 'win_amd64'
+        return ['win_amd64']
     if host['os'] == 'linux':
-        legacy = {'manylinux2014_' + arch} | ({'manylinux1_x86_64', 'manylinux2010_x86_64'} if arch == 'x86_64' else set())
-        m = re.fullmatch(r'manylinux_2_(\d+)_' + arch, tag)
-        return tag in legacy or (m is not None and int(m[1]) <= MAX_GLIBC)
-    return tag in macos_tags(MACOS)
+        floor = 5 if arch == 'x86_64' else 17
+        out = []
+        for minor in range(LINUX_GLIBC[1], floor - 1, -1):
+            out.append(f'manylinux_{LINUX_GLIBC[0]}_{minor}_{arch}')
+            if (LINUX_GLIBC[0], minor) in LEGACY_MANYLINUX:
+                out.append(f'{LEGACY_MANYLINUX[(LINUX_GLIBC[0], minor)]}_{arch}')
+        return out + [f'linux_{arch}']
+    return macos_tags(MACOS)
 
 
 def macos_tags(version):
-    """arm64 tags a macOS >= 11 host accepts, as packaging.tags.mac_platforms generates them.
+    """arm64 tags of packaging.tags.mac_platforms for a macOS >= 11 host.
 
     From 11 on only X_0 deployment targets exist per major release (down to 11_0) in native
-    arm64 or universal2; targets 10_4..10_16 exist only as universal2 (their x86_64 half).
+    arm64 or universal2; targets 10_16..10_4 exist only as universal2 (their x86_64 half).
     """
-    tags = {f'macosx_{major}_0_{fmt}' for major in range(version[0], 10, -1) for fmt in ('arm64', 'universal2')}
-    return tags | {f'macosx_10_{minor}_universal2' for minor in range(4, 17)}
+    tags = [f'macosx_{major}_0_{fmt}' for major in range(version[0], 10, -1) for fmt in ('arm64', 'universal2')]
+    return tags + [f'macosx_10_{minor}_universal2' for minor in range(16, 3, -1)]
 
 
-def tag_ok(tag, host):
-    i, a, p = tag
+def accepted_tags(host):
+    """Exact set of packaging.tags.cpython_tags + compatible_tags for CPython X.Y on the row host."""
     minor = int(host['python'].split('.')[1])
-    cp = re.fullmatch(r'cp3(\d+)', i)
-    py = re.fullmatch(r'py3(\d*)', i)
-    if a == 'none':      # pure or interpreter-only: any platform, or a supported concrete one
-        return (i == f'cp3{minor}' or (py is not None and (py[1] == '' or int(py[1]) <= minor))) and platform_ok(p, host)
-    # Compiled ABIs need a concrete supported platform; 'any' never carries a binary ABI.
-    return p != 'any' and platform_ok(p, host) and (
-        (a == f'cp3{minor}' and i == f'cp3{minor}') or (a == 'abi3' and cp is not None and int(cp[1]) <= minor))
+    cp, plats = f'cp3{minor}', platforms(host)
+    tags = {(cp, abi, p) for abi in (cp, 'abi3', 'none') for p in plats}
+    tags |= {(f'cp3{m}', 'abi3', p) for m in range(minor - 1, 1, -1) for p in plats}
+    pys = [f'py3{minor}', 'py3'] + [f'py3{m}' for m in range(minor - 1, -1, -1)]
+    tags |= {(py, 'none', p) for py in pys for p in plats + ['any']}
+    return frozenset(tags | {(cp, 'none', 'any')})
 
 
 # ---- payload ----
@@ -335,7 +344,7 @@ def validate(raw):
              all(n.endswith('.whl') for n in set(names) - common), 'row closure')
         parsed = [wheel_name(n) for n in names if n.endswith('.whl')]
         gate(len({d for d, _, _ in parsed}) == len(parsed), 'duplicate distribution')
-        gate(all(any(tag_ok(t, host) for t in tags) for _, _, tags in parsed), 'wheel platform')
+        gate(all(tags & accepted_tags(host) for _, _, tags in parsed), 'wheel platform')   # pip: any expanded tag
         used.update(names)
     gate(used == set(files), 'orphan file')
     return p

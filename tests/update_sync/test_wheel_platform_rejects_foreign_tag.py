@@ -55,7 +55,9 @@ class ForeignTag(unittest.TestCase):
                      'pydantic_core-2.33.2-pp310-pypy310_pp73-manylinux_2_17_x86_64.whl',
                      'pydantic_core-2.33.2-cp312-cp312-macosx_11_0_arm64.whl',
                      'pydantic_core-2.33.2-cp313-abi3-manylinux_2_17_x86_64.whl',
-                     'pydantic_core-2.33.2-cp312-none-linux_x86_64.whl']:
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux_2_4_x86_64.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux_2_29_x86_64.whl',
+                     'pydantic_core-2.33.2-cp31-abi3-manylinux_2_17_x86_64.whl']:
             with self.subTest(name=name):
                 self.reset()
                 self.swap(LINUX, fx.LINUX_CORE, name)
@@ -64,10 +66,31 @@ class ForeignTag(unittest.TestCase):
     def test_compatible_tags_accepted(self):
         for name in ['pydantic_core-2.33.2-cp39-abi3-manylinux_2_28_x86_64.whl',
                      'pydantic_core-2.33.2-cp312-cp312-manylinux1_x86_64.whl',
-                     'pydantic_core-2.33.2-py2.py3-none-any.whl']:
+                     'pydantic_core-2.33.2-py2.py3-none-any.whl',
+                     'pydantic_core-2.33.2-cp312-cp312-manylinux_2_5_x86_64.whl',
+                     'pydantic_core-2.33.2-cp32-abi3-manylinux2010_x86_64.whl',
+                     # pip itself installs local linux_<arch> builds (packaging _linux_platforms)
+                     'pydantic_core-2.33.2-cp312-none-linux_x86_64.whl']:
             with self.subTest(name=name):
                 self.reset()
                 self.swap(LINUX, fx.LINUX_CORE, name)
+                self.assets()
+
+    def test_aarch64_glibc_floor(self):
+        # Codex P2: manylinux floors are per arch (aarch64 starts at glibc 2.17, no 2010/1 aliases).
+        def aarch64_row(name):
+            self.reset()
+            self.c.rows[LINUX]['host']['arch'] = 'aarch64'
+            self.swap(LINUX, fx.LINUX_CORE, f'pydantic_core-2.33.2-cp312-cp312-{name}.whl')
+        for tag in ['manylinux_2_16_aarch64', 'manylinux2010_aarch64', 'manylinux1_aarch64', 'manylinux_2_5_aarch64',
+                    'manylinux_2_17_x86_64', 'manylinux_2_29_aarch64']:
+            with self.subTest(tag=tag):
+                aarch64_row(tag)
+                self.rejects('wheel platform')
+        for tag in ['manylinux_2_17_aarch64', 'manylinux2014_aarch64', 'manylinux_2_28_aarch64', 'linux_aarch64',
+                    'manylinux_2_16_aarch64.manylinux_2_17_aarch64']:
+            with self.subTest(tag=tag):
+                aarch64_row(tag)
                 self.assets()
 
     def test_marker_only_dependency_must_follow_the_row(self):
