@@ -13,6 +13,7 @@ theme:
 nav:
   - 시작하기: index.md
   - 자료와 이용 안내: resources.md
+  - 업데이트 공지: updates/index.md
   - 시험 주제 통계:
       - 1차: topic-stats/1.md
       - 2차: topic-stats/2.md

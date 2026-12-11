@@ -1,3 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 * text=auto eol=lf
 tools/update_sync/*.py text eol=lf
+docs/updates/stable.lock binary
+docs/updates/sets/*/promotion.v2.json binary

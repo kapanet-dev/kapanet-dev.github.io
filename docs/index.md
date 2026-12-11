@@ -31,6 +31,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 공지와 업데이트
 
+- 플러그인과 로컬 MCP의 운영 세트(시험을 통과해 승격된 판)는 [업데이트 공지](updates/index.md)에 번호순으로 공지합니다.
 - 변경 내용은 각 저장소의 CHANGELOG와 릴리스에서 확인하세요: [kapa_mcp 릴리스](https://github.com/kapanet-dev/kapa_mcp/releases), [kapa_mcp CHANGELOG](https://github.com/kapanet-dev/kapa_mcp/blob/main/CHANGELOG.md), [kapa_skills CHANGELOG](https://github.com/kapanet-dev/kapa_skills/blob/main/CHANGELOG.md).
 - 설명·링크 오류와 보안 신고 경로는 [자료와 이용 안내](resources.md)의 “오류 수정과 보안 신고”에 있습니다.
 
