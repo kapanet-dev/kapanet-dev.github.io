@@ -8,6 +8,10 @@
 
 KAPA 플러그인과 로컬 MCP의 **운영 세트**를 공지합니다. 운영 세트는 실제 호스트 시험을 통과해 승격된 kapa_mcp 릴리스와 플러그인 판의 조합이며, 번호는 승격할 때마다 커집니다. 되돌리기도 더 높은 번호의 새 세트로 공지합니다.
 
-아직 공지된 운영 세트가 없습니다.
+현재 운영 세트는 [세트 1](sets/1/index.md)입니다. 기계가 읽는 기록은 [`stable.lock`](stable.lock)입니다.
+
+| 세트 | MCP 릴리스 | 플러그인 | 공지일 | 상태 |
+|---|---|---|---|---|
+| [1](sets/1/index.md) | `v0.3.2` | `plugin-v0.2.2` | 2026-12-11 | 현재 운영 세트 |
 
 각 저장소의 변경 내용은 [kapa_mcp 릴리스](https://github.com/kapanet-dev/kapa_mcp/releases)와 각 CHANGELOG에서 확인하세요. 설치와 문제 해결은 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)만 따릅니다.

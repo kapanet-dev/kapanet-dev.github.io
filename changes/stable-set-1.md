@@ -1,0 +1,1 @@
+- 운영 세트 1 공지: kapa_mcp 0.3.2(Release 477726935, 기록 SHA-256 8d02fdbf…) · 플러그인 0.2.2. `/updates/stable.lock` 게시.
