@@ -5,7 +5,8 @@ A stable set is one promotion record that kapa_mcp's protected promotion wrote a
 `promotion.v2.json` (kapa_mcp tools/promote_candidate.py). The "current production record" consumed by the
 next promotion is exactly those asset bytes, fetched by Release id and accepted only by SHA-256
 (promote_candidate.stable_record). stable.lock therefore names only that: Release (repo, tag, id) and
-record (asset name, SHA-256). Its `record.sha256` is the next STABLE_SHA256 / APPROVED_HANDOFF.stable_sha256
+record (asset id and name, SHA-256). Records are identified by Release id + asset id, never by tag: the
+tag-based download URL would name a different record if a tag were ever re-promoted. Its `record.sha256` is the next STABLE_SHA256 / APPROVED_HANDOFF.stable_sha256
 and the `stable` digest given to marketplace_v2.verify_reports / serve; `release.release_id` is the next
 APPROVED_HANDOFF.stable_release_id.
 
@@ -34,7 +35,7 @@ TEMPLATES = Path(__file__).resolve().parent / 'templates'
 SITE = 'https://kapanet-dev.github.io'
 RECORD = 'promotion.v2.json'
 LOCK_SCHEMA = 1
-SET_FIELDS = {'schema', 'sequence', 'release_id', 'date', 'plugin', 'clients', 'notes'}
+SET_FIELDS = {'schema', 'sequence', 'release_id', 'asset_id', 'date', 'plugin', 'clients', 'notes'}
 PLACEHOLDER = re.compile(r'@@|<[A-Z][A-Z0-9_]{2,}>|\bTODO\b|\bTBD\b')
 REPO = re.compile(r'[A-Za-z0-9-]+/[A-Za-z0-9._-]+')
 TEXT = re.compile(r'[^\x00-\x1f\x7f`|<>@]+')
@@ -48,8 +49,13 @@ def notes_url(sequence):
     return f'{SITE}/updates/sets/{sequence}/'
 
 
-def record_url(repo, tag):
-    return f'https://github.com/{repo}/releases/download/{tag}/{RECORD}'
+def release_api(repo, release_id):
+    return f'https://api.github.com/repos/{repo}/releases/{release_id}'
+
+
+def asset_api(repo, asset_id):
+    """The record's tag-independent location (GET with Accept: application/octet-stream returns the bytes)."""
+    return f'https://api.github.com/repos/{repo}/releases/assets/{asset_id}'
 
 
 def need(ok, reason):
@@ -60,6 +66,7 @@ def need(ok, reason):
 def check_set(s, sequence):
     need(type(s) is dict and set(s) == SET_FIELDS and s['schema'] == 1 and s['sequence'] == sequence, 'set fields')
     need(type(s['release_id']) is int and s['release_id'] > 0, 'set release_id')
+    need(type(s['asset_id']) is int and s['asset_id'] > 0, 'set asset_id')
     need(type(s['date']) is str and re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])', s['date']) is not None, 'set date')
     p = s['plugin']
     need(type(p) is dict and set(p) == {'repo', 'tag', 'commit'} and type(p['repo']) is str and
@@ -109,6 +116,8 @@ def load(root):
         rec = check_record(raw, int(n), previous)
         out.append(dict(sequence=int(n), set=s, raw=raw, record=rec))
         previous = raw
+    for key in ('release_id', 'asset_id'):
+        need(len({e['set'][key] for e in out}) == len(out), f'duplicate {key}')
     return out
 
 
@@ -116,7 +125,7 @@ def lock_bytes(entry):
     c = entry['record']['binding']['candidate']
     return v.encode(dict(schema=LOCK_SCHEMA, sequence=entry['sequence'],
                          release=dict(repo=c['repo'], tag=c['tag'], release_id=entry['set']['release_id']),
-                         record=dict(name=RECORD, sha256=v.sha(entry['raw']))))
+                         record=dict(name=RECORD, asset_id=entry['set']['asset_id'], sha256=v.sha(entry['raw']))))
 
 
 # ---- rendering ----
@@ -145,7 +154,7 @@ def render_set(entry, latest, previous):
         SEQUENCE=str(entry['sequence']), STATUS=status(entry, latest), DATE=s['date'],
         MCP_REPO=c['repo'], MCP_TAG=c['tag'], MCP_COMMIT=c['commit'], RELEASE_ID=str(s['release_id']),
         PLUGIN_REPO=s['plugin']['repo'], PLUGIN_TAG=s['plugin']['tag'], PLUGIN_COMMIT=s['plugin']['commit'],
-        RECORD_URL=record_url(c['repo'], c['tag']), RECORD_SHA256=v.sha(entry['raw']),
+        ASSET_ID=str(s['asset_id']), RECORD_URL=asset_api(c['repo'], s['asset_id']), RECORD_SHA256=v.sha(entry['raw']),
         PAYLOAD_SHA256=b['payload_sha256'], PACKAGE_SHA256=b['package_sha256'],
         BASELINE='없음(첫 운영 세트)' if previous is None else
                  f'[세트 {previous["sequence"]}](../{previous["sequence"]}/index.md) 기록 `{rec["baseline_sha256"]}`',
@@ -223,14 +232,14 @@ def handoff(root):
                 stable_sha256=l['record']['sha256'], stable_release_id=l['release']['release_id'])
 
 
-def add(root, record_path, release_id, date, plugin_repo, plugin_tag, plugin_commit, clients, notes):
+def add(root, record_path, release_id, asset_id, date, plugin_repo, plugin_tag, plugin_commit, clients, notes):
     """Store one promoted record and its release facts as set <sequence>, then regenerate everything."""
     raw = Path(record_path).read_bytes()
     rec = v.decode(raw)
     need(type(rec) is dict and type(rec.get('sequence')) is int and rec['sequence'] > 0, 'record sequence')
     d = updates(root) / 'sets' / str(rec['sequence'])
     need(not d.exists(), 'set already exists')
-    s = dict(schema=1, sequence=rec['sequence'], release_id=release_id, date=date,
+    s = dict(schema=1, sequence=rec['sequence'], release_id=release_id, asset_id=asset_id, date=date,
              plugin=dict(repo=plugin_repo, tag=plugin_tag, commit=plugin_commit), clients=clients, notes=notes)
     check_set(s, rec['sequence'])
     d.mkdir(parents=True)
@@ -255,18 +264,21 @@ def fetch(url, accept=None):
 
 
 def verify_remote(root, get=fetch):
-    """Every set's Release, anonymously: published, immutable, same id/tag, and its promotion.v2.json asset
-    (API digest and downloaded bytes) identical to the hub copy that stable.lock digests."""
+    """Every set's Release by id, anonymously: published, immutable, same tag, exactly one uploaded
+    promotion.v2.json whose asset id is the set's, with the API digest and the bytes downloaded by asset id
+    identical to the hub copy. Never fetched by tag, so two sets with the same tag cannot shadow each other."""
     sets = check(root)
     for e in sets:
         c = e['record']['binding']['candidate']
         rid, want = e['set']['release_id'], v.sha(e['raw'])
-        r = json.loads(get(f'https://api.github.com/repos/{c["repo"]}/releases/{rid}', 'application/vnd.github+json'))
+        aid = e['set']['asset_id']
+        r = json.loads(get(release_api(c['repo'], rid), 'application/vnd.github+json'))
         need(r.get('id') == rid and r.get('tag_name') == c['tag'] and r.get('draft') is False and
              r.get('immutable') is True, f'release identity (set {e["sequence"]})')
         found = [a for a in r.get('assets', []) if a.get('name') == RECORD and a.get('state') == 'uploaded']
-        need(len(found) == 1 and found[0].get('digest') == 'sha256:' + want, f'release asset digest (set {e["sequence"]})')
-        need(get(record_url(c['repo'], c['tag'])) == e['raw'], f'anonymous record bytes (set {e["sequence"]})')
+        need(len(found) == 1 and found[0].get('id') == aid and found[0].get('digest') == 'sha256:' + want,
+             f'release asset digest (set {e["sequence"]})')
+        need(get(asset_api(c['repo'], aid), 'application/octet-stream') == e['raw'], f'anonymous record bytes (set {e["sequence"]})')
     return sets
 
 
@@ -277,6 +289,7 @@ def main(argv=None):
     a = sub.add_parser('add', help='store a promoted record as a new set and regenerate')
     a.add_argument('--record', type=Path, required=True, help='promotion.v2.json bytes downloaded from the Release')
     a.add_argument('--release-id', type=int, required=True)
+    a.add_argument('--asset-id', type=int, required=True, help='id of the promotion.v2.json asset in that Release')
     a.add_argument('--date', required=True, help='announcement date YYYY-MM-DD')
     a.add_argument('--plugin-repo', default='kapanet-dev/kapa_skills')
     a.add_argument('--plugin-tag', required=True)
@@ -293,7 +306,7 @@ def main(argv=None):
         if ns.cmd == 'add':
             clients = dict(x.split('=', 1) for x in ns.client if '=' in x)
             need(len(clients) == len(ns.client), 'client NAME=VERSION')
-            add(ns.root, ns.record, ns.release_id, ns.date, ns.plugin_repo, ns.plugin_tag, ns.plugin_commit, clients, ns.note)
+            add(ns.root, ns.record, ns.release_id, ns.asset_id, ns.date, ns.plugin_repo, ns.plugin_tag, ns.plugin_commit, clients, ns.note)
             result = dict(ok=True, lock=v.decode((updates(ns.root) / 'stable.lock').read_bytes()))
         elif ns.cmd == 'render':
             result = dict(ok=True, files=sorted(p.relative_to(ns.root).as_posix() for p in render(ns.root)))

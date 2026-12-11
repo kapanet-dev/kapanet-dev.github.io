@@ -39,11 +39,13 @@ class Hub:
         (self.root / 'docs').mkdir()
         self.n = 0
 
-    def add(self, raw, release_id=101, **kw):
+    def add(self, raw, release_id=None, asset_id=None, **kw):
         self.n += 1
+        release_id = 100 + self.n if release_id is None else release_id
+        asset_id = 900 + self.n if asset_id is None else asset_id
         path = self.root / f'record-{self.n}.json'
         path.write_bytes(raw)
-        args = dict(release_id=release_id, date='2026-12-12', plugin_repo='kapanet-dev/kapa_skills',
+        args = dict(release_id=release_id, asset_id=asset_id, date='2026-12-12', plugin_repo='kapanet-dev/kapa_skills',
                     plugin_tag='plugin-v0.2.0', plugin_commit='a' * 40,
                     clients={'Claude Code': '2.1.341', 'Codex': '0.175.0'}, notes=['플러그인 MCP는 준비 안내만 반환합니다.'])
         args.update(kw)
@@ -80,7 +82,7 @@ class StableSet(unittest.TestCase):
         self.assertEqual(lock, v.encode(v.decode(lock)))  # canonical
         self.assertEqual(v.decode(lock), dict(schema=1, sequence=1,
                                               release=dict(repo='kapanet-dev/kapa_mcp', tag='v0.3.0', release_id=4242),
-                                              record=dict(name='promotion.v2.json', sha256=v.sha(raw))))
+                                              record=dict(name='promotion.v2.json', asset_id=901, sha256=v.sha(raw))))
         self.assertEqual(self.hub.u('sets', '1', 'promotion.v2.json').read_bytes(), raw)
         # The lock digest is exactly what the verifier's serve accepts for this record.
         rec = v.decode(raw)
@@ -90,9 +92,10 @@ class StableSet(unittest.TestCase):
         page = self.hub.u('sets', '1', 'index.md').read_text(encoding='utf-8')
         for text in ('운영 세트 1 · kapa-mcp v0.3.0', '현재 운영 세트', v.sha(raw), '`4242`', 'plugin-v0.2.0',
                      '`linux-x86-64`', '`windows-x86-64`', 'Claude Code 2.1.341', '비공식 프로젝트입니다',
-                     'Unofficial project', 'releases/download/v0.3.0/promotion.v2.json'):
+                     'Unofficial project', 'https://api.github.com/repos/kapanet-dev/kapa_mcp/releases/assets/901', '`901`'):
             self.assertIn(text, page)
         self.assertNotIn('@@', page)
+        self.assertNotIn('releases/download', page)
 
     def test_handoff_for_next_promotion(self):
         raw = record(1)
@@ -118,6 +121,13 @@ class StableSet(unittest.TestCase):
         self.hub.add(record(1))
         self.fails('promotion baseline', lambda: self.hub.add(record(2, previous=record(1, tag='v0.2.9'))))
         self.assertFalse(self.hub.u('sets', '2').exists())  # nothing left behind
+        ss.check(self.hub.root)
+
+    def test_release_or_asset_id_reused_across_sets_fails(self):
+        a = record(1)
+        self.hub.add(a, release_id=5, asset_id=50)
+        self.fails('duplicate release_id', lambda: self.hub.add(record(2, tag='v0.4.0', previous=a), release_id=5, asset_id=51))
+        self.fails('duplicate asset_id', lambda: self.hub.add(record(2, tag='v0.4.0', previous=a), release_id=6, asset_id=50))
         ss.check(self.hub.root)
 
     def test_first_set_must_be_sequence_one(self):
@@ -176,7 +186,7 @@ class StableSet(unittest.TestCase):
 
     def test_add_validates_inputs(self):
         raw = record(1)
-        for kw, reason in ((dict(release_id=0), 'set release_id'), (dict(date='2026-13-01'), 'set date'),
+        for kw, reason in ((dict(release_id=0), 'set release_id'), (dict(asset_id=0), 'set asset_id'), (dict(date='2026-13-01'), 'set date'),
                            (dict(plugin_tag='v0.2.0'), 'set plugin'), (dict(plugin_commit='abc'), 'set plugin'),
                            (dict(clients={}), 'set clients')):
             self.fails(reason, lambda: self.hub.add(raw, **kw))
@@ -187,7 +197,7 @@ class StableSet(unittest.TestCase):
         path.write_bytes(record(1))
         out = io.StringIO()
         with redirect_stdout(out):
-            code = ss.main(['--root', str(self.hub.root), 'add', '--record', str(path), '--release-id', '77',
+            code = ss.main(['--root', str(self.hub.root), 'add', '--record', str(path), '--release-id', '77', '--asset-id', '78',
                             '--date', '2026-12-12', '--plugin-tag', 'plugin-v0.2.0', '--plugin-commit', 'a' * 40,
                             '--client', 'Claude Code=2.1.341'])
         self.assertEqual(code, 0, out.getvalue())
@@ -199,21 +209,28 @@ class StableSet(unittest.TestCase):
 
 
 class Remote(unittest.TestCase):
+    """A fake anonymous GitHub keyed only by Release id and asset id (no tag URL exists in it)."""
+
     def setUp(self):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         self.hub = Hub(tmp)
-        self.raw = record(1)
-        self.hub.add(self.raw, release_id=4242)
-        self.release = dict(id=4242, tag_name='v0.3.0', draft=False, immutable=True,
-                            assets=[dict(name='promotion.v2.json', state='uploaded', digest='sha256:' + v.sha(self.raw))])
-        self.download = self.raw
+        self.releases, self.assets = {}, {}
+        self.publish(record(1), 'v0.3.0', 4242, 9001)
+
+    def publish(self, raw, tag, rid, aid):
+        self.hub.add(raw, release_id=rid, asset_id=aid)
+        self.releases[rid] = dict(id=rid, tag_name=tag, draft=False, immutable=True,
+                                  assets=[dict(id=aid, name='promotion.v2.json', state='uploaded', digest='sha256:' + v.sha(raw))])
+        self.assets[aid] = raw
 
     def get(self, url, accept=None):
-        if url == 'https://api.github.com/repos/kapanet-dev/kapa_mcp/releases/4242':
-            return json.dumps(self.release).encode()
-        if url == 'https://github.com/kapanet-dev/kapa_mcp/releases/download/v0.3.0/promotion.v2.json':
-            return self.download
+        api = 'https://api.github.com/repos/kapanet-dev/kapa_mcp/releases/'
+        if url.startswith(api + 'assets/'):
+            self.assertEqual(accept, 'application/octet-stream')
+            return self.assets[int(url[len(api + 'assets/'):])]
+        if url.startswith(api):
+            return json.dumps(self.releases[int(url[len(api):])]).encode()
         raise AssertionError(url)
 
     def fails(self, reason):
@@ -224,20 +241,42 @@ class Remote(unittest.TestCase):
     def test_published_release_passes(self):
         self.assertEqual([e['sequence'] for e in ss.verify_remote(self.hub.root, self.get)], [1])
 
+    def test_rollback_chain_with_repeated_tag_verifies_each_record(self):
+        # A (v0.3.0) -> B (v0.4.0) -> A again under the same tag with new record bytes: each set is
+        # checked through its own Release id and asset id, so set 3 does not shadow set 1.
+        a = self.assets[9001]
+        b = record(2, tag='v0.4.0', previous=a)
+        a3 = record(3, tag='v0.3.0', previous=b, withdrawn=[2])
+        self.publish(b, 'v0.4.0', 4300, 9002)
+        self.publish(a3, 'v0.3.0', 4400, 9003)
+        self.assertNotEqual(a, a3)
+        self.assertEqual([e['sequence'] for e in ss.verify_remote(self.hub.root, self.get)], [1, 2, 3])
+        lock = v.decode(self.hub.u('stable.lock').read_bytes())
+        self.assertEqual((lock['release']['release_id'], lock['record']['asset_id'], lock['record']['sha256']),
+                         (4400, 9003, v.sha(a3)))
+        # Swapping set 1's asset for set 3's bytes (what a tag URL would serve) is caught.
+        self.assets[9001] = a3
+        self.releases[4242]['assets'][0]['digest'] = 'sha256:' + v.sha(a3)
+        self.fails('release asset digest (set 1)')
+
     def test_draft_or_mutable_or_other_tag_fails(self):
         for key, value in (('draft', True), ('immutable', False), ('tag_name', 'v0.3.1'), ('id', 1)):
             with self.subTest(key=key):
-                old = self.release[key]
-                self.release[key] = value
+                old = self.releases[4242][key]
+                self.releases[4242][key] = value
                 self.fails('release identity')
-                self.release[key] = old
+                self.releases[4242][key] = old
 
-    def test_asset_digest_mismatch_fails(self):
-        self.release['assets'][0]['digest'] = 'sha256:' + 'e' * 64
+    def test_asset_digest_or_id_mismatch_fails(self):
+        asset = self.releases[4242]['assets'][0]
+        asset['id'] = 9999
+        self.fails('release asset digest')
+        asset['id'] = 9001
+        asset['digest'] = 'sha256:' + 'e' * 64
         self.fails('release asset digest')
 
     def test_anonymous_bytes_mismatch_fails(self):
-        self.download = self.raw + b' '
+        self.assets[9001] = self.assets[9001] + b' '
         self.fails('anonymous record bytes')
 
 

@@ -46,17 +46,19 @@ CLI: `python -I -B tools/update_sync/marketplace_v2.py <payload.v2.json> <assets
 
 `stable_set.py`가 운영 세트 공지 페이지(`publication`의 `notes_url` = `https://kapanet-dev.github.io/updates/sets/<n>/`)와 `docs/updates/stable.lock`을 만든다. 표준 라이브러리만 쓴다.
 
-- **현재 운영 기록 = Release 자산 바이트.** kapa_mcp `promote_candidate.py`의 `stable_record`는 보호 승인의 `stable_release_id`가 가리키는 게시·immutable Release에서 `promotion.v2.json` 자산을 받아 SHA-256이 `stable_sha256`과 같을 때만 쓴다. 그래서 `stable.lock`은 그 두 값만 가리킨다. 다른 필드는 만들지 않는다.
-  `{"record":{"name":"promotion.v2.json","sha256":…},"release":{"release_id":…,"repo":…,"tag":…},"schema":1,"sequence":n}`(이 모듈의 `encode` 정규 바이트, 줄바꿈 없음). `record.sha256` = 다음 `STABLE_SHA256`·`APPROVED_HANDOFF.stable_sha256`·`verify_reports`/`serve`의 `stable`, `release.release_id` = 다음 `stable_release_id`. `repo`·`tag`는 기록의 `binding.candidate`에서 가져오며 익명 다운로드 URL을 만드는 데 쓴다.
-- **입력(릴리스 때 채움):** `docs/updates/sets/<n>/promotion.v2.json`(Release 자산 그대로)과 `set.json`(Release ID, 공지일, 플러그인 태그·커밋, 시험한 클라이언트 판, 참고 사항). 그 밖의 값은 모두 기록에서 읽는다. 페이지·목록·`stable.lock`은 `templates/`로 생성하며 손으로 고치지 않는다.
+- **현재 운영 기록 = Release 자산 바이트.** kapa_mcp `promote_candidate.py`의 `stable_record`는 보호 승인의 `stable_release_id`가 가리키는 게시·immutable Release에서 이름이 `promotion.v2.json`인 자산 하나를 찾아 그 **자산 ID로** 받고, SHA-256이 `stable_sha256`과 같을 때만 쓴다. `stable.lock`은 그 식별자만 가리킨다.
+  `{"record":{"asset_id":…,"name":"promotion.v2.json","sha256":…},"release":{"release_id":…,"repo":…,"tag":…},"schema":1,"sequence":n}`(이 모듈의 `encode` 정규 바이트, 줄바꿈 없음). `record.sha256` = 다음 `STABLE_SHA256`·`APPROVED_HANDOFF.stable_sha256`·`verify_reports`/`serve`의 `stable`, `release.release_id` = 다음 `stable_release_id`. 기록은 **Release ID + 자산 ID**로 식별하며 태그 URL(`releases/download/<tag>/…`)은 쓰지 않는다. 같은 태그가 두 세트에 나타나도 서로 가리지 않게 하기 위해서다. `repo`·`tag`는 기록의 `binding.candidate`에서 가져오며 `repo`는 API 주소, `tag`는 Release 대조에 쓴다.
+- **입력(릴리스 때 채움):** `docs/updates/sets/<n>/promotion.v2.json`(Release 자산 그대로)과 `set.json`(Release ID, 자산 ID, 공지일, 플러그인 태그·커밋, 시험한 클라이언트 판, 참고 사항). 그 밖의 값은 모두 기록에서 읽는다. 페이지·목록·`stable.lock`은 `templates/`로 생성하며 손으로 고치지 않는다.
 - **검사(`check`, Pages CI):** 기록이 정규 바이트이고 `notes_url`·sequence가 페이지와 맞으며, 직전 세트의 기록 바이트를 `stable_record`로 넣은 `publication`이 같은 바이트를 다시 만드는지(기준선·high-water·철회 단조·롤백 철회) 확인한다. 첫 세트는 sequence 1이어야 한다. 생성물이 입력과 바이트 단위로 같아야 하고, `docs/updates` 아래 어디에도 `@@…@@`·`<NAME>`·TODO/TBD 자리표시가 없어야 하며, `stable.lock`의 digest가 가리키는 기록 바이트와 같아야 한다.
-- **원격 검사(`verify-remote`, Pages CI):** 공지한 모든 세트의 Release를 익명으로 조회해 id·태그, `draft=false`, `immutable=true`, `promotion.v2.json` 자산 digest, 익명 다운로드 바이트가 허브 사본과 같은지 확인한다. 게시 전 Release를 가리키는 PR은 통과하지 못한다. 세트가 없으면 네트워크를 쓰지 않는다.
+- **원격 검사(`verify-remote`, Pages CI):** 공지한 모든 세트의 Release를 **ID로** 익명 조회해 태그, `draft=false`, `immutable=true`, 업로드된 `promotion.v2.json` 하나의 자산 ID와 digest를 확인하고, 자산 ID로 익명 다운로드한 바이트가 허브 사본과 같은지 확인한다. 세트 사이에 Release ID·자산 ID가 겹치면 `check`가 거부한다. 게시 전 Release를 가리키는 PR은 통과하지 못한다. 세트가 없으면 네트워크를 쓰지 않는다.
 
 릴리스 때 순서(kapa_mcp 게시가 끝나 Release가 immutable이 된 뒤):
 
 ```bash
-gh release download v0.3.0 --repo kapanet-dev/kapa_mcp --pattern promotion.v2.json --dir "$W/stable"
-python -I -B tools/update_sync/stable_set.py add --record "$W/stable/promotion.v2.json" --release-id "$RELEASE_ID" \
+mkdir -p "$W/stable"
+ASSET_ID=$(gh api "repos/kapanet-dev/kapa_mcp/releases/$RELEASE_ID" --jq '.assets[]|select(.name=="promotion.v2.json" and .state=="uploaded")|.id')
+gh api -H 'Accept: application/octet-stream' "repos/kapanet-dev/kapa_mcp/releases/assets/$ASSET_ID" > "$W/stable/promotion.v2.json"
+python -I -B tools/update_sync/stable_set.py add --record "$W/stable/promotion.v2.json" --release-id "$RELEASE_ID" --asset-id "$ASSET_ID" \
   --date 2026-12-12 --plugin-tag plugin-v0.2.0 --plugin-commit "$SKILLS_REF" \
   --client 'Claude Code=2.1.341' --client 'Codex=0.175.0' --note '…'
 python -I -B tools/update_sync/stable_set.py check && python -I -B tools/update_sync/stable_set.py verify-remote

@@ -14,7 +14,7 @@
 |---|---|
 | MCP 릴리스 | [@@MCP_REPO@@ @@MCP_TAG@@](https://github.com/@@MCP_REPO@@/releases/tag/@@MCP_TAG@@) · 커밋 `@@MCP_COMMIT@@` · Release ID `@@RELEASE_ID@@` |
 | 플러그인 | [@@PLUGIN_REPO@@ @@PLUGIN_TAG@@](https://github.com/@@PLUGIN_REPO@@/releases/tag/@@PLUGIN_TAG@@) · 커밋 `@@PLUGIN_COMMIT@@` |
-| 승격 기록 | [Release 자산](@@RECORD_URL@@) · [허브 사본](promotion.v2.json) · SHA-256 `@@RECORD_SHA256@@` |
+| 승격 기록 | [허브 사본](promotion.v2.json) · [Release 자산 API](@@RECORD_URL@@)(자산 ID `@@ASSET_ID@@`, `Accept: application/octet-stream`으로 받음) · SHA-256 `@@RECORD_SHA256@@` |
 | 시험한 payload | SHA-256 `@@PAYLOAD_SHA256@@` |
 | 시험한 패키지 | SHA-256 `@@PACKAGE_SHA256@@` |
 | 직전 운영 기록 | @@BASELINE@@ |
