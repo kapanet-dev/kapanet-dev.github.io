@@ -45,7 +45,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 | [kapa_skills](https://github.com/kapanet-dev/kapa_skills) | 법령·실무기준 컬렉션과 업무별 읽기 안내(실무자)를 제공하는 에이전트 스킬 저장소입니다. | [읽기 안내](https://kapanet-dev.github.io/kapa_skills/) |
 | [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp) | 저장된 문항·지식·원문 조회와 격리된 조판을 연결하는 로컬 전용 MCP 어댑터입니다. 설치·연결·문제 해결의 기준 문서입니다. | [설치 안내](https://kapanet-dev.github.io/kapa_mcp/) |
 | [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime) | 공공데이터 수집·정규화·데이터 릴리스·업무 상태 런타임입니다. 코드는 공개하며 운영 데이터와 자격증명은 저장소 밖에 둡니다. 선택 거래 조회 MCP `kapa-data`의 기준 문서입니다. | 저장소 README 참고 |
-| [kapa_knowledge](https://github.com/kapanet-dev/kapa_knowledge) | 감정평가 관련 지식 자료와 출처를 정리합니다. | 저장소 README 참고 |
+| [kapa_knowledge](https://github.com/kapanet-dev/kapa_knowledge) | 판례·법령해석·유권해석을 쟁점 지도로 묶고 kapa_skills의 조문·실무기준에 연결합니다. 원문 출처와 에이전트 검토 이력·참조 상태를 함께 기록하며, 법령 원문은 복제하지 않습니다. | [공개 판례 한 건 읽기](https://github.com/kapanet-dev/kapa_knowledge/blob/main/docs/START.md) |
 | [.github](https://github.com/kapanet-dev/.github) | 공통 설정과 재사용 워크플로를 관리합니다. | 저장소 README 참고 |
 | [agent-kit](https://github.com/kapanet-dev/agent-kit) | 새 컴퓨터 준비 키트와 범용 에이전트 도구·스킬 링크를 제공합니다(KAPA 자료 연결은 kapa_mcp). | [도구 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools) |
 
