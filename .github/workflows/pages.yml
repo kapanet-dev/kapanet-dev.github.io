@@ -23,6 +23,10 @@ jobs:
           python-version: '3.12'
       - run: python -I -B -m unittest discover -s tests/update_sync
       - run: python -I -B -m unittest discover -s tests/kapa_ref
+      # Stable set pages and stable.lock: no placeholders, lock digest = record bytes, generated files current.
+      - run: python -I -B tools/update_sync/stable_set.py check
+      # Anonymous: every announced set's Release is published, immutable and serves the same record bytes.
+      - run: python -I -B tools/update_sync/stable_set.py verify-remote
       - run: python -m pip install -r requirements-docs.txt
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
