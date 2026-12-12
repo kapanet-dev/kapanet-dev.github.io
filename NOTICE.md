@@ -7,7 +7,7 @@
 
 ## 허브 고유 문서와 설정
 
-Copyright (C) 2026 kapanet
+Copyright (C) 2026 KAPANET-DEV
 
 이 저장소가 권리를 보유한 고유 문서·설정·템플릿에는 [AGPL-3.0-only](LICENSE)를 적용합니다.
 정확성·완전성·특정 목적 적합성을 보증하지 않습니다.

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "sequence": 1,
+  "release_id": 477726935,
+  "asset_id": 863955184,
+  "date": "2026-12-11",
+  "plugin": {
+    "repo": "kapanet-dev/kapa_skills",
+    "tag": "plugin-v0.2.2",
+    "commit": "6499fea3fdcd3e287f7a75494b15a8ea43a6e1f3"
+  },
+  "clients": {
+    "Claude Code": "2.1.341",
+    "Codex": "0.175.0"
+  },
+  "notes": [
+    "플러그인 MCP는 이 세트에서 아직 자료 준비 안내(setup_required)만 반환합니다."
+  ]
+}
