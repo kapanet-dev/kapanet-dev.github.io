@@ -1,0 +1,1 @@
+- 업데이트 동기화 검증기 README에 실제 롤백 경로를 명시했습니다. kapa_mcp에서는 이전 태그를 다시 승격할 수 없어 롤백이 새 상위 버전이므로 `rollback withdrawal`이 발동하지 않고, 되돌린 세트의 철회는 운영 승인자가 `withdrawn_sequences`에 직접 넣어야 합니다. 문서만 변경.
