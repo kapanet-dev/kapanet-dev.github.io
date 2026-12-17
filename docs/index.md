@@ -13,6 +13,19 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 어디서 시작할까요?
 
+<nav class="kapa-start" aria-label="홈 빠른 탐색" markdown="1">
+
+- [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)
+- [2차 기출문제](https://github.com/kapanet-dev/kapa_exam/tree/main/second)
+- [1차 출제 주제 통계](topic-stats/1.md)
+- [2차 출제 주제 통계](topic-stats/2.md)
+- [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)
+- [로컬 MCP 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)
+- [시장 데이터 탐색](market-data.md)
+- [업데이트 공지](updates/index.md)
+
+</nav>
+
 처음 오셨다면 역할을 하나 고르세요. 각 항목의 설치·사용 절차는 해당 저장소의 안내 한 곳에만 있고, 이 허브는 그곳으로 연결만 합니다.
 
 - **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 문제만 있고 정답·해설은 없습니다.
