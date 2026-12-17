@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# KAPANET-DEV 열린 학습 허브
+# KAPA-DEV 열린 학습 허브
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
 >
@@ -8,7 +8,7 @@
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 
-감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다.
+감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다. KAPA-DEV 운영자가 관리합니다.
 MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
 
 **역할 선택과 공지의 단일 입구는 [시작하기](docs/index.md)입니다.** 수험생·실무자·개발자 경로, 기본 `kapa`와 선택 `kapa-data` 구분, 공지를 한곳에 둡니다. 설치와 문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 법령·실무는 [kapa_skills 안내](https://kapanet-dev.github.io/kapa_skills/), 선택 거래 조회는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 새 컴퓨터 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
