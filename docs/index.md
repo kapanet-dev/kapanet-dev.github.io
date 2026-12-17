@@ -50,6 +50,8 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 프로젝트 둘러보기
 
+[현행 구조와 저장소별 구현·제안 기능](https://github.com/kapanet-dev/.github/blob/main/docs/architecture.md)
+
 소개는 각 저장소의 README를 바탕으로 정리했습니다. 세부 범위와 최신 상태는 링크한 원문을 기준으로 확인하세요.
 
 | 프로젝트 | 무엇을 담고 있나요? | 안내 사이트 |
