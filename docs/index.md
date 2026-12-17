@@ -67,9 +67,9 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 자주 묻는 질문과 사용 사례는 각 위키에서 확인하세요. 설치 절차와 버전은 아래 표의 공식 저장소 문서를 기준으로 합니다.
 
-[시험·실무 자료 검색](https://github.com/kapanet-dev/kapa_mcp/wiki) · [법령·실무기준](https://github.com/kapanet-dev/kapa_skills/wiki) · [판례·해석](https://github.com/kapanet-dev/kapa_knowledge/wiki) · [시장 데이터](https://github.com/kapanet-dev/kapa_runtime/wiki)
+[기출문제](https://github.com/kapanet-dev/kapa_exam/wiki) · [시험·실무 자료 검색](https://github.com/kapanet-dev/kapa_mcp/wiki) · [법령·실무기준](https://github.com/kapanet-dev/kapa_skills/wiki) · [판례·해석](https://github.com/kapanet-dev/kapa_knowledge/wiki) · [시장 데이터](https://github.com/kapanet-dev/kapa_runtime/wiki)
 
-[학습 허브](https://github.com/kapanet-dev/kapanet-dev.github.io/wiki) · [공통 운영](https://github.com/kapanet-dev/.github/wiki) · [계정 안내](https://github.com/kapanet-dev/kapanet-dev/wiki)
+[학습 허브](https://github.com/kapanet-dev/kapanet-dev.github.io/wiki) · [에이전트 환경 설정](https://github.com/kapanet-dev/agent-kit/wiki) · [공통 운영](https://github.com/kapanet-dev/.github/wiki) · [계정 안내](https://github.com/kapanet-dev/kapanet-dev/wiki)
 
 ### 저장소와 문서
 
