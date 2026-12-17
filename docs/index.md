@@ -48,7 +48,30 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 - 변경 내용은 각 저장소의 CHANGELOG와 릴리스에서 확인하세요: [kapa_mcp 릴리스](https://github.com/kapanet-dev/kapa_mcp/releases), [kapa_mcp CHANGELOG](https://github.com/kapanet-dev/kapa_mcp/blob/main/CHANGELOG.md), [kapa_skills CHANGELOG](https://github.com/kapanet-dev/kapa_skills/blob/main/CHANGELOG.md).
 - 설명·링크 오류와 보안 신고 경로는 [자료와 이용 안내](resources.md)의 “오류 수정과 보안 신고”에 있습니다.
 
+<span id="resources"></span>
+
 ## 프로젝트 둘러보기
+
+<nav class="kapa-start" aria-label="자료 안내" markdown="1">
+
+- [기출문제와 정답](https://github.com/kapanet-dev/kapa_exam#readme)
+- [법령·실무기준](https://kapanet-dev.github.io/kapa_skills/)
+- [판례 읽기](https://github.com/kapanet-dev/kapa_knowledge/blob/main/docs/START.md)
+- [시장 데이터](market-data.md)
+- [MCP 설치](https://kapanet-dev.github.io/kapa_mcp/install/)
+- [MCP 문제 해결](https://kapanet-dev.github.io/kapa_mcp/maintenance/)
+
+</nav>
+
+### 위키 모음
+
+자주 묻는 질문과 사용 사례는 각 위키에서 확인하세요. 설치 절차와 버전은 아래 표의 공식 저장소 문서를 기준으로 합니다.
+
+[시험·실무 자료 검색](https://github.com/kapanet-dev/kapa_mcp/wiki) · [법령·실무기준](https://github.com/kapanet-dev/kapa_skills/wiki) · [판례·해석](https://github.com/kapanet-dev/kapa_knowledge/wiki) · [시장 데이터](https://github.com/kapanet-dev/kapa_runtime/wiki)
+
+[학습 허브](https://github.com/kapanet-dev/kapanet-dev.github.io/wiki) · [공통 운영](https://github.com/kapanet-dev/.github/wiki) · [계정 안내](https://github.com/kapanet-dev/kapanet-dev/wiki)
+
+### 저장소와 문서
 
 [현행 구조와 저장소별 구현·제안 기능](https://github.com/kapanet-dev/.github/blob/main/docs/architecture.md)
 
@@ -56,7 +79,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 | 프로젝트 | 무엇을 담고 있나요? | 안내 사이트 |
 | --- | --- | --- |
-| [kapa_exam](https://github.com/kapanet-dev/kapa_exam) | Q-Net에 공개된 감정평가사 제1차·제2차 시험 기출문제를 과목별·회차별·문항별 LaTeX 조각 파일로 정리합니다(`first/`, `second/`). 1차는 최종 정답을 포함하고, 2차는 정답·해설이 없습니다. | 준비 중 |
+| [kapa_exam](https://github.com/kapanet-dev/kapa_exam) | Q-Net에 공개된 감정평가사 제1차·제2차 시험 기출문제를 과목별·회차별·문항별 LaTeX 조각 파일로 정리합니다(`first/`, `second/`). 1차는 최종 정답을 포함하고, 2차는 정답·해설이 없습니다. | [시험 자료](https://github.com/kapanet-dev/kapa_exam#readme) |
 | [kapa_skills](https://github.com/kapanet-dev/kapa_skills) | 법령·실무기준 컬렉션과 업무별 읽기 안내(실무자)를 제공하는 에이전트 스킬 저장소입니다. | [읽기 안내](https://kapanet-dev.github.io/kapa_skills/) |
 | [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp) | 저장된 문항·지식·원문 조회와 격리된 조판을 연결하는 로컬 전용 MCP 어댑터입니다. 설치·연결·문제 해결의 기준 문서입니다. | [설치 안내](https://kapanet-dev.github.io/kapa_mcp/) |
 | [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime) | 공공데이터 수집·정규화·데이터 릴리스·업무 상태 런타임입니다. 코드는 공개하며 운영 데이터와 자격증명은 저장소 밖에 둡니다. 선택 거래 조회 MCP `kapa-data`의 기준 문서입니다. | 저장소 README 참고 |
