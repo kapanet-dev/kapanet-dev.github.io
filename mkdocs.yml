@@ -10,9 +10,32 @@ theme:
   language: ko
   custom_dir: overrides
   font: false
+  logo: assets/kapanet-mark.svg
+  favicon: assets/kapanet-mark.svg
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: 라이트 모드로 전환
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 시스템 모드로 전환
+extra_css:
+  - stylesheets/site.css
+markdown_extensions:
+  - md_in_html
+  - attr_list
 nav:
   - 시작하기: index.md
   - 자료와 이용 안내: resources.md
+  - 시장 데이터 탐색: market-data.md
   - 업데이트 공지: updates/index.md
   - 시험 주제 통계:
       - 1차: topic-stats/1.md

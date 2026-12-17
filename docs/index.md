@@ -13,6 +13,19 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 
 ## 어디서 시작할까요?
 
+<nav class="kapa-start" aria-label="홈 빠른 탐색" markdown="1">
+
+- [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)
+- [2차 기출문제](https://github.com/kapanet-dev/kapa_exam/tree/main/second)
+- [1차 출제 주제 통계](topic-stats/1.md)
+- [2차 출제 주제 통계](topic-stats/2.md)
+- [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)
+- [로컬 MCP 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)
+- [시장 데이터 탐색](market-data.md)
+- [업데이트 공지](updates/index.md)
+
+</nav>
+
 처음 오셨다면 역할을 하나 고르세요. 각 항목의 설치·사용 절차는 해당 저장소의 안내 한 곳에만 있고, 이 허브는 그곳으로 연결만 합니다.
 
 - **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 문제만 있고 정답·해설은 없습니다.
@@ -24,7 +37,7 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 ## 기본 설치와 선택 거래 조회
 
 - **기본은 로컬 `kapa` 하나입니다.** 기출문제·지식·법령 원문 조회는 [kapa_mcp](https://kapanet-dev.github.io/kapa_mcp/)의 `kapa` 서버만 등록하면 됩니다.
-- **`kapa-data`(서울 아파트 거래 조회)는 선택이며 별도입니다.** `kapa`와 함께 설치되거나 활성화되지 않습니다. 쓰려면 [kapa_runtime의 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)에 따라 로컬 stdio 서버로 따로 등록해야 하며, 검증된 로컬 ACTIVE 스냅샷이 필요합니다. 외부 사용자에게 스냅샷을 제공하는 일은 **추후 예정**입니다.
+- **`kapa-data`(아파트 거래 조회)는 선택이며 별도입니다.** `kapa`와 함께 설치되거나 활성화되지 않습니다. 쓰려면 [kapa_runtime의 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)에 따라 로컬 stdio 서버로 따로 등록해야 하며, 검증된 로컬 ACTIVE 스냅샷이 필요합니다. 외부 사용자에게 스냅샷을 제공하는 일은 **추후 예정**입니다. 수집 대상은 전국이며 서울부터 수집을 시작했습니다. 예를 들어 부산 해운대구를 조회할 때는 먼저 `get_data_coverage`로 해당 시군구와 계약월이 현재 로컬 스냅샷에 있는지 확인하세요. 범위 밖의 지역은 거래가 없다고 판단할 수 없습니다.
 - **`kapa-data`가 없어도 `kapa`는 그대로 동작합니다.** 두 서버는 서로 호출하지 않고 자격증명을 공유하지 않으며, 거래 조회 결과가 근거 묶음(evidence bundle)에 자동으로 들어가지도 않습니다.
 - **결과 읽는 법:** `no_data`는 검증된 스냅샷에서 조건에 맞는 거래가 0건이라는 뜻입니다. ACTIVE 스냅샷이 없거나(`no_active_release`) 손상·미검증(`active_snapshot_unverified` 오류)이면 0건이 아니라 조회 불가입니다. 둘을 같은 것으로 읽지 마세요.
 - 모든 서버는 **내 컴퓨터의 로컬 연결**만 지원합니다. 공개 endpoint·터널, 공개 저장소 HEAD나 네트워크로의 대체 조회는 없습니다.
@@ -36,6 +49,8 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 - 설명·링크 오류와 보안 신고 경로는 [자료와 이용 안내](resources.md)의 “오류 수정과 보안 신고”에 있습니다.
 
 ## 프로젝트 둘러보기
+
+[현행 구조와 저장소별 구현·제안 기능](https://github.com/kapanet-dev/.github/blob/main/docs/architecture.md)
 
 소개는 각 저장소의 README를 바탕으로 정리했습니다. 세부 범위와 최신 상태는 링크한 원문을 기준으로 확인하세요.
 
@@ -50,6 +65,8 @@ KAPA는 한국 감정평가사 시험의 공개 학습 자료와 관련 도구�
 | [agent-kit](https://github.com/kapanet-dev/agent-kit) | 새 컴퓨터 준비 키트와 범용 에이전트 도구·스킬 링크를 제공합니다(KAPA 자료 연결은 kapa_mcp). | [도구 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools) |
 
 ## 공개 시장 데이터
+
+[시장 데이터 탐색과 이용 안내](market-data.md)에서 설치 전 확인할 범위와 이용조건을 살펴보세요.
 
 - [kapanet-dev/kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) — 출처: 국토교통부·공공데이터포털.
 - [kapanet-dev/kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) — 출처: 국토교통부·공공데이터포털.
