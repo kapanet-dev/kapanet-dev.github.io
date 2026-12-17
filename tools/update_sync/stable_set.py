@@ -21,6 +21,10 @@ Generated (never edited by hand):
 Standard library only. `check` is offline; `verify-remote` downloads anonymously from GitHub.
 """
 import argparse
+from email.utils import parsedate_to_datetime
+import math
+import time
+from urllib.error import HTTPError
 import json
 from pathlib import Path
 import re
@@ -257,10 +261,44 @@ def add(root, record_path, release_id, asset_id, date, plugin_repo, plugin_tag, 
 
 
 # ---- anonymous remote check ----
+MAX_WAIT = 30
+
+
+def retry_delay(headers):
+    value = headers.get('Retry-After')
+    if value is not None:
+        value = value.strip()
+        if re.fullmatch(r'[0-9]+', value):
+            return int(value)
+        date = parsedate_to_datetime(value)
+        if date.tzinfo is None:
+            raise ValueError('missing timezone')
+        return max(0, math.ceil(date.timestamp() - time.time()))
+    if headers.get('X-RateLimit-Remaining') == '0' and 'X-RateLimit-Reset' in headers:
+        return max(0, math.ceil(int(headers['X-RateLimit-Reset']) - time.time()))
+    return 5
+
+
 def fetch(url, accept=None):
-    req = urllib.request.Request(url, headers={'User-Agent': 'stable-set-check', **({'Accept': accept} if accept else {})})
-    with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (fixed https GitHub URLs)
-        return r.read()
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'stable-set-check', **({'Accept': accept} if accept else {})})
+            with urllib.request.urlopen(req, timeout=30) as r:  # noqa: S310 (fixed https GitHub URLs)
+                return r.read()
+        except HTTPError as error:
+            with error:
+                headers = error.headers or {}
+                if error.code != 429 and not (error.code == 403 and (
+                        headers.get('X-RateLimit-Remaining') == '0' or 'Retry-After' in headers)):
+                    raise
+                message = f'Anonymous GitHub HTTP {error.code} rate limit. Retry verification after the limit resets.'
+                try:
+                    delay = retry_delay(headers)
+                except (ValueError, OverflowError, OSError, TypeError) as exc:
+                    raise ValueError(message) from exc
+                if attempt or delay > MAX_WAIT:
+                    raise ValueError(message + f' Wait at least {delay}s.') from error
+            time.sleep(delay)
 
 
 def verify_remote(root, get=fetch):

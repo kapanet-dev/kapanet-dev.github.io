@@ -11,6 +11,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from contextlib import redirect_stdout
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/update_sync'))
@@ -19,6 +20,53 @@ import stable_set as ss  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ROWS = {'linux-x86-64': '1' * 64, 'windows-x86-64': '2' * 64}
+
+
+@patch('stable_set.time.sleep')
+@patch('stable_set.urllib.request.urlopen')
+class AnonymousRetry(unittest.TestCase):
+    url = 'https://api.github.com/example'
+
+    def error(self, code, headers):
+        return ss.HTTPError(self.url, code, 'blocked', headers, io.BytesIO())
+
+    @patch('stable_set.time.time', return_value=100)
+    def test_retry(self, now, request, sleep):
+        for code, headers, delay in [
+            (403, {'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '108'}, 8),
+            (429, {'Retry-After': '30'}, 30),
+            (403, {'Retry-After': 'Thu, 01 Jan 1970 00:01:43 GMT'}, 3),
+        ]:
+            request.reset_mock()
+            sleep.reset_mock()
+            request.side_effect = [self.error(code, headers), io.BytesIO(b'asset')]
+            self.assertEqual(ss.fetch(self.url, 'application/octet-stream'), b'asset')
+            sleep.assert_called_once_with(delay)
+            self.assertEqual(request.call_count, 2)
+            for call in request.call_args_list:
+                self.assertEqual(dict(call.args[0].header_items()),
+                                 {'User-agent': 'stable-set-check', 'Accept': 'application/octet-stream'})
+
+    def test_stop(self, request, sleep):
+        for code, headers, exception in [
+            (403, {}, ss.HTTPError),
+            (404, {'Retry-After': '1'}, ss.HTTPError),
+            (429, {'Retry-After': '31'}, ValueError),
+            (429, {'Retry-After': 'bad'}, ValueError),
+        ]:
+            request.reset_mock()
+            request.side_effect = self.error(code, headers)
+            with self.assertRaises(exception):
+                ss.fetch(self.url)
+            request.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_exhaustion(self, request, sleep):
+        request.side_effect = [self.error(429, {}) for _ in range(2)]
+        with self.assertRaisesRegex(ValueError, 'Retry verification'):
+            ss.fetch(self.url)
+        sleep.assert_called_once_with(5)
+        self.assertEqual(request.call_count, 2)
 
 
 def record(sequence, tag='v0.3.0', previous=None, withdrawn=()):
