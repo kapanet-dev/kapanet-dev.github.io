@@ -77,3 +77,26 @@
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }
+
+.md-typeset .kapa-network {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--kapa-card-border);
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.md-typeset .kapa-network a {
+  padding: .55rem 0;
+}
+
+.md-typeset .kapa-network a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media print {
+  .kapa-network { display: none !important; }
+}
