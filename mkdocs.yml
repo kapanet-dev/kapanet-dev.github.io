@@ -46,3 +46,8 @@ plugins:
 
 hooks:
   - tools/topic_stats.py
+# Keep the frozen snapshot in Git only. The hook renders both Markdown pages.
+exclude_docs: |
+  topic-stats/**
+  !topic-stats/1.md
+  !topic-stats/2.md
