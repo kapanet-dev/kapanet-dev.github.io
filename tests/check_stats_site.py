@@ -15,15 +15,22 @@ class PublishedStats(unittest.TestCase):
 
     def check_site(self, site, candidate):
         root = site / "topic-stats"
-        self.assertEqual({p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()},
-                         {"1/index.html", "2/index.html"})
+        self.assertEqual(
+            {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()},
+            {"1/index.html", "2/index.html"},
+        )
         exceptions = {}
         for stage, subject in [("1", "appraisal_law"), ("2", "compensation_law")]:
             path = root / stage / "index.html"
             html = path.read_text(encoding="utf8")
-            for sha in ("d8a741b00b4854c35675823f77e3a8c8fa449e97",
-                        "2ea4481c7ffdc88ed2c328d83361b101a33a5f99"):
-                self.assertIn(f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"', html)
+            for sha in (
+                "d8a741b00b4854c35675823f77e3a8c8fa449e97",
+                "2ea4481c7ffdc88ed2c328d83361b101a33a5f99",
+            ):
+                self.assertIn(
+                    f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"',
+                    html,
+                )
             snippet = crosswalk(subject).strip()
             if candidate:
                 snippet = snippet.replace(" data-search-exclude", "")
@@ -42,4 +49,6 @@ class PublishedStats(unittest.TestCase):
                 text = text.replace(exceptions[path], "")
             text = unquote(text)
             self.assertNotRegex(text, legacy, str(path))
-            self.assertNotRegex(text, r"topic-stats/[^\"'<> ]+\.(?:svg|txt|json)", str(path))
+            self.assertNotRegex(
+                text, r"topic-stats/[^\"'<> ]+\.(?:svg|txt|json)", str(path)
+            )

@@ -175,3 +175,20 @@ python -m tools.zensical_parity
 1. 최신 main에서 복구 브랜치를 만들고 이 전환 PR의 스쿼시 커밋을 `git revert <SHA>`로 되돌립니다. 이후 통계 갱신은 유지합니다.
 2. Pages에서 `mkdocs build --strict`와 `python -m unittest discover -s tests -p check_stats_site.py`가 복원되고 별도 Zensical 비교 워크플로가 있는지 확인합니다.
 3. 복구 PR 검사를 통과한 뒤 병합합니다. main 배포 후 두 통계 페이지와 `search/search_index.json`을 확인합니다.
+
+## Python 전체 검사
+
+Python 3.12 가상환경에서 저장소 루트를 기준으로 실행합니다.
+
+```sh
+python -m pip install ruff==0.14.10
+python -I -B tools/check_python.py
+```
+
+Pages의 build 작업도 이 명령을 한 번 실행합니다. Git이 추적하는 모든 `.py`와 `.pyi` 경로를 NUL로 구분해 읽고 작업 트리의 내용을 검사합니다. 새 파일은 먼저 `git add`로 등록하세요. lint와 포맷 검사에 모두 `--isolated --target-version py312`를 사용합니다. 검사는 파일을 수정하지 않습니다.
+
+- `tools/update_sync/marketplace_v2.py`는 [MCP가 바이트 단위로 고정한 정본](tools/update_sync/README.md)입니다. SHA-256과 lint를 검사하고 포맷에서만 제외합니다. 정본을 변경할 때는 MCP의 사본과 고정 해시 갱신을 별도로 검토합니다.
+- `tests/kapa_ref/test_refs.py`의 로컬 모듈 import 한 줄은 격리 실행에서 저장소 도구 경로를 먼저 추가해야 하므로 E402 예외입니다.
+- 통계 CSV와 명세, 동결 표본과 기준 JSON, 배포 잠금 파일, 시험 원문과 생성된 사이트는 Python 소스가 아니므로 수정하지 않습니다. 표본 추출기와 테스트 입력을 만드는 Python 코드는 검사합니다. 현재 추적하는 생성·외부 복제 Python 파일은 없습니다.
+
+개별 수기 파일을 고칠 때는 `python -m ruff check --isolated --target-version py312 --fix --no-unsafe-fixes 경로`와 `python -m ruff format --isolated --target-version py312 경로`를 사용한 뒤 전체 검사를 다시 실행합니다.
