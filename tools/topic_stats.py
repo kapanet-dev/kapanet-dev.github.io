@@ -108,8 +108,16 @@ def load():
             for name, digest in manifest["sha256"].items()}
 
 
-def table(title, rounds, groups, totals, topics=False):
-    headers = (["영역", "주제"] if topics else ["영역"]) + ["합계"] + [f"{r}회" for r in rounds]
+def round_header(subject, year):
+    stage = "first" if subject in FIRST else "second"
+    name = (FIRST if stage == "first" else SECOND)[subject]
+    url = f"https://github.com/kapanet-dev/kapa_exam/tree/main/{stage}/{subject}/{year}"
+    hint = f"{name} {year}회 원문 폴더 (GitHub)"
+    return f'<a class="exam-round" href="{url}" aria-label="{hint}" title="{hint}">{year}회</a>'
+
+
+def table(title, rounds, groups, totals, topics=False, *, subject):
+    headers = (["영역", "주제"] if topics else ["영역"]) + ["합계"] + [round_header(subject, r) for r in rounds]
     peak = max(max(row.values()) for row in groups.values()) or 1
     out = [f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
            f'<table class="exam-stats"><caption>{title} · 회차별 막대 최댓값 {peak}</caption><thead><tr>']
@@ -158,7 +166,7 @@ def render(data, subject, metric, title, topics=False):
     rounds = sorted(totals)
     if any(sum(row[r] for row in groups.values()) != totals[r] for r in rounds):
         raise ValueError(title)
-    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics)
+    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics, subject=subject)
 
 
 def second_details(data, subject, name):
@@ -225,7 +233,7 @@ def second_details(data, subject, name):
             if sum(row[r] for row in groups.values()) != expected[r]:
                 raise ValueError((subject, r, metric, "합계 불일치"))
         out.append(table(f"{name} 세부 주제별 {title} ({rounds.start}–37회)",
-                         rounds, groups, expected, topics=True))
+                         rounds, groups, expected, topics=True, subject=subject))
 
     out.append("### 문항별 분류 보기\n\n원문 링크는 해당 대문항 파일을 엽니다. 소문항에만 확인된 배점을 표시합니다.\n\n")
     for r in range(25, 38):
@@ -249,7 +257,7 @@ def on_page_markdown(markdown, page, **kwargs):
     result = [f"# {stage}차 시험 과목별 주제 통계\n\n",
               "과거 출제 빈도는 미래 출제를 예측하지 않습니다. 주제는 비공식 편집 분류입니다.\n\n",
               "현행 분류로 집계했습니다. 법령 링크는 현행 조문을 엽니다. "
-              "표를 좌우로 스크롤해 회차별 수치를 확인하세요. —는 집계값이 없는 칸입니다.\n\n"]
+              "표의 회차를 누르면 해당 과목의 GitHub 원문 폴더가 열립니다. 표는 좌우로 스크롤할 수 있습니다. —는 집계값이 없는 칸입니다.\n\n"]
     if first:
         result.append("부동산학원론은 27–37회, 나머지는 19–37회입니다. 영역과 주제는 같은 문항을 두 수준으로 보여줍니다.\n\n")
     else:

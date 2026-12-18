@@ -18,7 +18,7 @@ class CurrentStats(unittest.TestCase):
     def test_consecutive_areas_only(self):
         groups = {("A", "a"): {1: 1}, ("A", "b"): {1: 2},
                   ("B", "c"): {1: 3}, ("A", "d"): {1: 4}}
-        html = table("test", [1], groups, {1: 10}, topics=True)
+        html = table("test", [1], groups, {1: 10}, topics=True, subject="economics")
         blocks = html.split("<tbody>")[1:]
         self.assertEqual(len(blocks), 4)
         for block, area, size in zip(blocks, ["A", "B", "A", "전체"], [2, 1, 1, 1]):
@@ -41,6 +41,22 @@ class CurrentStats(unittest.TestCase):
             note = tail.split("</details>", 1)[0]
             self.assertIn(example, note)
             self.assertIn("/법령/", note)
+
+    def test_round_folders(self):
+        from tools.topic_stats import FIRST, SECOND
+        import re
+        for stage, directory, subjects in [(1, "first", FIRST), (2, "second", SECOND)]:
+            html = page(stage)
+            tables = re.findall(r'<table class="exam-stats">(.*?)</table>', html, re.S)
+            self.assertEqual(len(tables), 10 if stage == 1 else 18)
+            for tab in tables:
+                subject, = [k for k, title in subjects.items() if tab.startswith("<caption>" + title)]
+                header = tab.split("</thead>")[0]
+                links = re.findall(r'href="([^"]+)"[^>]*>([0-9]+)회</a>', header)
+                first = int(re.search(r"\((\d+)–37회\)", header)[1])
+                expected = [(f"https://github.com/kapanet-dev/kapa_exam/tree/main/{directory}/{subject}/{n}",
+                             str(n)) for n in range(first, 38)]
+                self.assertEqual(links, expected)
 
     def test_first(self):
         html = page(1)
@@ -82,7 +98,7 @@ class CurrentStats(unittest.TestCase):
         for term in ("기계기구", "영업권", "행정계획", "행정입법"):
             self.assertIn(f">{term}</th>", html)
         self.assertNotIn(">미확정</th>", html)
-        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}))
+        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}), subject="appraisal_practice")
         self.assertEqual(sample.count("<td>—</td>"), 1)
         self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
 

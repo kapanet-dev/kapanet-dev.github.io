@@ -8,3 +8,4 @@
 교체 후 python -m unittest tests.test_topic_stats 를 실행한다. 회차별 totals.csv와 세부 합계, 25회 이후 주제별 문항 수와 확인 배점을 대조한다. 모바일에서는 표를 좌우로 이동하고 키보드에서는 Tab으로 표와 회차 요약에 접근해 방향키와 Enter로 각각 조작한다.
 
 second_items.csv의 마지막 열 detail은 선택 쟁점이다. 앞뒤 공백을 제거한 뒤 비어 있거나 minor와 같으면 생략하고 나머지는 주제 아래에 표시한다.
+1차·2차 모든 통계표의 회차 제목은 GitHub의 해당 과목·회차 원문 폴더로 연결됩니다.

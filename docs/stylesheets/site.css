@@ -195,3 +195,13 @@
 .exam-items summary:focus-visible {
   outline: 2px solid var(--md-typeset-a-color);
 }
+
+.md-typeset .exam-stats a.exam-round {
+  display: inline-block;
+  padding: .25rem .1rem;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.exam-stats a.exam-round:focus-visible { outline: 2px solid currentColor; }
