@@ -4,7 +4,7 @@ from collections import Counter
 from types import SimpleNamespace
 from urllib.parse import unquote
 
-from tools.topic_stats import load, on_page_markdown
+from tools.topic_stats import load, on_page_markdown, table
 
 
 def page(stage):
@@ -14,6 +14,18 @@ def page(stage):
 
 
 class CurrentStats(unittest.TestCase):
+    def test_consecutive_areas_only(self):
+        groups = {("A", "a"): {1: 1}, ("A", "b"): {1: 2},
+                  ("B", "c"): {1: 3}, ("A", "d"): {1: 4}}
+        html = table("test", [1], groups, {1: 10}, topics=True)
+        blocks = html.split("<tbody>")[1:]
+        self.assertEqual(len(blocks), 4)
+        for block, area, size in zip(blocks, ["A", "B", "A", "전체"], [2, 1, 1, 1]):
+            self.assertEqual(block.count('scope="rowgroup"'), 1)
+            self.assertIn(f'rowspan="{size}" class="exam-area">{area}</th>', block)
+            self.assertEqual(block.count('scope="row"'), size)
+        self.assertIn('<tr><th scope="row">b</th><td>2</td>', blocks[0])
+
     def test_first(self):
         html = page(1)
         self.assertEqual(html.count('class="exam-scroll"'), 10)
@@ -25,6 +37,7 @@ class CurrentStats(unittest.TestCase):
 
     def test_second(self):
         html = page(2)
+        self.assertNotIn("rowspan", html)
         self.assertEqual(html.count("<caption>"), 9)
         self.assertIn("감정평가실무 소문항 수 (25–37회)", html)
         self.assertIn("보상법규 소문항 수 (19–37회)", html)

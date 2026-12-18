@@ -5,6 +5,7 @@ import csv
 import json
 from collections import Counter, defaultdict
 from html import escape
+from itertools import groupby
 from pathlib import Path
 from urllib.parse import quote
 
@@ -57,20 +58,25 @@ def table(title, rounds, groups, totals, topics=False):
     out = [f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
            f'<table class="exam-stats"><caption>{title} · 회차별 막대 최댓값 {peak}</caption><thead><tr>']
     out.extend(f'<th scope="col">{h}</th>' for h in headers)
-    out.append("</tr></thead><tbody>")
-    for keys, row in [*groups.items(), ((("전체", "합계") if topics else ("전체",)), totals)]:
-        out.append("<tr>")
-        if topics:
-            out.append(f'<th scope="row" class="exam-area">{label(keys[0])}</th>')
-        out.append(f'<th scope="row">{label(keys[-1])}</th><td>{sum(row.values())}</td>')
-        for r in rounds:
-            if r not in row:
-                out.append("<td>—</td>")
-            else:
-                width = 0 if row is totals else row[r] * 100 / peak
-                out.append(f'<td style="--share:{width:.6f}%">{row[r]}</td>')
-        out.append("</tr>")
-    return "".join(out) + "</tbody></table></div>\n\n"
+    out.append("</tr></thead>")
+    rows = [*groups.items(), (("전체", "합계") if topics else ("전체",), totals)]
+    for area, run in groupby(rows, key=lambda item: item[0][0] if topics else None):
+        block = list(run)
+        out.append("<tbody>")
+        for index, (keys, row) in enumerate(block):
+            out.append("<tr>")
+            if topics and index == 0:
+                out.append(f'<th scope="rowgroup" rowspan="{len(block)}" class="exam-area">{label(area)}</th>')
+            out.append(f'<th scope="row">{label(keys[-1])}</th><td>{sum(row.values())}</td>')
+            for r in rounds:
+                if r not in row:
+                    out.append("<td>—</td>")
+                else:
+                    width = 0 if row is totals else row[r] * 100 / peak
+                    out.append(f'<td style="--share:{width:.6f}%">{row[r]}</td>')
+            out.append("</tr>")
+        out.append("</tbody>")
+    return "".join(out) + "</table></div>\n\n"
 
 
 def render(data, subject, metric, title, topics=False):

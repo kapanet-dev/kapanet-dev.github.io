@@ -128,7 +128,7 @@
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
 .exam-stats:not(:has(.exam-area)) th:first-child,
-.exam-stats:has(.exam-area) th:nth-child(2) {
+.exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
   position: sticky;
   left: 0;
   background: var(--md-default-bg-color);
@@ -147,13 +147,13 @@
 .exam-stats tbody + tbody tr:first-child > * {
   border-top: 2px solid var(--md-default-fg-color--light);
 }
-.exam-stats:has(.exam-area) th:first-child {
+.exam-stats:has(.exam-area) :is(thead th:first-child, .exam-area) {
   text-align: left;
   overflow-wrap: anywhere;
   min-width: 5rem;
   width: clamp(5rem, 26vw, 10rem);
 }
-.exam-stats:has(.exam-area) th:nth-child(2) {
+.exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
   min-width: clamp(5rem, 40cqw, 13rem);
   width: clamp(5rem, 40cqw, 13rem);
   max-width: clamp(5rem, 40cqw, 13rem);
