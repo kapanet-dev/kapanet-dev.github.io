@@ -3,6 +3,7 @@
 import hashlib
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from html import escape
 from itertools import groupby
@@ -21,8 +22,8 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-GENERATOR = "6a7f52ae79a38eeaa6a6bb608ce1e8f9011eb1ba"
-PIN = "fc3ec8e25904573b83b934d4f1f7c9acb72319df28b5ed63f04579f975728f7d"
+GENERATOR = "85746e82fff77db19054efcf85625ed7e3cfb96d"
+PIN = "9920f61eed7a9221e2132fc1e9e6f9279446038a0d680e8f45c9fc90ed160245"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -122,7 +123,54 @@ def round_header(subject, year):
     return f'<a class="exam-round" href="{url}" aria-label="{hint}" title="{hint}">{year}회</a>'
 
 
-def table(title, rounds, groups, totals, topics=False, *, subject):
+TOC_URL = re.compile(
+    r"https://www\.(?:law\.go\.kr/법령/[가-힣ㆍ·]+"
+    r"|law\.go\.kr/LSW/admRulInfoP\.do\?admRulSeq=[0-9]+&chrClsCd=[0-9]+"
+    r"|kasb\.or\.kr/front/board/ingAccountingList\.do)"
+)
+
+
+def toc_paths(rows, subject):
+    paths = {}
+    for row in rows:
+        if row["subject"] != subject:
+            continue
+        key = row["major"], row["minor"]
+        levels = [row.get(field, "").strip() for field in ("authority", "part", "chapter", "section")]
+        url = row.get("source_url", "")
+        path = None
+        if levels[0] and TOC_URL.fullmatch(url):
+            if levels[0] == "K-IFRS" and levels[2].isdigit():
+                levels[2] = f"제{levels[2]}호"
+            path = tuple(filter(None, levels)), url
+        # One display row spans rounds. Leave conflicting classifications blank.
+        if paths.setdefault(key, path) != path:
+            paths[key] = None
+    return {key: path for key, path in paths.items() if path}
+
+
+def toc_link(path, compact=False):
+    levels, url = path
+    text = escape(" › ".join(levels))
+    content = '<span aria-hidden="true">↗</span>' if compact else text
+    return f'<a href="{escape(url)}" title="{text}" aria-label="{text}">{content}</a>'
+
+
+def toc_guide(paths):
+    if not paths:
+        return ""
+    grouped = defaultdict(list)
+    for (area, topic), path in paths.items():
+        grouped[path].append(f"{escape(area)} › {escape(topic)}")
+    out = ['<details class="exam-toc" data-search-exclude><summary>목차별 분류표</summary>',
+           '<table class="exam-guide-table"><thead><tr><th scope="col">공식 목차</th>'
+           '<th scope="col">영역 › 주제</th></tr></thead><tbody>']
+    for path, topics in sorted(grouped.items()):
+        out.append(f'<tr><th scope="row">{toc_link(path)}</th><td>{"<br>".join(topics)}</td></tr>')
+    return "".join(out) + "</tbody></table></details>\n\n"
+
+
+def table(title, rounds, groups, totals, topics=False, *, subject, paths=None):
     headers = (["영역", "주제"] if topics else ["영역"]) + ["합계"] + [round_header(subject, r) for r in rounds]
     peak = max(max(row.values()) for row in groups.values()) or 1
     out = [f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
@@ -131,13 +179,20 @@ def table(title, rounds, groups, totals, topics=False, *, subject):
     out.append("</tr></thead>")
     rows = [*groups.items(), (("전체", "합계") if topics else ("전체",), totals)]
     for area, run in groupby(rows, key=lambda item: item[0][0] if topics else None):
+        previous = None
         block = list(run)
         out.append("<tbody>")
         for index, (keys, row) in enumerate(block):
             out.append("<tr>")
             if topics and index == 0:
                 out.append(f'<th scope="rowgroup" rowspan="{len(block)}" class="exam-area">{label(area)}</th>')
-            out.append(f'<th scope="row">{label(keys[-1])}</th><td>{sum(row.values())}</td>')
+            path = paths.get(keys) if topics and paths and row is not totals else None
+            note = ""
+            if path:
+                style = "exam-path-short" if path == previous else "exam-path"
+                note = f'<span class="{style}" data-search-exclude>{toc_link(path, path == previous)}</span>'
+            previous = path
+            out.append(f'<th scope="row">{label(keys[-1])}{note}</th><td>{sum(row.values())}</td>')
             for r in rounds:
                 if r not in row:
                     out.append("<td>—</td>")
@@ -172,7 +227,9 @@ def render(data, subject, metric, title, topics=False):
     rounds = sorted(totals)
     if any(sum(row[r] for row in groups.values()) != totals[r] for r in rounds):
         raise ValueError(title)
-    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics, subject=subject)
+    paths = toc_paths(data[source], subject) if topics else {}
+    return toc_guide(paths) + table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics,
+                                    subject=subject, paths=paths)
 
 
 def second_details(data, subject, name):
@@ -221,6 +278,8 @@ def second_details(data, subject, name):
                          f' · {escape(key[0])} › {escape(key[1])}{issue}</li>'))
 
     out = ["### 세부 주제별 회차 통계\n\n대문항은 19회부터, 소문항과 확인 배점은 25회부터 표시합니다. 해당 지표에서 전체 합계가 0인 주제는 생략합니다.\n\n"]
+    paths = toc_paths(data["second_topics.csv"], subject)
+    out.append(toc_guide(paths))
     for metric, title in metrics.items():
         rounds = range(19 if metric == "questions" else 25, 38)
         groups = {}
@@ -239,7 +298,7 @@ def second_details(data, subject, name):
             if sum(row[r] for row in groups.values()) != expected[r]:
                 raise ValueError((subject, r, metric, "합계 불일치"))
         out.append(table(f"{name} 세부 주제별 {title} ({rounds.start}–37회)",
-                         rounds, groups, expected, topics=True, subject=subject))
+                         rounds, groups, expected, topics=True, subject=subject, paths=paths))
 
     out.append("### 문항별 분류 보기\n\n원문 링크는 해당 대문항 파일을 엽니다. 소문항에만 확인된 배점을 표시합니다.\n\n")
     for r in range(25, 38):
