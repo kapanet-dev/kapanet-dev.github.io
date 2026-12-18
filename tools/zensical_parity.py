@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
+import argparse
 import json
 import shutil
 import subprocess
@@ -84,21 +85,24 @@ def snapshot(root, origin, candidate):
     return content, sorted(search)
 
 
-class Parity(unittest.TestCase):
-    def test_builds(self):
-        with tempfile.TemporaryDirectory() as directory:
-            work = Path(directory)
-            origin = build(work)
-            baseline = snapshot(work / "baseline", origin, False)
-            candidate = snapshot(work / "site", origin, True)
-            for name, is_candidate in [("baseline", False), ("site", True)]:
-                check_stats_site.PublishedStats().check_site(work / name, is_candidate)
-            self.assertEqual(baseline[0].keys(), candidate[0].keys())
-            for route in baseline[0]:
-                with self.subTest(route=route):
-                    self.assertEqual(baseline[0][route], candidate[0][route])
-            self.assertEqual(baseline[1], candidate[1])
+def compare(output=None):
+    checks = unittest.TestCase()
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        origin = build(work)
+        baseline = snapshot(work / "baseline", origin, False)
+        candidate = snapshot(work / "site", origin, True)
+        for name, is_candidate in [("baseline", False), ("site", True)]:
+            check_stats_site.PublishedStats().check_site(work / name, is_candidate)
+        checks.assertEqual(baseline[0].keys(), candidate[0].keys())
+        for route in baseline[0]:
+            checks.assertEqual(baseline[0][route], candidate[0][route], route)
+        checks.assertEqual(baseline[1], candidate[1])
+        if output is not None:
+            shutil.copytree(work / "site", output)
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, help="New directory for the validated Zensical site")
+    compare(parser.parse_args().output)

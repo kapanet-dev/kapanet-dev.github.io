@@ -9,7 +9,7 @@
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 
 감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다. KAPANET-DEV 운영자가 관리합니다.
-MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
+Zensical로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
 
 수험생·실무자·AI 도구 사용자·개발자는 [시작하기](docs/index.md)에서 역할별 안내와 공지를 확인하세요. 이 저장소의 README는 허브를 로컬에서 만들고 검증하는 방법을 설명합니다.
 
@@ -142,7 +142,7 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ## 검증과 배포 정의
 
-`.github/workflows/pages.yml`은 PR마다 `mkdocs build --strict`를 실행합니다.
+`.github/workflows/pages.yml`은 PR과 main 배포에서 MkDocs와 Zensical을 각각 한 번씩 엄격 모드로 빌드하고 두 결과의 통계와 동등성을 검증합니다.
 PR에서는 배포용 artifact를 업로드하거나 배포하지 않습니다. main push 또는 main의 수동 실행만
 배포 대상입니다. `pages: write`와 `id-token: write`는 deploy job에만 있습니다.
 모든 Actions와 중앙 traffic workflow 호출은 검토된 전체 SHA로 고정합니다.
@@ -166,4 +166,12 @@ python -m unittest discover -s tests -p test_topic_stats.py
 python -m tools.zensical_parity
 ```
 
-임시 폴더에 두 사이트를 따로 빌드합니다. Zensical용 문서는 현재 통계 훅으로 미리 생성합니다. 본문 링크는 페이지별로 절대 주소를 비교하며 외부 서버에 접속하지 않습니다. 운영 세트 1의 MkDocs 검색 제목이 Index인 경우 본문 제목을 기준으로 비교합니다. 배포는 기존 MkDocs 워크플로가 담당합니다.
+임시 폴더에 두 사이트를 따로 빌드합니다. Zensical용 문서는 현재 통계 훅으로 미리 생성합니다. 본문 링크는 페이지별로 절대 주소를 비교하며 외부 서버에 접속하지 않습니다. 운영 세트 1의 MkDocs 검색 제목이 Index인 경우 본문 제목을 기준으로 비교합니다. 검증이 모두 끝나면 Pages가 같은 Zensical 결과를 업로드합니다.
+
+브라우저 확인용으로는 마지막 명령에 `--output preview`를 붙이고 `python -m http.server 8000 --bind 127.0.0.1 --directory preview`를 실행합니다. 출력 폴더는 새 경로여야 합니다. 옵션을 생략하면 비교만 합니다.
+
+### MkDocs로 복구
+
+1. 최신 main에서 복구 브랜치를 만들고 이 전환 PR의 스쿼시 커밋을 `git revert <SHA>`로 되돌립니다. 이후 통계 갱신은 유지합니다.
+2. Pages에서 `mkdocs build --strict`와 `python -m unittest discover -s tests -p check_stats_site.py`가 복원되고 별도 Zensical 비교 워크플로가 있는지 확인합니다.
+3. 복구 PR 검사를 통과한 뒤 병합합니다. main 배포 후 두 통계 페이지와 `search/search_index.json`을 확인합니다.
