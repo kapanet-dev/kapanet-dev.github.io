@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+subject,category,metric,total
+accounting,accounting-financial,questions,570
+accounting,accounting-managerial,questions,190
+appraisal_law,appraisal-law-appraisers,questions,60
+appraisal_law,appraisal-law-building,questions,76
+appraisal_law,appraisal-law-cadastre,questions,76
+appraisal_law,appraisal-law-compensation,questions,1
+appraisal_law,appraisal-law-disclosure,questions,69
+appraisal_law,appraisal-law-planning,questions,251
+appraisal_law,appraisal-law-registration,questions,76
+appraisal_law,appraisal-law-renewal,questions,42
+appraisal_law,appraisal-law-security,questions,11
+appraisal_law,appraisal-law-small-renewal,questions,2
+appraisal_law,appraisal-law-state,questions,76
+appraisal_law,appraisal-law-transaction,questions,20
+appraisal_practice,기초,known_points,279
+appraisal_practice,기초,questions,17
+appraisal_practice,기초,subquestions,32
+appraisal_practice,목적별,known_points,375
+appraisal_practice,목적별,questions,30
+appraisal_practice,목적별,subquestions,36
+appraisal_practice,미배분,questions,0
+appraisal_practice,미배분,subquestions,0
+appraisal_practice,미배분,unallocated_points,10
+appraisal_practice,미확정,questions,1
+appraisal_practice,보상평가,known_points,310
+appraisal_practice,보상평가,questions,17
+appraisal_practice,보상평가,subquestions,28
+appraisal_practice,유형별,known_points,326
+appraisal_practice,유형별,questions,15
+appraisal_practice,유형별,subquestions,30
+appraisal_theory,가치이론,known_points,190
+appraisal_theory,가치이론,questions,15
+appraisal_theory,가치이론,subquestions,15
+appraisal_theory,감정평가방식,known_points,235
+appraisal_theory,감정평가방식,questions,8
+appraisal_theory,감정평가방식,subquestions,18
+appraisal_theory,감정평가의 기초·기능,known_points,140
+appraisal_theory,감정평가의 기초·기능,questions,5
+appraisal_theory,감정평가의 기초·기능,subquestions,10
+appraisal_theory,감정평가절차·보고,known_points,80
+appraisal_theory,감정평가절차·보고,questions,5
+appraisal_theory,감정평가절차·보고,subquestions,7
+appraisal_theory,목적별,known_points,210
+appraisal_theory,목적별,questions,13
+appraisal_theory,목적별,subquestions,17
+appraisal_theory,미배분,questions,0
+appraisal_theory,미배분,subquestions,0
+appraisal_theory,미배분,unallocated_points,0
+appraisal_theory,시장·지역·개별분석,known_points,165
+appraisal_theory,시장·지역·개별분석,questions,11
+appraisal_theory,시장·지역·개별분석,subquestions,13
+appraisal_theory,유형별,known_points,260
+appraisal_theory,유형별,questions,16
+appraisal_theory,유형별,subquestions,22
+appraisal_theory,응용,known_points,20
+appraisal_theory,응용,questions,4
+appraisal_theory,응용,subquestions,2
+civil_law,civil-law-general,questions,373
+civil_law,civil-law-property,questions,387
+compensation_law,감정평가 및 감정평가사에 관한 법률,known_points,160
+compensation_law,감정평가 및 감정평가사에 관한 법률,questions,16
+compensation_law,감정평가 및 감정평가사에 관한 법률,subquestions,14
+compensation_law,국가배상법,known_points,35
+compensation_law,국가배상법,questions,4
+compensation_law,국가배상법,subquestions,5
+compensation_law,기타·대응 보류,questions,2
+compensation_law,기타·대응 보류,subquestions,7
+compensation_law,부동산 가격공시에 관한 법률,known_points,85
+compensation_law,부동산 가격공시에 관한 법률,questions,7
+compensation_law,부동산 가격공시에 관한 법률,subquestions,7
+compensation_law,토지보상법,known_points,435
+compensation_law,토지보상법,questions,24
+compensation_law,토지보상법,subquestions,48
+compensation_law,행정구제법(행정소송법),known_points,480
+compensation_law,행정구제법(행정소송법),questions,16
+compensation_law,행정구제법(행정소송법),subquestions,39
+compensation_law,행정구제법(행정심판법),known_points,25
+compensation_law,행정구제법(행정심판법),questions,1
+compensation_law,행정구제법(행정심판법),subquestions,3
+compensation_law,행정기본법,known_points,15
+compensation_law,행정기본법,questions,0
+compensation_law,행정기본법,subquestions,1
+compensation_law,행정절차법,known_points,40
+compensation_law,행정절차법,questions,2
+compensation_law,행정절차법,subquestions,3
+compensation_law,혼합미배분,unallocated_points,25
+economics,economics-international,questions,60
+economics,economics-macro,questions,311
+economics,economics-micro,questions,389
+real_estate,real-estate-broker-services,questions,19
+real_estate,real-estate-development,questions,58
+real_estate,real-estate-economy,questions,22
+real_estate,real-estate-finance,questions,57
+real_estate,real-estate-general,questions,49
+real_estate,real-estate-investment,questions,50
+real_estate,real-estate-market-studies,questions,29
+real_estate,real-estate-policy,questions,30
+real_estate,real-estate-rights,questions,22
+real_estate,real-estate-taxation,questions,22
+real_estate,real-estate-valuation,questions,82

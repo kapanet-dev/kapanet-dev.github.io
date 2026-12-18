@@ -29,7 +29,7 @@ KAPANET-DEV는 한국 감정평가사 시험의 공개 학습 자료와 관련 �
 처음 오셨다면 역할을 하나 고르세요. 각 항목의 설치·사용 절차는 해당 저장소의 안내 한 곳에만 있고, 이 허브는 그곳으로 연결만 합니다.
 
 - **수험생** — [1차 기출·최종 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first)에서 과목과 회차를 고르세요. 현행 기준으로 바뀐 문항은 원본과 구분해 [1차 개정판 대장](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised)에서 확인하세요. [2차 기출](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 문제만 있고 정답·해설은 없습니다.
-- **출제 주제 통계** — 과거 기출의 [1차](topic-stats/1.md)·[2차](topic-stats/2.md) 주제별 출제 비중을 확인하세요. 검토된 비공식 분류이며 미래 출제 예측이 아닙니다.
+- **출제 주제 통계** — 과거 기출의 [1차](topic-stats/1.md)·[2차](topic-stats/2.md) 영역별 문항 수와 2차 소문항 수·배점을 확인하세요. 검토된 비공식 분류이며 미래 출제 예측이 아닙니다.
 - **실무자** — 법령·실무기준과 업무별 읽는 순서는 [kapa_skills 실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 시작하세요. 거래사례 선정이나 시점수정에 필요한 자료는 [거래사례](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md)·[시점수정](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md) 안내에서 확인합니다.
 - **AI 클라이언트에서 기출·법령 자료 쓰기** — 설치와 문제 해결은 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/) 한 곳을 따르세요. Claude Code와 Codex는 [설치 및 연결](https://kapanet-dev.github.io/kapa_mcp/install/)에서 각각 별도 절차로 등록하고, [연결 확인·제거·문제 해결](https://kapanet-dev.github.io/kapa_mcp/maintenance/)에서 점검합니다.
 - **개발자·에이전트 준비** — 새 컴퓨터의 운영체제별 준비 절차와 공통 스킬은 [agent-kit](https://github.com/kapanet-dev/agent-kit), 추가 도구 비교는 [도구 목록](https://github.com/kapanet-dev/agent-kit/tree/main/tools)에서 확인하세요.
