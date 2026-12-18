@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+-r requirements-docs.txt
+zensical==0.1.7
+beautifulsoup4==4.15.0

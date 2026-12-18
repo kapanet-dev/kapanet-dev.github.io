@@ -11,21 +11,27 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 
 class PublishedStats(unittest.TestCase):
     def test_current_only(self):
-        root = SITE / "topic-stats"
+        self.check_site(SITE, False)
+
+    def check_site(self, site, candidate):
+        root = site / "topic-stats"
         self.assertEqual({p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()},
                          {"1/index.html", "2/index.html"})
         exceptions = {}
         for stage, subject in [("1", "appraisal_law"), ("2", "compensation_law")]:
             path = root / stage / "index.html"
             snippet = crosswalk(subject).strip()
+            if candidate:
+                snippet = snippet.replace(" data-search-exclude", "")
             exceptions[path] = snippet
             html = path.read_text(encoding="utf-8")
             self.assertEqual(html.count(snippet), 1)
             self.assertIn("현행 분류로 집계했습니다", html)
-        index = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
+        filename = "search.json" if candidate else "search/search_index.json"
+        index = json.loads((site / filename).read_text(encoding="utf-8"))
         legacy = r"구법|구 지적법|측량수로지적법|구 국토계획법|토지수용법|부동산\s*가격공시\s*및\s*감정평가에\s*관한\s*법률"
         self.assertNotRegex(unquote(str(index)), legacy)
-        for path in SITE.rglob("*.html"):
+        for path in site.rglob("*.html"):
             text = path.read_text(encoding="utf-8")
             if path in exceptions:
                 text = text.replace(exceptions[path], "")
