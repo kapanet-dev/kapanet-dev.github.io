@@ -72,7 +72,9 @@ mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "
 
 ### Zensical 로컬 미리보기
 
-Pages와 같은 통계 생성 및 비교 검증을 통과한 Zensical 결과만 제공합니다. 아래 명령은 저장소 루트에서 실행하세요. 빌드가 성공하면 http://127.0.0.1:8000/ 을 열고 Ctrl+C로 종료합니다. 수정 후에는 서버를 종료하고 다시 빌드하세요. 출력 경로가 이미 있으면 덮어쓰지 않으므로 두 명령의 `.venv/preview`를 같은 새 경로로 바꾸세요.
+저장소 루트에서 아래 명령을 실행하세요. 처음에는 uv로 Python 3.12 전용 환경과 의존성을 준비합니다. 이후에는 마지막 명령만 다시 실행하면 됩니다.
+
+`--preview`는 임시 폴더에서 통계 원고를 생성하고 Zensical만 엄격 모드로 빌드합니다. 검색·링크·통계 검사가 통과하면 http://127.0.0.1:8000/ 을 여세요. Ctrl+C로 종료하면 임시 결과가 정리됩니다. 원고 수정 후에는 종료하고 다시 실행하세요. 배포 전 전체 검사는 [Zensical 비교 빌드](#zensical-비교-빌드)를 따르세요.
 
 Windows PowerShell:
 
@@ -80,18 +82,15 @@ Windows PowerShell:
 if (-not (Test-Path .venv/Scripts/python.exe)) { uv venv --python 3.12 .venv }
 uv pip install --python .venv/Scripts/python.exe -r requirements-parity.txt
 if ($LASTEXITCODE -ne 0) { throw "Install failed" }
-./.venv/Scripts/python.exe -m tools.zensical_parity --output .venv/preview
-if ($LASTEXITCODE -ne 0) { throw "Build failed" }
-./.venv/Scripts/python.exe -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview
+./.venv/Scripts/python.exe -m tools.zensical_parity --preview
 ```
 
 macOS·Linux (bash/zsh):
 
 ```bash
 test -x .venv/bin/python || uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements-parity.txt &&
-.venv/bin/python -m tools.zensical_parity --output .venv/preview &&
-.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview
+uv pip install --python .venv/bin/python -r requirements-parity.txt
+.venv/bin/python -m tools.zensical_parity --preview
 ```
 
 ### 사용 중지

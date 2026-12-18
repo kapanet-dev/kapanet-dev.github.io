@@ -33,12 +33,18 @@ class HubResources(unittest.TestCase):
         preview = text.split("### Zensical 로컬 미리보기", 1)[1].split("### ", 1)[0]
         self.assertNotIn("mkdocs serve", text.lower())
         for python in ("./.venv/Scripts/python.exe", ".venv/bin/python"):
-            self.assertIn(
-                f"{python} -m tools.zensical_parity --output .venv/preview", preview
-            )
-            self.assertIn(
-                f"{python} -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview",
-                preview,
+            self.assertIn(f"{python} -m tools.zensical_parity --preview", preview)
+
+    def test_preview_build_only_runs_zensical(self):
+        import tempfile
+        from tools import zensical_parity
+
+        with tempfile.TemporaryDirectory() as directory, patch("subprocess.run") as run:
+            zensical_parity.build(Path(directory), baseline=False)
+            run.assert_called_once()
+            self.assertEqual(
+                run.call_args.args[0][1:],
+                ["-m", "zensical", "build", "--clean", "--strict"],
             )
 
     def test_shared_workflow_license(self):

@@ -1,1 +1,1 @@
-- Windows와 macOS·Linux의 로컬 미리보기를 Pages 검증을 통과한 Zensical 결과로 통일했습니다.
+- 로컬 미리보기는 Zensical만 빌드하고 통계 검증 후 임시 결과를 로컬에서 제공합니다. Pages 비교 검증은 유지합니다.
