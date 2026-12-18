@@ -31,19 +31,27 @@ def rows(block):
             for line in block.strip().splitlines() if line.startswith("|")]
 
 
-def table(title, headers, data, counts=False):
-    limit = max(int(v) for row in data for v in row[1:]) if counts else 100
-    scale = f"최댓값 {limit}문항" if counts else "100%"
+def table(title, headers, data, *, topics=False):
+    limit = max(int(v) for row in data for v in row[2:]) if topics else 100
+    scale = f"최댓값 {limit}문항" if topics else "100%"
     caption = escape(f"{title} · 막대 기준 {scale}")
     out = [f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{caption}">',
            f'<table class="exam-stats"><caption>{caption}</caption><thead><tr>']
     out.extend(f'<th scope="col">{escape(h)}</th>' for h in headers)
     out.append("</tr></thead><tbody>")
-    for name, *values in data:
-        if len(values) != len(headers) - 1:
+    previous = None
+    for row in data:
+        name, *values = row[1:] if topics else row
+        if len(row) != len(headers):
             raise ValueError(f"회차 누락: {name}")
-        heading = escape(name) if counts else label(name)
-        out.append(f'<tr><th scope="row">{heading}</th>')
+        heading = escape(name) if topics else label(name)
+        if topics and previous is not None and previous != row[0]:
+            out.append("</tbody><tbody>")
+        out.append("<tr>")
+        if topics:
+            previous = row[0]
+            out.append(f'<th scope="row" class="exam-area">{label(previous)}</th>')
+        out.append(f'<th scope="row">{heading}</th>')
         for value in values:
             width = float(value.removesuffix("%")) * 100 / (limit or 1)
             out.append(f'<td style="--share:{width:.6f}%">{escape(value)}</td>')
@@ -74,7 +82,17 @@ def chart(root, report, key, kind):
         if exam != rounds[col] or name != data[-1][0]:
             raise ValueError(f"회차 불일치: {key} {name}")
         data[-1].append(count)
-    return table(subject + " 상위 세부 주제별 문항 수", ["주제", *rounds], data, True)
+    # The v2 exporter uses the same ranked list for both artifacts.
+    # A title alone may identify several topics.
+    block = section.split("#### 상위 말단 주제", 1)[1].strip().split("\n\n", 1)[0]
+    groups = {area[0]: [] for area in areas}
+    for (area, name, total, *_), row in zip(rows(block)[2:], data, strict=True):
+        if name != row[0] or int(total) != sum(map(int, row[1:])):
+            raise ValueError(f"세부 주제 불일치: {key} {name}")
+        groups[area].append([area, *row])
+    grouped = [row for group in groups.values() for row in group]
+    return table(subject + " 상위 세부 주제별 문항 수", ["영역", "주제", *rounds],
+                 grouped, topics=True)
 
 
 # Bind editorial counts to the reviewed HF report. New exports retain their
