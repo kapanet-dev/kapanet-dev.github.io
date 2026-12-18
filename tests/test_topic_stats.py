@@ -77,6 +77,18 @@ class CurrentStats(unittest.TestCase):
             self.assertIn(term, note)
         self.assertNotIn("exam-stats", note)
 
+    def test_buyback_compensation(self):
+        rows = [r for r in load()["second_items.csv"]
+                if r["subject"] == "appraisal_practice" and r["minor"] == "환매권 상실 손해평가"]
+        expected = {}
+        for question, points in [("25/02", [5, 5, 15, 5]), ("36/03", [10, 10])]:
+            root = "appraisal_practice/" + question
+            expected[root] = ""
+            for i, score in enumerate(points, 1):
+                expected[f"{root}#q{i}"] = str(score)
+        self.assertEqual({r["major"] for r in rows}, {"보상평가"})
+        self.assertCountEqual([(r["id"], r["points"]) for r in rows], expected.items())
+
     def test_second(self):
         html = page(2)
         self.assertNotIn("rowspan", html.split("### 세부")[0].split('<details class="exam-guide"')[0])
@@ -86,7 +98,7 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual(html.count("배점(점) (25–37회)"), 12)
         for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
             self.assertIn("/법령/" + law, html)
-        for area, total in [("보상평가", 310), ("미배분", 10), ("혼합미배분", 0), ("행정법 일반", 75)]:
+        for area, total in [("보상평가", 360), ("목적별", 325), ("미배분", 10), ("혼합미배분", 0), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
         self.assertIn(">토지보상법</a></th><td>445</td>", html)
         self.assertIn("토지보상법상 이의신청(10점)", html)

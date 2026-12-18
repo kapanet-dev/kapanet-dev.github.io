@@ -21,7 +21,7 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-PIN = "e90b917d3e0b81914278bce30b9e4234c3741c268f23e21e6589bd7c4eab6e35"
+PIN = "85b9bccfc2987b7d90573cfaecf9e5b21aedf79187c545d0bd7e8f563efd062b"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -263,7 +263,7 @@ def on_page_markdown(markdown, page, **kwargs):
     else:
         result.append("19–24회는 집계만 제공합니다. 대문항과 법규 소문항은 19회부터, 실무·이론 소문항과 전 과목 배점은 25회부터입니다. "
                       "대분류 배점에는 실무 33회 미배분 10점이 포함됩니다. 세부 주제별 소문항과 확인 배점은 법규도 25회부터이며 미배분 점수는 제외합니다.\n\n")
-    result.append("[kapa_exam 7f4b7c2](https://github.com/kapanet-dev/kapa_exam/tree/7f4b7c286bd712fe753cb3e84731458fc469e301/publishing/topic-stats/current-export) "
+    result.append("[kapa_exam cb3de5b](https://github.com/kapanet-dev/kapa_exam/commit/cb3de5b19f82ea151850ec4d863ef9e62e5bcce3) "
                   "· 입력 커밋 c90d4fd · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
     for subject, name in (FIRST if first else SECOND).items():
         result.append(f"## {name}\n\n")

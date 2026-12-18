@@ -2,11 +2,11 @@
 subject,round,id,unit,major,minor,points,detail
 appraisal_practice,25,appraisal_practice/25/01,questions,목적별,정비사업평가,,정비사업 공유지 처분
 appraisal_practice,25,appraisal_practice/25/01#q1,subquestions,목적별,정비사업평가,30,정비사업 공유지 처분
-appraisal_practice,25,appraisal_practice/25/02,questions,목적별,환매권 상실 손해평가,,환매권 상실 손해액
-appraisal_practice,25,appraisal_practice/25/02#q1,subquestions,목적별,환매권 상실 손해평가,5,비교표준지와 적용공시지가 선정
-appraisal_practice,25,appraisal_practice/25/02#q2,subquestions,목적별,환매권 상실 손해평가,5,환매권 상실 시점의 토지가치
-appraisal_practice,25,appraisal_practice/25/02#q3,subquestions,목적별,환매권 상실 손해평가,15,환매금액 산정
-appraisal_practice,25,appraisal_practice/25/02#q4,subquestions,목적별,환매권 상실 손해평가,5,환매권 상실 손해액
+appraisal_practice,25,appraisal_practice/25/02,questions,보상평가,환매권 상실 손해평가,,환매권 상실 손해액
+appraisal_practice,25,appraisal_practice/25/02#q1,subquestions,보상평가,환매권 상실 손해평가,5,비교표준지와 적용공시지가 선정
+appraisal_practice,25,appraisal_practice/25/02#q2,subquestions,보상평가,환매권 상실 손해평가,5,환매권 상실 시점의 토지가치
+appraisal_practice,25,appraisal_practice/25/02#q3,subquestions,보상평가,환매권 상실 손해평가,15,환매금액 산정
+appraisal_practice,25,appraisal_practice/25/02#q4,subquestions,보상평가,환매권 상실 손해평가,5,환매권 상실 손해액
 appraisal_practice,25,appraisal_practice/25/03,questions,유형별,토지,,토지 합병과 공장설비
 appraisal_practice,25,appraisal_practice/25/03#q1,subquestions,유형별,토지,10,토지 합병증분과 차액배분
 appraisal_practice,25,appraisal_practice/25/03#q2,subquestions,유형별,기계기구,10,공장설비의 재조달원가와 정률법
@@ -157,9 +157,9 @@ appraisal_practice,36,appraisal_practice/36/01#q3,subquestions,목적별,투자�
 appraisal_practice,36,appraisal_practice/36/02,questions,유형별,기업가치,,기업가치와 영업권
 appraisal_practice,36,appraisal_practice/36/02#q1,subquestions,유형별,기업가치,20,영업관련 기업가치
 appraisal_practice,36,appraisal_practice/36/02#q2,subquestions,유형별,영업권,10,영업권 평가
-appraisal_practice,36,appraisal_practice/36/03,questions,목적별,환매권 상실 손해평가,,환매권 상실 손해액
-appraisal_practice,36,appraisal_practice/36/03#q1,subquestions,목적별,환매권 상실 손해평가,10,환매권 상실 시점의 토지가치
-appraisal_practice,36,appraisal_practice/36/03#q2,subquestions,목적별,환매권 상실 손해평가,10,환매금액 산정을 위한 인근 유사토지 지가변동률
+appraisal_practice,36,appraisal_practice/36/03,questions,보상평가,환매권 상실 손해평가,,환매권 상실 손해액
+appraisal_practice,36,appraisal_practice/36/03#q1,subquestions,보상평가,환매권 상실 손해평가,10,환매권 상실 시점의 토지가치
+appraisal_practice,36,appraisal_practice/36/03#q2,subquestions,보상평가,환매권 상실 손해평가,10,환매금액 산정을 위한 인근 유사토지 지가변동률
 appraisal_practice,36,appraisal_practice/36/04,questions,목적별,경매평가,,분묘 소재 토지의 경매평가
 appraisal_practice,36,appraisal_practice/36/04#q1,subquestions,목적별,경매평가,5,분묘기지권 성립 요건
 appraisal_practice,36,appraisal_practice/36/04#q2,subquestions,목적별,경매평가,5,분묘기지권에 따른 토지가치 조정
