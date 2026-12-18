@@ -11,7 +11,7 @@
 감정평가사 시험 공개 학습 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다. KAPANET-DEV 운영자가 관리합니다.
 MkDocs Material로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
 
-**역할 선택과 공지의 단일 입구는 [시작하기](docs/index.md)입니다.** 수험생·실무자·개발자 경로, 기본 `kapa`와 선택 `kapa-data` 구분, 공지를 한곳에 둡니다. 설치와 문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 법령·실무는 [kapa_skills 안내](https://kapanet-dev.github.io/kapa_skills/), 선택 거래 조회는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 새 컴퓨터 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
+수험생·실무자·AI 도구 사용자·개발자는 [시작하기](docs/index.md)에서 역할별 안내와 공지를 확인하세요. 이 저장소의 README는 허브를 로컬에서 만들고 검증하는 방법을 설명합니다.
 
 ## 내용
 
