@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import unittest
+from unittest.mock import patch
 from collections import Counter
 from types import SimpleNamespace
 from urllib.parse import unquote
 
-from tools.topic_stats import load, on_page_markdown, table
+from tools.topic_stats import SECOND, load, on_page_markdown, table
 
 
 def page(stage):
@@ -17,7 +18,7 @@ class CurrentStats(unittest.TestCase):
     def test_consecutive_areas_only(self):
         groups = {("A", "a"): {1: 1}, ("A", "b"): {1: 2},
                   ("B", "c"): {1: 3}, ("A", "d"): {1: 4}}
-        html = table("test", [1], groups, {1: 10}, topics=True)
+        html = table("test", [1], groups, {1: 10}, topics=True, subject="economics")
         blocks = html.split("<tbody>")[1:]
         self.assertEqual(len(blocks), 4)
         for block, area, size in zip(blocks, ["A", "B", "A", "전체"], [2, 1, 1, 1]):
@@ -41,6 +42,22 @@ class CurrentStats(unittest.TestCase):
             self.assertIn(example, note)
             self.assertIn("/법령/", note)
 
+    def test_round_folders(self):
+        from tools.topic_stats import FIRST, SECOND
+        import re
+        for stage, directory, subjects in [(1, "first", FIRST), (2, "second", SECOND)]:
+            html = page(stage)
+            tables = re.findall(r'<table class="exam-stats">(.*?)</table>', html, re.S)
+            self.assertEqual(len(tables), 10 if stage == 1 else 18)
+            for tab in tables:
+                subject, = [k for k, title in subjects.items() if tab.startswith("<caption>" + title)]
+                header = tab.split("</thead>")[0]
+                links = re.findall(r'href="([^"]+)"[^>]*>([0-9]+)회</a>', header)
+                first = int(re.search(r"\((\d+)–37회\)", header)[1])
+                expected = [(f"https://github.com/kapanet-dev/kapa_exam/tree/main/{directory}/{subject}/{n}",
+                             str(n)) for n in range(first, 38)]
+                self.assertEqual(links, expected)
+
     def test_first(self):
         html = page(1)
         self.assertEqual(html.count('class="exam-scroll"'), 10)
@@ -62,11 +79,11 @@ class CurrentStats(unittest.TestCase):
 
     def test_second(self):
         html = page(2)
-        self.assertNotIn("rowspan", html.split('<details class="exam-guide"')[0])
-        self.assertEqual(html.count("<caption>"), 9)
+        self.assertNotIn("rowspan", html.split("### 세부")[0].split('<details class="exam-guide"')[0])
+        self.assertEqual(html.count("<caption>"), 18)
         self.assertIn("감정평가실무 소문항 수 (25–37회)", html)
         self.assertIn("보상법규 소문항 수 (19–37회)", html)
-        self.assertEqual(html.count("배점(점) (25–37회)"), 6)
+        self.assertEqual(html.count("배점(점) (25–37회)"), 12)
         for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
             self.assertIn("/법령/" + law, html)
         for area, total in [("보상평가", 310), ("미배분", 10), ("혼합미배분", 0), ("행정법 일반", 75)]:
@@ -75,8 +92,13 @@ class CurrentStats(unittest.TestCase):
         self.assertIn("토지보상법상 이의신청(10점)", html)
         self.assertIn("행정법 일반의 하자 치유(15점)", html)
         self.assertEqual(html.count(">전체</th><td>1300</td>"), 3)
+        self.assertEqual(html.count(">합계</th><td>1300</td>"), 2)
+        self.assertIn(">합계</th><td>1290</td>", html)
+        self.assertEqual(html.count('<details class="exam-items">'), 39)
+        for term in ("기계기구", "영업권", "행정계획", "행정입법"):
+            self.assertIn(f">{term}</th>", html)
         self.assertNotIn(">미확정</th>", html)
-        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}))
+        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}), subject="appraisal_practice")
         self.assertEqual(sample.count("<td>—</td>"), 1)
         self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
 
@@ -94,3 +116,53 @@ class CurrentStats(unittest.TestCase):
         expected = {(r["subject"], r["category"], r["metric"]): int(r["total"])
                     for r in data["categories.csv"]}
         self.assertEqual(dict(actual), expected)
+
+
+    def test_second_bundle(self):
+        data = load()
+        topics = data["second_topics.csv"] = []
+        items = data["second_items.csv"] = []
+        for subject in SECOND:
+            for r in range(19, 38):
+                values = {v["metric"]: v["total"] for v in data["totals.csv"]
+                          if v["subject"] == subject and int(v["round"]) == r}
+                key = dict(subject=subject, round=str(r), major="영역", minor="주제")
+                topics.append(dict(key, questions=values["questions"],
+                                   subquestions=values["subquestions"] if r >= 25 else "",
+                                   known_points=values.get("known_points", "")))
+                if r < 25:
+                    continue
+                for i in range(1, int(values["questions"]) + 1):
+                    items.append(dict(key, unit="questions", id=f"{subject}/{r}/{i:02}", points=""))
+                for i in range(1, int(values["subquestions"]) + 1):
+                    items.append(dict(key, unit="subquestions", id=f"{subject}/{r}/01#q{i}",
+                                      points=values["known_points"] if i == 1 else ""))
+        topics[0]["questions"] = str(int(topics[0]["questions"]) - 1)
+        topics.append(dict(topics[0], minor="기타", questions="1"))
+        items[0]["detail"] = "세부 <확인>"
+        items[1]["detail"] = "주제"
+        items[2]["detail"] = ""
+        first = page(1)
+        with patch("tools.topic_stats.load", return_value=data):
+            self.assertEqual(page(1), first)
+            html = page(2)
+            self.assertEqual(html.count('class="exam-issue"'), 1)
+            self.assertIn('주제<div class="exam-issue">세부 쟁점 · 세부 &lt;확인&gt;</div>', html)
+            self.assertEqual(html.count("<caption>"), 18)
+            self.assertEqual(html.count('class="exam-items"'), 39)
+            self.assertIn('rowspan="2" class="exam-area">영역', html)
+            self.assertIn("보상법규 세부 주제별 소문항 수 (25–37회)", html)
+            self.assertIn("미배분 10점", html)
+            self.assertIn("/second/appraisal_practice/25/01.tex", html)
+            self.assertNotRegex(html, r"/second/[^/]+/(19|2[0-4])/")
+            topics[-1]["questions"] = "2"
+            with self.assertRaisesRegex(ValueError, "합계"):
+                page(2)
+            topics.pop()
+            topics[0]["questions"] = str(int(topics[0]["questions"]) + 1)
+            items[-1]["points"] = "1"
+            with self.assertRaisesRegex(ValueError, "문항 불일치"):
+                page(2)
+            items[0].update(round="24", id="appraisal_practice/24/01")
+            with self.assertRaisesRegex(ValueError, "/24/"):
+                page(2)
