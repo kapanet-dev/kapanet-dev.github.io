@@ -20,6 +20,10 @@ class PublishedStats(unittest.TestCase):
         exceptions = {}
         for stage, subject in [("1", "appraisal_law"), ("2", "compensation_law")]:
             path = root / stage / "index.html"
+            html = path.read_text(encoding="utf8")
+            for sha in ("3f243bfcf8dab890ac6f45638c914e05db0c2032",
+                        "6a7f52ae79a38eeaa6a6bb608ce1e8f9011eb1ba"):
+                self.assertIn(f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"', html)
             snippet = crosswalk(subject).strip()
             if candidate:
                 snippet = snippet.replace(" data-search-exclude", "")
