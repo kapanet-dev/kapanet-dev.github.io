@@ -22,10 +22,24 @@ class TopicStats(unittest.TestCase):
             for filename, markup in zip(re.findall(r"\(([^()]+\.svg)\)", path.read_text("utf8")),
                                         [t for i, t in enumerate(tables) if i % 3], strict=True):
                 table = ET.fromstring(markup)
-                rounds = [h.text for h in table.findall("./thead/tr/th")[1:]]
+                headers = [h.text for h in table.findall("./thead/tr/th")]
+                topics = filename.endswith("heatmap.svg")
+                rounds = headers[2:] if topics else headers[1:]
+                if topics:
+                    self.assertEqual(headers[:2], ["영역", "주제"])
+                    seen = set()
+                    for group in table.findall("tbody"):
+                        areas = {"".join(h.itertext()) for h in group.findall("./tr/th[1]")}
+                        self.assertEqual(len(areas), 1)
+                        self.assertTrue(areas.isdisjoint(seen))
+                        seen.update(areas)
+                    if "economics" in filename:
+                        mapping = {r[1].text: r[0].text for r in table.findall("./tbody/tr")}
+                        for topic in ("GDP의 측정", "IS–LM 균형과 구축효과"):
+                            self.assertEqual(mapping[topic], "거시경제학")
                 values = []
                 for row in table.findall("./tbody/tr"):
-                    name = "".join(row.find("th").itertext())
+                    name = "".join(row.findall("th")[-1].itertext())
                     for exam, cell in zip(rounds, row.findall("td"), strict=True):
                         values.append(f"{exam} {name}: {cell.text}" if filename.endswith("areas.svg")
                                       else f"{name} {exam}: {cell.text}문항")
