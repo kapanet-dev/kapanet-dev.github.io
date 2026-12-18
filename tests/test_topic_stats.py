@@ -184,13 +184,44 @@ class CurrentStats(unittest.TestCase):
             ],
         }
         summary = render(data, subject, "questions", "요약")
-        self.assertIn(f"{area}</th><td>3</td>", summary)
+        self.assertIn(">소규모주택정비법</a></th><td>3</td>", summary)
         html = render(data, subject, "questions", "상세", True)
-        self.assertIn(f'rowspan="2" class="exam-area">{area}', html)
+        self.assertIn('rowspan="2" class="exam-area"><a ', html)
         for n, law in enumerate(laws, 1):
             self.assertIn(f"{area} › {law} › 총칙", html)
             self.assertIn(f'{law} › 총칙<span class="exam-path"', html)
             self.assertIn(f">{law} › 제1장</a></span></th><td>{n}</td>", html)
+
+    def test_first_shared_area_links(self):
+        html = page(1)
+        laws = {
+            "도시정비법": "도시 및 주거환경정비법",
+            "소규모주택정비법": "빈집 및 소규모주택 정비에 관한 특례법",
+        }
+        expected = "/".join(
+            f'<a href="https://www.law.go.kr/법령/{law.replace(" ", "")}" '
+            f'aria-label="{name} (현행 {law})">{name}</a>'
+            for name, law in laws.items()
+        )
+        self.assertIn(f'<th scope="row">{expected}</th>', html)
+        self.assertIn('<th scope="row">민사특별법</th>', html)
+        for name, titles in [
+            (expected, laws.values()),
+            (
+                "민사특별법",
+                [
+                    "집합건물의 소유 및 관리에 관한 법률",
+                    "부동산 실권리자명의 등기에 관한 법률",
+                    "가등기담보 등에 관한 법률",
+                ],
+            ),
+        ]:
+            header = f'class="exam-area">{name}</th>'
+            self.assertIn(header, html)
+            block = html.split(header, 1)[1].split("</tbody>", 1)[0]
+            for law in titles:
+                url = "https://www.law.go.kr/법령/" + law.replace(" ", "")
+                self.assertIn(f'<a href="{url}" title="{law}', block)
 
     def test_second_renewal_law(self):
         html = page(2)
