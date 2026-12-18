@@ -21,8 +21,8 @@ class PublishedStats(unittest.TestCase):
         for stage, subject in [("1", "appraisal_law"), ("2", "compensation_law")]:
             path = root / stage / "index.html"
             html = path.read_text(encoding="utf8")
-            for sha in ("3757bb71b8bbd98349c2c82b3c3cfb3739b7c6a4",
-                        "85746e82fff77db19054efcf85625ed7e3cfb96d"):
+            for sha in ("d8a741b00b4854c35675823f77e3a8c8fa449e97",
+                        "2ea4481c7ffdc88ed2c328d83361b101a33a5f99"):
                 self.assertIn(f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"', html)
             snippet = crosswalk(subject).strip()
             if candidate:

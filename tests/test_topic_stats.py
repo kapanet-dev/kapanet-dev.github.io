@@ -6,7 +6,7 @@ from collections import Counter
 from types import SimpleNamespace
 from urllib.parse import unquote
 
-from tools.topic_stats import SECOND, load, on_page_markdown, table, toc_paths
+from tools.topic_stats import SECOND, group_scores, load, on_page_markdown, table, toc_paths
 
 
 def page(stage):
@@ -177,14 +177,14 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual(html.count("배점(점) (25–37회)"), 12)
         for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
             self.assertIn("/법령/" + law, html)
-        for area, total in [("보상평가", 360), ("목적별", 325), ("미배분", 10), ("행정법 일반", 75)]:
+        for area, total in [("보상평가", 360), ("목적별", 325), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
         self.assertIn(">토지보상법</a></th><td>445</td>", html)
         self.assertIn("토지보상법상 이의신청(10점)", html)
         self.assertIn("행정법 일반의 하자 치유(15점)", html)
         self.assertEqual(html.count(">전체</th><td>1300</td>"), 3)
-        self.assertEqual(html.count(">합계</th><td>1300</td>"), 2)
-        self.assertIn(">합계</th><td>1290</td>", html)
+        self.assertEqual(html.count(">합계</th><td>1300</td>"), 3)
+        self.assertNotIn(">미배분</th>", html)
         self.assertEqual(html.count('<details class="exam-items">'), 39)
         for term in ("기계기구", "영업권", "행정계획", "행정입법"):
             self.assertRegex(html, f">{term}(?:</th>|<span class=)")
@@ -209,8 +209,83 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual(dict(actual), expected)
 
 
+    def test_group_allocation_across_rounds(self):
+        subject = "appraisal_theory"
+        totals, items, groups = {}, [], []
+        for r in range(25, 38):
+            base = f"{subject}/{r}/01"
+            mode = ("topic", "area", "unallocated")[r % 3]
+            totals["known_points", r] = 90 if mode == "unallocated" else 100
+            totals["unallocated_points", r] = 100 - totals["known_points", r]
+            key = dict(subject=subject, round=str(r), unit="subquestions")
+            items.append(dict(key, id=base + "#q1", points="90", major="A", minor="a"))
+            children = [base + "#q2.1", base + "#q2.2"]
+            items.append(dict(key, id=children[0], points="", major="A", minor="a"))
+            items.append(dict(key, id=children[1], points="", major="B" if mode == "unallocated" else "A",
+                              minor="a" if mode == "topic" else "b"))
+            groups.append(dict(subject=subject, round=str(r), group_id=base + "#q2",
+                               child_ids="|".join(children), points="10", source_line="12",
+                               source=f"second/{base}.tex", allocation=mode,
+                               major="" if mode == "unallocated" else "A", minor="a" if mode == "topic" else ""))
+        data = {"second_items.csv": items, "group_points.csv": groups}
+        counts = Counter()
+        shared, notes, areas = group_scores(data, subject, totals, counts)
+        self.assertEqual(len(shared), 26)
+        for r in range(25, 38):
+            self.assertEqual(len(notes[r]), 1)
+            self.assertEqual(counts[("A", "a"), r, "known_points"], 10 if r % 3 == 0 else 0)
+            self.assertEqual(areas[r], 10 if r % 3 == 1 else 0)
+        groups.append(groups[0])
+        with self.assertRaisesRegex(ValueError, "공동배점 문항"):
+            group_scores(data, subject, totals, Counter())
+
+    def test_shared_practice_points(self):
+        data = load()
+        def practice33(name):
+            return [r for r in data[name + ".csv"]
+                    if r["subject"] == "appraisal_practice" and r["round"] == "33"]
+
+        pair = [r for r in practice33("second_items") if r["id"].startswith("appraisal_practice/33/02#q3.")]
+        self.assertEqual(len(pair), 2)
+        self.assertTrue(all(not r["points"] for r in pair))
+        self.assertEqual(sum(int(r["points"] or 0) for r in data["second_items.csv"]), 3890)
+        self.assertEqual(sum(int(r["known_points"] or 0) for r in data["second_topics.csv"]), 3900)
+        self.assertEqual(sum(int(r["points"]) for r in data["group_points.csv"]), 10)
+        self.assertEqual(next(r["known_points"] for r in practice33("valuation") if r["major"] == "기초"), "34")
+        topic = next(r for r in practice33("second_topics") if r["minor"] == pair[0]["minor"])
+        self.assertEqual(topic["known_points"], "20")
+        with patch("tools.topic_stats.load", return_value=data):
+            html = page(2)
+            self.assertIn("second/appraisal_practice/33/02.tex#L24", html)
+            self.assertEqual(html.count("공동배점 q3"), 2)
+            self.assertEqual(html.count("공동배점 10점"), 1)
+            self.assertNotIn("미배분 10점", html)
+            group = data["group_points.csv"].pop()
+            with self.assertRaisesRegex(ValueError, "공동배점 누락"):
+                page(2)
+            data["group_points.csv"].append(group)
+            topic["known_points"] = "30"
+            with self.assertRaisesRegex(ValueError, "문항 불일치"):
+                page(2)
+            topic["known_points"] = "20"
+            pair[0]["points"] = "5"
+            with self.assertRaisesRegex(ValueError, "개별 배점 중복"):
+                page(2)
+            pair[0]["points"] = ""
+            pair[0]["minor"] = "원가법·적산법과 감가수정"
+            with self.assertRaisesRegex(ValueError, "공동배점 문항"):
+                page(2)
+
     def test_second_bundle(self):
         data = load()
+        data.pop("group_points.csv", None)
+        # 고정 핀이 바뀌어도 과거 미배분 번들 검증을 유지한다.
+        for row in data["totals.csv"]:
+            if row["subject"] == "appraisal_practice" and row["round"] == "33":
+                if row["metric"] == "known_points":
+                    row["total"] = "90"
+                elif row["metric"] == "unallocated_points":
+                    row["total"] = "10"
         topics = data["second_topics.csv"] = []
         items = data["second_items.csv"] = []
         for subject in SECOND:

@@ -14,7 +14,7 @@ appraisal_law,appraisal-law-security,questions,11
 appraisal_law,appraisal-law-small-renewal,questions,2
 appraisal_law,appraisal-law-state,questions,76
 appraisal_law,appraisal-law-transaction,questions,20
-appraisal_practice,기초,known_points,279
+appraisal_practice,기초,known_points,289
 appraisal_practice,기초,questions,17
 appraisal_practice,기초,subquestions,32
 appraisal_practice,목적별,known_points,325
@@ -22,40 +22,40 @@ appraisal_practice,목적별,questions,28
 appraisal_practice,목적별,subquestions,30
 appraisal_practice,미배분,questions,0
 appraisal_practice,미배분,subquestions,0
-appraisal_practice,미배분,unallocated_points,10
+appraisal_practice,미배분,unallocated_points,0
 appraisal_practice,보상평가,known_points,360
 appraisal_practice,보상평가,questions,19
 appraisal_practice,보상평가,subquestions,34
 appraisal_practice,유형별,known_points,326
 appraisal_practice,유형별,questions,16
 appraisal_practice,유형별,subquestions,30
-appraisal_theory,가치이론,known_points,190
-appraisal_theory,가치이론,questions,15
-appraisal_theory,가치이론,subquestions,15
-appraisal_theory,감정평가방식,known_points,235
+appraisal_theory,가치이론,known_points,145
+appraisal_theory,가치이론,questions,14
+appraisal_theory,가치이론,subquestions,11
+appraisal_theory,감정평가방식,known_points,265
 appraisal_theory,감정평가방식,questions,8
-appraisal_theory,감정평가방식,subquestions,18
+appraisal_theory,감정평가방식,subquestions,20
 appraisal_theory,감정평가의 기초·기능,known_points,140
-appraisal_theory,감정평가의 기초·기능,questions,5
+appraisal_theory,감정평가의 기초·기능,questions,4
 appraisal_theory,감정평가의 기초·기능,subquestions,10
-appraisal_theory,감정평가절차·보고,known_points,80
-appraisal_theory,감정평가절차·보고,questions,5
+appraisal_theory,감정평가절차·보고,known_points,75
+appraisal_theory,감정평가절차·보고,questions,6
 appraisal_theory,감정평가절차·보고,subquestions,7
-appraisal_theory,목적별,known_points,210
-appraisal_theory,목적별,questions,13
+appraisal_theory,목적별,known_points,205
+appraisal_theory,목적별,questions,14
 appraisal_theory,목적별,subquestions,17
 appraisal_theory,미배분,questions,0
 appraisal_theory,미배분,subquestions,0
 appraisal_theory,미배분,unallocated_points,0
-appraisal_theory,시장·지역·개별분석,known_points,165
+appraisal_theory,시장·지역·개별분석,known_points,180
 appraisal_theory,시장·지역·개별분석,questions,11
-appraisal_theory,시장·지역·개별분석,subquestions,13
+appraisal_theory,시장·지역·개별분석,subquestions,14
 appraisal_theory,유형별,known_points,260
 appraisal_theory,유형별,questions,16
 appraisal_theory,유형별,subquestions,22
-appraisal_theory,응용,known_points,20
+appraisal_theory,응용,known_points,30
 appraisal_theory,응용,questions,4
-appraisal_theory,응용,subquestions,2
+appraisal_theory,응용,subquestions,3
 civil_law,civil-law-general,questions,373
 civil_law,civil-law-property,questions,387
 compensation_law,감정평가 및 감정평가사에 관한 법률,known_points,140
