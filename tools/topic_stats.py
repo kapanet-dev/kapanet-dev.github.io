@@ -21,7 +21,8 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-PIN = "85b9bccfc2987b7d90573cfaecf9e5b21aedf79187c545d0bd7e8f563efd062b"
+GENERATOR = "6a7f52ae79a38eeaa6a6bb608ce1e8f9011eb1ba"
+PIN = "fc3ec8e25904573b83b934d4f1f7c9acb72319df28b5ed63f04579f975728f7d"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -102,8 +103,13 @@ def verified(name, digest):
     return data.decode("utf8")
 
 
-def load():
-    manifest = json.loads(verified("manifest.json", PIN))
+def read_manifest():
+    return json.loads(verified("manifest.json", PIN))
+
+
+def load(manifest=None):
+    if manifest is None:
+        manifest = read_manifest()
     return {name: list(csv.DictReader(verified(name, digest).splitlines()[1:]))
             for name, digest in manifest["sha256"].items()}
 
@@ -253,7 +259,9 @@ def on_page_markdown(markdown, page, **kwargs):
         return markdown
     stage = Path(uri).stem
     first = stage == "1"
-    data = load()
+    manifest = read_manifest()
+    data = load(manifest)
+    source = manifest["source_commit"]
     result = [f"# {stage}차 시험 과목별 주제 통계\n\n",
               "과거 출제 빈도는 미래 출제를 예측하지 않습니다. 주제는 비공식 편집 분류입니다.\n\n",
               "현행 분류로 집계했습니다. 법령 링크는 현행 조문을 엽니다. "
@@ -263,8 +271,8 @@ def on_page_markdown(markdown, page, **kwargs):
     else:
         result.append("19–24회는 집계만 제공합니다. 대문항과 법규 소문항은 19회부터, 실무·이론 소문항과 전 과목 배점은 25회부터입니다. "
                       "대분류 배점에는 실무 33회 미배분 10점이 포함됩니다. 세부 주제별 소문항과 확인 배점은 법규도 25회부터이며 미배분 점수는 제외합니다.\n\n")
-    result.append("[kapa_exam cb3de5b](https://github.com/kapanet-dev/kapa_exam/commit/cb3de5b19f82ea151850ec4d863ef9e62e5bcce3) "
-                  "· 입력 커밋 c90d4fd · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
+    result.append(f"[생성기 {GENERATOR[:7]}](https://github.com/kapanet-dev/kapa_exam/commit/{GENERATOR}) "
+                  f"· [입력 커밋 {source[:7]}](https://github.com/kapanet-dev/kapa_exam/commit/{source}) · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
     for subject, name in (FIRST if first else SECOND).items():
         result.append(f"## {name}\n\n")
         if first:
