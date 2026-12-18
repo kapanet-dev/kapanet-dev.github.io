@@ -1,0 +1,1 @@
+- Windows와 macOS·Linux의 로컬 미리보기를 Pages 검증을 통과한 Zensical 결과로 통일했습니다.

@@ -70,54 +70,28 @@ url='https://github.com/kapanet-dev/kapanet-dev.github.io.git'
 mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "$repo"; } && test "$(git -C "$repo" remote get-url origin)" = "$url" && cd "$repo"
 ```
 
-### MkDocs 로컬 미리보기
+### Zensical 로컬 미리보기
 
-배포본은 Zensical로 생성합니다. 배포와 같은 결과를 확인하려면 [Zensical 비교 빌드](#zensical-비교-빌드)를 따르세요.
-
-uv가 Python 3.12를 준비합니다. 전역 환경은 바꾸지 않습니다. 이미 만든 전용 가상환경은 재사용합니다.
+Pages와 같은 통계 생성 및 비교 검증을 통과한 Zensical 결과만 제공합니다. 아래 명령은 저장소 루트에서 실행하세요. 빌드가 성공하면 http://127.0.0.1:8000/ 을 열고 Ctrl+C로 종료합니다. 수정 후에는 서버를 종료하고 다시 빌드하세요. 출력 경로가 이미 있으면 덮어쓰지 않으므로 두 명령의 `.venv/preview`를 같은 새 경로로 바꾸세요.
 
 Windows PowerShell:
 
 ```powershell
 if (-not (Test-Path .venv/Scripts/python.exe)) { uv venv --python 3.12 .venv }
-uv pip install --python .venv/Scripts/python.exe -r requirements-docs.txt
+uv pip install --python .venv/Scripts/python.exe -r requirements-parity.txt
+if ($LASTEXITCODE -ne 0) { throw "Install failed" }
+./.venv/Scripts/python.exe -m tools.zensical_parity --output .venv/preview
+if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+./.venv/Scripts/python.exe -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview
 ```
 
 macOS·Linux (bash/zsh):
 
 ```bash
 test -x .venv/bin/python || uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements-docs.txt
-```
-
-엄격 빌드가 성공하면 `site/index.html`이 표시됩니다.
-
-Windows PowerShell:
-
-```powershell
-./.venv/Scripts/python.exe -m mkdocs build --strict
-if ($LASTEXITCODE -ne 0) { throw "Build failed" }
-Get-Item site/index.html
-```
-
-macOS·Linux (bash/zsh):
-
-```bash
-.venv/bin/python -m mkdocs build --strict && ls site/index.html
-```
-
-미리보기는 http://127.0.0.1:8000/ 에서 확인하고 Ctrl+C로 종료합니다.
-
-Windows PowerShell:
-
-```powershell
-./.venv/Scripts/python.exe -m mkdocs serve
-```
-
-macOS·Linux (bash/zsh):
-
-```bash
-.venv/bin/python -m mkdocs serve
+uv pip install --python .venv/bin/python -r requirements-parity.txt &&
+.venv/bin/python -m tools.zensical_parity --output .venv/preview &&
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview
 ```
 
 ### 사용 중지
@@ -140,7 +114,7 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 ```
 
 `site/`는 생성물이며 커밋하지 않습니다. 빌드에 필요한 패키지와 버전은
-`requirements-docs.txt`에서 확인하세요. 전이 의존성 전체를 고정한 lockfile은 아닙니다.
+`requirements-parity.txt`와 여기서 참조하는 `requirements-docs.txt`에서 확인하세요. 전이 의존성 전체를 고정한 lockfile은 아닙니다.
 
 ## 검증과 배포 정의
 
@@ -170,7 +144,7 @@ python -m tools.zensical_parity
 
 임시 폴더에 두 사이트를 따로 빌드합니다. Zensical용 문서는 현재 통계 훅으로 미리 생성합니다. 본문 링크는 페이지별로 절대 주소를 비교하며 외부 서버에 접속하지 않습니다. 운영 세트 1의 MkDocs 검색 제목이 Index인 경우 본문 제목을 기준으로 비교합니다. 검증이 모두 끝나면 Pages가 같은 Zensical 결과를 업로드합니다.
 
-브라우저 확인용으로는 마지막 명령에 `--output preview`를 붙이고 `python -m http.server 8000 --bind 127.0.0.1 --directory preview`를 실행합니다. 출력 폴더는 새 경로여야 합니다. 옵션을 생략하면 비교만 합니다.
+브라우저 확인은 [Zensical 로컬 미리보기](#zensical-로컬-미리보기)를 따르세요.
 
 ### MkDocs로 복구
 

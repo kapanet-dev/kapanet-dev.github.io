@@ -27,6 +27,20 @@ def page(stage):
 
 
 class HubResources(unittest.TestCase):
+    def test_local_preview(self):
+        readme = Path(__file__).resolve().parents[1] / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        preview = text.split("### Zensical 로컬 미리보기", 1)[1].split("### ", 1)[0]
+        self.assertNotIn("mkdocs serve", text.lower())
+        for python in ("./.venv/Scripts/python.exe", ".venv/bin/python"):
+            self.assertIn(
+                f"{python} -m tools.zensical_parity --output .venv/preview", preview
+            )
+            self.assertIn(
+                f"{python} -m http.server 8000 --bind 127.0.0.1 --directory .venv/preview",
+                preview,
+            )
+
     def test_shared_workflow_license(self):
         resources = Path(__file__).resolve().parents[1] / "docs/resources.md"
         rows = resources.read_text(encoding="utf-8").splitlines()
