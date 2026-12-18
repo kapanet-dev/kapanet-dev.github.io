@@ -58,28 +58,36 @@ def build(work):
 
 def check_hubs(html, origin):
     checks = unittest.TestCase()
-    labels = ["시험 안내", "시장 데이터", "법령·실무기준", "스킬"]
+    labels = ["수험생 안내", "실무자 안내", "시장 데이터", "법령·실무기준", "스킬"]
     routes = [
         urljoin(origin, path + "/")
-        for path in ("exams", "market-data", "standards", "skills")
+        for path in ("exams", "practitioners", "market-data", "standards", "skills")
     ]
-    for selector in (
-        ".md-tabs__list > li > a",
-        ".md-nav--primary > ul > li > a",
-        ".kapa-hubs a",
+    for selector, expected in (
+        (".md-tabs__list > li > a", slice(None)),
+        (".md-nav--primary > ul > li > a", slice(None)),
+        (".kapa-audiences a", slice(2)),
+        (".kapa-hubs a", slice(2, None)),
     ):
         links = html.select(selector)
-        if selector != ".kapa-hubs a":
+        if selector.startswith(".md-"):
             checks.assertNotIn(
                 "시험 주제 통계", [a.get_text(strip=True) for a in links]
             )
-            links = links[1:5]
-        checks.assertEqual([next(a.stripped_strings) for a in links], labels)
-        checks.assertEqual([urljoin(origin, a["href"]) for a in links], routes)
+            links = links[1 : 1 + len(labels)]
+        checks.assertEqual([next(a.stripped_strings) for a in links], labels[expected])
+        checks.assertEqual(
+            [urljoin(origin, a["href"]) for a in links], routes[expected]
+        )
     checks.assertIsNotNone(html.select_one("article #resources"))
+    home = html.select_one(".kapa-network a")
+    checks.assertEqual((home.get_text(strip=True), home["href"]), ("허브 홈", origin))
+    wiki = "https://github.com/kapanet-dev/kapanet-dev.github.io/wiki"
+    checks.assertEqual(
+        html.select_one(f'article a[href="{wiki}"]').get_text(strip=True), "허브 위키"
+    )
     targets = {a["href"] for a in html.select("article a[href]")}
     checks.assertEqual(sum(link.endswith("/wiki") for link in targets), 9)
-    checks.assertIn(urljoin(origin, "kapa_skills/docs/PRACTITIONER/"), targets)
 
 
 def snapshot(root, origin, candidate):
@@ -94,6 +102,18 @@ def snapshot(root, origin, candidate):
 
     if candidate:
         check_hubs(pages[origin], origin)
+        guide = urljoin(origin, "practitioners/")
+        links = {
+            urljoin(guide, a["href"]) for a in pages[guide].select("article a[href]")
+        }
+        for path in (
+            "market-data/",
+            "standards/",
+            "skills/",
+            "kapa_skills/docs/PRACTITIONER/",
+        ):
+            if urljoin(origin, path) not in links:
+                raise ValueError(path)
         exams = urljoin(origin, "exams/")
         destinations = {
             urljoin(exams, a["href"]) for a in pages[exams].select("article a[href]")
