@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import unittest
 import re
+from pathlib import Path
 from unittest.mock import patch
 from collections import Counter
 from types import SimpleNamespace
@@ -23,6 +24,18 @@ def page(stage):
     file = SimpleNamespace(src_uri=f"topic-stats/{stage}.md")
     html = on_page_markdown("구법(출제 당시) REPORT.txt", SimpleNamespace(file=file))
     return unquote(html)
+
+
+class HubResources(unittest.TestCase):
+    def test_shared_workflow_license(self):
+        resources = Path(__file__).resolve().parents[1] / "docs/resources.md"
+        rows = resources.read_text(encoding="utf-8").splitlines()
+        workflow = [row for row in rows if row.startswith("| 공통 워크플로 |")]
+        self.assertEqual(len(workflow), 1)
+        self.assertIn(
+            "[AGPL-3.0-only](https://github.com/kapanet-dev/.github/blob/main/LICENSE)",
+            workflow[0],
+        )
 
 
 class CurrentStats(unittest.TestCase):

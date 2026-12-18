@@ -19,7 +19,7 @@ Zensical로 정적 사이트를 생성합니다. 사이트 주소는 <https://ka
 - [자료와 이용 안내](docs/resources.md): 출처·안전 경계·재이용 조건
 - [보안 정책](SECURITY.md) · [이용 조건](NOTICE.md) · [AGPL-3.0-only](LICENSE)
 
-1차·2차 학습 사이트는 **준비 중**으로 표시합니다. 소개 변경 시 해당 저장소 README를 확인하고,
+[수험생 안내](docs/exams.md)에서 1차·2차 기출 자료와 출제 주제 통계로 연결합니다. 소개 변경 시 해당 저장소 README를 확인하고,
 원문에 없는 기능·공식 정답·법률 검증을 주장하지 마세요.
 공통 면책은 `overrides/main.html`에서 모든 페이지(404 포함)에 적용합니다.
 
@@ -70,7 +70,9 @@ url='https://github.com/kapanet-dev/kapanet-dev.github.io.git'
 mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "$repo"; } && test "$(git -C "$repo" remote get-url origin)" = "$url" && cd "$repo"
 ```
 
-### 사이트 만들기
+### MkDocs 로컬 미리보기
+
+배포본은 Zensical로 생성합니다. 배포와 같은 결과를 확인하려면 [Zensical 비교 빌드](#zensical-비교-빌드)를 따르세요.
 
 uv가 Python 3.12를 준비합니다. 전역 환경은 바꾸지 않습니다. 이미 만든 전용 가상환경은 재사용합니다.
 
@@ -147,7 +149,7 @@ PR에서는 배포용 artifact를 업로드하거나 배포하지 않습니다. 
 배포 대상입니다. `pages: write`와 `id-token: write`는 deploy job에만 있습니다.
 모든 Actions와 중앙 traffic workflow 호출은 검토된 전체 SHA로 고정합니다.
 
-향후 공개 전 별도 확인 사항:
+Pages 운영 설정과 배포 후 확인 사항
 
 1. 독립 검토와 엄격 빌드를 통과한 변경만 main에 통합합니다.
 2. 관리자가 저장소를 준비하고 Pages의 Source를 GitHub Actions로 설정합니다.
