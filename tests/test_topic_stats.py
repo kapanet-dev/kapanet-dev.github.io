@@ -10,6 +10,9 @@ from tools.topic_stats import (
     SECOND,
     group_scores,
     load,
+    render,
+    second_details,
+    topic_key,
     on_page_markdown,
     table,
     toc_paths,
@@ -25,11 +28,9 @@ def page(stage):
 class CurrentStats(unittest.TestCase):
     def test_exported_toc(self):
         data = load()
-        for stage, file, count in [(1, "first.csv", 134), (2, "second_topics.csv", 77)]:
+        for stage, file, count in [(1, "first.csv", 138), (2, "second_topics.csv", 81)]:
             rows = data[file]
-            expected = {
-                (r["subject"], r["major"], r["minor"]) for r in rows if r["authority"]
-            }
+            expected = {(r["subject"], *topic_key(r)) for r in rows if r["authority"]}
             self.assertEqual(len(expected), count)
             subjects = {key[0] for key in expected}
             actual = {
@@ -162,11 +163,89 @@ class CurrentStats(unittest.TestCase):
                 ]
                 self.assertEqual(links, expected)
 
+    def test_shared_area_preserves_law_titles_and_paths(self):
+        subject = "appraisal_law"
+        base = dict(subject=subject, round="37")
+        area = "도시정비법/소규모주택정비법"
+        laws = ("도시 및 주거환경정비법", "빈집 및 소규모주택 정비에 관한 특례법")
+        data = {
+            "totals.csv": [dict(base, metric="questions", total="3")],
+            "first.csv": [
+                dict(
+                    base,
+                    major=area,
+                    minor="총칙",
+                    questions=str(n),
+                    authority=law,
+                    chapter="제1장",
+                    source_url="https://www.law.go.kr/법령/" + law.replace(" ", ""),
+                )
+                for n, law in enumerate(laws, 1)
+            ],
+        }
+        summary = render(data, subject, "questions", "요약")
+        self.assertIn(f"{area}</th><td>3</td>", summary)
+        html = render(data, subject, "questions", "상세", True)
+        self.assertIn(f'rowspan="2" class="exam-area">{area}', html)
+        for n, law in enumerate(laws, 1):
+            self.assertIn(f"{area} › {law} › 총칙", html)
+            self.assertIn(f'{law} › 총칙<span class="exam-path"', html)
+            self.assertIn(f">{law} › 제1장</a></span></th><td>{n}</td>", html)
+
+    def test_second_renewal_law(self):
+        html = page(2)
+        law = "도시 및 주거환경정비법"
+        self.assertIn("/법령/도시및주거환경정비법", html)
+        self.assertEqual(
+            re.findall(rf">{law}</a></th><td>([0-9]+)</td>", html), ["2", "4", "50"]
+        )
+
+    def test_practice_separate_topics(self):
+        data = load()
+        html = second_details(data, "appraisal_practice", "실무")
+        for topic, totals in (
+            ("정비사업평가", [4, 4, 60]),
+            ("환지와 청산금", [2, 4, 30]),
+        ):
+            self.assertEqual(
+                [
+                    int(v)
+                    for v in re.findall(
+                        rf'<th scope="row">{topic}(?:<span.*?</span>)?</th><td>([0-9]+)</td>',
+                        html,
+                    )
+                ],
+                totals,
+            )
+
+        item = next(
+            row
+            for row in data["second_items.csv"]
+            if row["subject"] == "appraisal_practice" and row["minor"] == "정비사업평가"
+        )
+        item["minor"] = "환지와 청산금"
+        with self.assertRaisesRegex(ValueError, "문항 불일치"):
+            second_details(data, "appraisal_practice", "실무")
+
     def test_first(self):
         html = page(1)
         self.assertEqual(html.count('class="exam-scroll"'), 10)
         self.assertIn("부동산학원론 주제별 문항 수 (27–37회)", html)
         self.assertIn("재무보고 개념체계", html)
+        for area, laws in {
+            "민사특별법": (
+                "집합건물의 소유 및 관리에 관한 법률",
+                "부동산 실권리자명의 등기에 관한 법률",
+                "가등기담보 등에 관한 법률",
+            ),
+            "도시정비법/소규모주택정비법": (
+                "도시 및 주거환경정비법",
+                "빈집 및 소규모주택 정비에 관한 특례법",
+            ),
+        }.items():
+            for law in laws:
+                self.assertIn(f"{area} › {law} › ", html)
+                self.assertIn(f'<th scope="row">{law} › ', html)
         self.assertIn("/법령/공간정보의구축및관리등에관한법률", html)
         self.assertEqual(
             html.count("구법"), html.count('<details class="exam-crosswalk"')
@@ -269,7 +348,7 @@ class CurrentStats(unittest.TestCase):
             self.assertIn("/법령/" + law, html)
         for area, total in [("보상평가", 360), ("목적별", 325), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
-        self.assertIn(">토지보상법</a></th><td>445</td>", html)
+        self.assertIn(">토지보상법</a></th><td>425</td>", html)
         self.assertIn("토지보상법상 이의신청(10점)", html)
         self.assertIn("행정법 일반의 하자 치유(15점)", html)
         self.assertEqual(html.count(">전체</th><td>1300</td>"), 3)

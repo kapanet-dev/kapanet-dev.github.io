@@ -24,8 +24,8 @@ class PublishedStats(unittest.TestCase):
             path = root / stage / "index.html"
             html = path.read_text(encoding="utf8")
             for sha in (
-                "d8a741b00b4854c35675823f77e3a8c8fa449e97",
-                "2ea4481c7ffdc88ed2c328d83361b101a33a5f99",
+                "9329b639550ab4765ae6c458ee63e992a0e97abe",
+                "a333d898d0925c7bc23030f380022c252bdeef9b",
             ):
                 self.assertIn(
                     f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"',

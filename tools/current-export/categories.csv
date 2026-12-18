@@ -9,9 +9,8 @@ appraisal_law,appraisal-law-compensation,questions,1
 appraisal_law,appraisal-law-disclosure,questions,69
 appraisal_law,appraisal-law-planning,questions,251
 appraisal_law,appraisal-law-registration,questions,76
-appraisal_law,appraisal-law-renewal,questions,42
+appraisal_law,appraisal-law-renewal,questions,44
 appraisal_law,appraisal-law-security,questions,11
-appraisal_law,appraisal-law-small-renewal,questions,2
 appraisal_law,appraisal-law-state,questions,76
 appraisal_law,appraisal-law-transaction,questions,20
 appraisal_practice,기초,known_points,289
@@ -57,7 +56,8 @@ appraisal_theory,응용,known_points,30
 appraisal_theory,응용,questions,4
 appraisal_theory,응용,subquestions,3
 civil_law,civil-law-general,questions,373
-civil_law,civil-law-property,questions,387
+civil_law,civil-law-property,questions,363
+civil_law,civil-law-special,questions,24
 compensation_law,감정평가 및 감정평가사에 관한 법률,known_points,140
 compensation_law,감정평가 및 감정평가사에 관한 법률,questions,15
 compensation_law,감정평가 및 감정평가사에 관한 법률,subquestions,13
@@ -66,15 +66,18 @@ compensation_law,국가배상법,questions,4
 compensation_law,국가배상법,subquestions,5
 compensation_law,기타·대응 보류,questions,0
 compensation_law,기타·대응 보류,subquestions,0
+compensation_law,도시 및 주거환경정비법,known_points,50
+compensation_law,도시 및 주거환경정비법,questions,2
+compensation_law,도시 및 주거환경정비법,subquestions,4
 compensation_law,부동산 가격공시에 관한 법률,known_points,45
 compensation_law,부동산 가격공시에 관한 법률,questions,5
 compensation_law,부동산 가격공시에 관한 법률,subquestions,5
-compensation_law,토지보상법,known_points,445
-compensation_law,토지보상법,questions,24
-compensation_law,토지보상법,subquestions,49
-compensation_law,행정구제법(행정소송법),known_points,480
-compensation_law,행정구제법(행정소송법),questions,16
-compensation_law,행정구제법(행정소송법),subquestions,39
+compensation_law,토지보상법,known_points,425
+compensation_law,토지보상법,questions,23
+compensation_law,토지보상법,subquestions,47
+compensation_law,행정구제법(행정소송법),known_points,450
+compensation_law,행정구제법(행정소송법),questions,15
+compensation_law,행정구제법(행정소송법),subquestions,37
 compensation_law,행정구제법(행정심판법),known_points,25
 compensation_law,행정구제법(행정심판법),questions,1
 compensation_law,행정구제법(행정심판법),subquestions,3
