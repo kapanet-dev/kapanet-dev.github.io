@@ -43,3 +43,6 @@ nav:
 plugins:
   - search:
       lang: ko
+
+hooks:
+  - tools/topic_stats.py
