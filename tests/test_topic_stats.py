@@ -137,6 +137,37 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual({r["major"] for r in rows}, {"보상평가"})
         self.assertCountEqual([(r["id"], r["points"]) for r in rows], expected.items())
 
+    def test_zero_rows(self):
+        def checked_table(title, rounds, groups, totals, *args, **kwargs):
+            before = [sum(row.get(r, 0) for row in groups.values()) for r in rounds]
+            html = table(title, rounds, groups, totals, *args, **kwargs)
+            with self.subTest(title=title):
+                rows = re.findall(r"<tr>(.*?)</tr>", html)[1:]  # Skip column headings.
+                after = [0] * len(rounds)
+                for row in rows[:-1]:
+                    cells = re.findall(r"<td[^>]*>(.*?)</td>", row)
+                    self.assertEqual(len(cells), len(rounds) + 1)
+                    values = [0 if cell == "—" else int(cell) for cell in cells[1:]]
+                    self.assertGreater(sum(values), 0, row)
+                    self.assertEqual(int(cells[0]), sum(values))
+                    after = [a + b for a, b in zip(after, values)]
+                self.assertEqual(after, before)
+                self.assertEqual(after, [totals[r] for r in rounds])
+            return html
+
+        for stage, count in [(1, 10), (2, 18)]:
+            with patch("tools.topic_stats.table", side_effect=checked_table) as render_table:
+                page(stage)
+                self.assertEqual(render_table.call_count, count)
+
+    def test_zero_cells_and_rowspan(self):
+        groups = {("A", "empty"): {25: 0}, ("A", "mixed"): {25: 0, 26: 10}}
+        html = table("표", [25, 26, 27], groups, {25: 0, 26: 10}, True, subject="appraisal_practice")
+        self.assertNotIn(">empty<", html)
+        self.assertIn('rowspan="1" class="exam-area">A', html)
+        self.assertIn('>mixed</th><td>10</td><td style="--share:0.000000%">0</td>', html)
+        self.assertEqual(html.count("<td>—</td>"), 2)
+
     def test_second(self):
         html = page(2)
         self.assertNotIn("rowspan", html.split("### 세부")[0].split('<details class="exam-guide"')[0])
@@ -146,7 +177,7 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual(html.count("배점(점) (25–37회)"), 12)
         for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
             self.assertIn("/법령/" + law, html)
-        for area, total in [("보상평가", 360), ("목적별", 325), ("미배분", 10), ("혼합미배분", 0), ("행정법 일반", 75)]:
+        for area, total in [("보상평가", 360), ("목적별", 325), ("미배분", 10), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
         self.assertIn(">토지보상법</a></th><td>445</td>", html)
         self.assertIn("토지보상법상 이의신청(10점)", html)
