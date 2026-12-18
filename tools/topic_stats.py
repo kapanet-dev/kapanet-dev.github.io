@@ -34,8 +34,8 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-GENERATOR = "2ea4481c7ffdc88ed2c328d83361b101a33a5f99"
-PIN = "9fc0969e48c6c43e3ed0a06821a9bd71882b33e27388c5ba05f1a9c2064c5228"
+GENERATOR = "a333d898d0925c7bc23030f380022c252bdeef9b"
+PIN = "5c61d0c6701336b04d570b3dca5e6b6a0d8348c9098a49d78c7cc5056dbe739c"
 FIRST = dict(
     accounting="회계학",
     appraisal_law="감정평가관계법규",
@@ -170,12 +170,23 @@ TOC_URL = re.compile(
 )
 
 
+def topic_key(row):
+    area, topic = row["major"], row["minor"]
+    if row["subject"] == "appraisal_law" or (
+        row["subject"] == "civil_law" and area == "민사특별법"
+    ):
+        law = row.get("authority", "").strip().replace("ㆍ", "·")
+        if law and law != area.replace("ㆍ", "·") and not topic.startswith(law):
+            topic = f"{law} › {topic}"
+    return area, topic
+
+
 def toc_paths(rows, subject):
     paths = {}
     for row in rows:
         if row["subject"] != subject:
             continue
-        key = row["major"], row["minor"]
+        key = topic_key(row)
         levels = [
             row.get(field, "").strip()
             for field in ("authority", "part", "chapter", "section")
@@ -278,7 +289,9 @@ def render(data, subject, metric, title, topics=False):
         area = row["law" if law else "major"]
         if area in ("미배분", "혼합미배분") and metric != "known_points":
             continue
-        key = (area, row["minor"]) if topics else (area,)
+        key = (area,)
+        if topics:
+            key = topic_key(row) if first else (area, row["minor"])
         for field in metrics:
             if row[field]:
                 groups[key][int(row["round"])] += int(row[field])
