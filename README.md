@@ -155,3 +155,15 @@ PR에서는 배포용 artifact를 업로드하거나 배포하지 않습니다. 
 4. 비공개 취약점 신고를 활성화하고 `.github/CODEOWNERS` 소유자 접근 권한을 확인합니다.
 5. 중앙 트래픽 집계에 필요한 `TRAFFIC_TOKEN` secret을 관리자가 설정합니다. 매일 실행되는 caller가 기본 브랜치와 동기화된 traffic 브랜치에 집계합니다. secret 값은 파일에 넣지 않습니다.
 6. 실제 배포·외부 링크·배지 동작은 공개 후 따로 확인합니다. 로컬 빌드는 이를 보증하지 않습니다.
+
+### Zensical 비교 빌드
+
+Python 3.12 가상환경에서 다음 명령으로 PR 검사를 재현합니다.
+
+```sh
+python -m pip install -r requirements-parity.txt
+python -m unittest discover -s tests -p test_topic_stats.py
+python -m tools.zensical_parity
+```
+
+임시 폴더에 두 사이트를 따로 빌드합니다. Zensical용 문서는 현재 통계 훅으로 미리 생성합니다. 본문 링크는 페이지별로 절대 주소를 비교하며 외부 서버에 접속하지 않습니다. 운영 세트 1의 MkDocs 검색 제목이 Index인 경우 본문 제목을 기준으로 비교합니다. 배포는 기존 MkDocs 워크플로가 담당합니다.
