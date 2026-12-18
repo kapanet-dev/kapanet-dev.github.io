@@ -18,7 +18,7 @@
 
 | 자료 | 재이용 전에 확인할 사항 |
 | --- | --- |
-| 공통 워크플로 | [.github의 LICENSE](https://github.com/kapanet-dev/.github/blob/main/LICENSE)는 GPL-3.0-only입니다. |
+| 공통 워크플로 | .github의 [AGPL-3.0-only](https://github.com/kapanet-dev/.github/blob/main/LICENSE)가 적용됩니다. |
 | 자체 코드·문서 | 허브 고유 문서·설정에는 [AGPL-3.0-only](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/LICENSE)가 적용됩니다. 적용 범위는 [허브 NOTICE](https://github.com/kapanet-dev/kapanet-dev.github.io/blob/main/NOTICE.md)와 각 저장소의 고지([스킬](https://github.com/kapanet-dev/kapa_skills/blob/main/NOTICE.md) · [지식 자료](https://github.com/kapanet-dev/kapa_knowledge/blob/main/NOTICE.md) · [MCP](https://github.com/kapanet-dev/kapa_mcp/blob/main/NOTICE))를 확인하세요. |
 | 시험 원자료 | 해당 회차의 출처와 이용조건을 확인하세요. [NOTICE](https://github.com/kapanet-dev/kapa_exam/blob/main/NOTICE.md), 1차 [SOURCES](https://github.com/kapanet-dev/kapa_exam/blob/main/first/docs/SOURCES.md), 2차 [SOURCES](https://github.com/kapanet-dev/kapa_exam/blob/main/second/docs/SOURCES.md). |
 | 외부 도구·시장 데이터 | [도구 목록](https://github.com/kapanet-dev/agent-kit/tree/main/tools)에 소개된 도구는 각 도구의 라이선스를 따릅니다. [공개 시장 데이터](https://huggingface.co/kapanet-dev)는 각 데이터셋 카드에서 제공기관과 이용조건을 확인하고 재이용 시 출처를 표기하세요. |
