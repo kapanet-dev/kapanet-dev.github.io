@@ -257,6 +257,7 @@ compensation_law,토지보상법,수용·사용재결과 재결신청청구,32,1
 compensation_law,토지보상법,영업손실보상,36,0,1,10
 compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,22,1,,
 compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,23,1,,
+compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,26,0,1,20
 compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,27,0,1,10
 compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,28,0,1,10
 compensation_law,토지보상법,이의신청·취소소송·보상금 증감소송,31,1,1,15
@@ -273,7 +274,6 @@ compensation_law,토지보상법,토지보상 평가기준과 개발이익 배�
 compensation_law,토지보상법,토지보상 평가기준과 개발이익 배제,31,0,1,10
 compensation_law,토지보상법,토지보상 평가기준과 개발이익 배제,33,0,1,10
 compensation_law,토지보상법,항고·당사자소송의 선택 및 요건,33,1,0,0
-compensation_law,토지보상법,행정입법,26,0,1,20
 compensation_law,토지보상법,협의취득과 협의성립 확인,25,1,1,10
 compensation_law,토지보상법,협의취득과 협의성립 확인,30,1,1,10
 compensation_law,토지보상법,협의취득과 협의성립 확인,36,0,1,10
@@ -317,8 +317,8 @@ compensation_law,행정구제법(행정소송법),항고·당사자소송의 선
 compensation_law,행정구제법(행정소송법),항고·당사자소송의 선택 및 요건,37,0,1,15
 compensation_law,행정구제법(행정소송법),행정행위의 효력·하자·부관,20,1,,
 compensation_law,행정구제법(행정심판법),공시가격의 불복과 하자승계,34,1,0,0
+compensation_law,행정구제법(행정심판법),공시지가 이의신청과 행정심판,33,0,1,10
 compensation_law,행정구제법(행정심판법),공시지가 이의신청과 행정심판,34,0,1,15
-compensation_law,행정구제법(행정심판법),행정입법,33,0,1,10
 compensation_law,행정기본법,처분의 효력,35,0,1,15
 compensation_law,행정법 일반,사실행위·대집행,22,1,,
 compensation_law,행정법 일반,행정계획,24,1,,
