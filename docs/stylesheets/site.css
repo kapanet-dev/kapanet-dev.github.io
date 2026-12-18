@@ -100,3 +100,45 @@
 @media print {
   .kapa-network { display: none !important; }
 }
+
+/* Exam statistics use the theme palette in both color schemes. */
+.exam-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+.exam-scroll:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+}
+.md-typeset .exam-stats {
+  width: 100%;
+  border-spacing: 0;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.exam-stats caption {
+  text-align: left;
+  padding-block: .5rem;
+  font-weight: 700;
+}
+.exam-stats :is(th, td) {
+  padding: .55rem;
+  text-align: right;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.exam-stats th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--md-default-bg-color);
+  text-align: left;
+  min-width: clamp(6rem, 36vw, 13rem);
+  overflow-wrap: anywhere;
+}
+.exam-stats td {
+  min-width: 4rem;
+  background: linear-gradient(var(--md-typeset-a-color) 0 0)
+    left bottom / var(--share) .16rem no-repeat;
+}
+.exam-stats tbody tr:hover {
+  background-color: var(--md-default-fg-color--lightest);
+}
