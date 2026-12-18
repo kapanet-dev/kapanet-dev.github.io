@@ -21,7 +21,7 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-PIN = "d32ccd7c5bed1cff86e3b98d906e6ce57b6b312a4951c3ed7f83de8cf9b5ba0a"
+PIN = "bf9748878105739d6352069f68fa05bf93d07b58f3a898d88cb742ecdfe299d3"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -161,6 +161,84 @@ def render(data, subject, metric, title, topics=False):
     return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics)
 
 
+def second_details(data, subject, name):
+    metrics = {"questions": "대문항 수", "subquestions": "소문항 수", "known_points": "확인 배점(점)"}
+    totals = {(r["metric"], int(r["round"])): int(r["total"])
+              for r in data["totals.csv"] if r["subject"] == subject}
+    topics = defaultdict(dict)
+    for row in data["second_topics.csv"]:
+        if row["subject"] != subject:
+            continue
+        r = int(row["round"])
+        key = row["major"], row["minor"]
+        if not 19 <= r <= 37 or r in topics[key]:
+            raise ValueError((subject, key, r))
+        topics[key][r] = row
+
+    items = defaultdict(list)
+    counts = Counter()
+    seen = set()
+    for row in data["second_items.csv"]:
+        if row["subject"] != subject:
+            continue
+        r, unit = int(row["round"]), row["unit"]
+        base, _, part = row["id"].partition("#")
+        number = base.split("/")[-1]
+        if (not 25 <= r <= 37 or not number.isdecimal() or base != f"{subject}/{r}/{number}"
+                or unit != ("subquestions" if part else "questions")
+                or (unit == "questions" and row["points"]) or row["id"] in seen):
+            raise ValueError(row["id"])
+        seen.add(row["id"])
+        key = row["major"], row["minor"]
+        if key not in topics:
+            raise ValueError(key)
+        counts[key, r, unit] += 1
+        points = ""
+        if part:
+            counts[key, r, "known_points"] += int(row["points"] or 0)
+            points = f' · {int(row["points"])}점' if row["points"] else " · 배점 미확인"
+        kind = "물음 " + escape(part.removeprefix("q")) if part else "대문항"
+        url = f"https://github.com/kapanet-dev/kapa_exam/blob/main/second/{base}.tex"
+        detail = row.get("detail", "").strip()
+        issue = (f'<div class="exam-issue">세부 쟁점 · {escape(detail)}</div>'
+                 if detail and detail != key[1].strip() else "")
+        items[r].append((int(number), bool(part),
+                         f'<li><a href="{url}">{int(number)}번 {kind} 원문</a>{points}'
+                         f' · {escape(key[0])} › {escape(key[1])}{issue}</li>'))
+
+    out = ["### 세부 주제별 회차 통계\n\n대문항은 19회부터, 소문항과 확인 배점은 25회부터 표시합니다. 해당 지표에서 전체 합계가 0인 주제는 생략합니다.\n\n"]
+    for metric, title in metrics.items():
+        rounds = range(19 if metric == "questions" else 25, 38)
+        groups = {}
+        for key in sorted(topics, key=lambda pair: pair[0]):
+            values = Counter()
+            for r in rounds:
+                value = topics[key].get(r, {}).get(metric, "0")
+                if value:
+                    values[r] = int(value)
+                if r >= 25 and values[r] != counts[key, r, metric]:
+                    raise ValueError((subject, key, r, metric, "문항 불일치"))
+            if sum(values.values()):
+                groups[key] = values
+        expected = {r: totals[metric, r] for r in rounds}
+        for r in rounds:
+            if sum(row[r] for row in groups.values()) != expected[r]:
+                raise ValueError((subject, r, metric, "합계 불일치"))
+        out.append(table(f"{name} 세부 주제별 {title} ({rounds.start}–37회)",
+                         rounds, groups, expected, topics=True))
+
+    out.append("### 문항별 분류 보기\n\n원문 링크는 해당 대문항 파일을 엽니다. 소문항에만 확인된 배점을 표시합니다.\n\n")
+    for r in range(25, 38):
+        extra = totals.get(("unallocated_points", r), 0)
+        note = f"<p>미배분 {extra}점은 세부 주제별 확인 배점에서 제외했습니다.</p>" if extra else ""
+        out.append(f'<details class="exam-items"><summary>{name} {r}회</summary>{note}<ul>')
+        out.extend(line for _, _, line in sorted(items[r], key=lambda item: item[:2]))
+        out.append("</ul></details>\n\n")
+    return "".join(out)
+
+
+
+
 def on_page_markdown(markdown, page, **kwargs):
     uri = page.file.src_uri
     if uri not in {"topic-stats/1.md", "topic-stats/2.md"}:
@@ -176,9 +254,9 @@ def on_page_markdown(markdown, page, **kwargs):
         result.append("부동산학원론은 27–37회, 나머지는 19–37회입니다. 영역과 주제는 같은 문항을 두 수준으로 보여줍니다.\n\n")
     else:
         result.append("19–24회는 집계만 제공합니다. 대문항과 법규 소문항은 19회부터, 실무·이론 소문항과 전 과목 배점은 25회부터입니다. "
-                      "배점 합계에는 미배분 점수가 포함됩니다. 상세 주제는 공개 집계에서 확인되는 범위만 표시합니다.\n\n")
-    result.append("[kapa_exam 1387e7b](https://github.com/kapanet-dev/kapa_exam/tree/1387e7b1bebb5fc62ae6b214fa8fc27ff78aa0b3/publishing/topic-stats/current-export) "
-                  "· 입력 커밋 005fa34 · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
+                      "대분류 배점에는 실무 33회 미배분 10점이 포함됩니다. 세부 주제별 소문항과 확인 배점은 법규도 25회부터이며 미배분 점수는 제외합니다.\n\n")
+    result.append("[kapa_exam d41e1be](https://github.com/kapanet-dev/kapa_exam/tree/d41e1be5daefcbb17357872d5182a9ceb6f3c75f/publishing/topic-stats/current-export) "
+                  "· 입력 커밋 4827ec5 · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
     for subject, name in (FIRST if first else SECOND).items():
         result.append(f"## {name}\n\n")
         if first:
@@ -191,4 +269,6 @@ def on_page_markdown(markdown, page, **kwargs):
         result.append(crosswalk(subject))
         if subject == "compensation_law":
             result.append(topic_guide(data["admin_topics.csv"]))
+        if not first:
+            result.append(second_details(data, subject, name))
     return "".join(result)

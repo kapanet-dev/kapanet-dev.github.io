@@ -183,3 +183,15 @@
 }
 .md-typeset .exam-guide-table th[scope="col"]:last-child { width: 50%; }
 .md-typeset .exam-guide-table :is(th, td) { text-align: left; vertical-align: top; }
+
+.exam-items li {
+  overflow-wrap: anywhere;
+}
+.exam-items .exam-issue {
+  margin-block: .25rem .5rem;
+  padding-inline-start: .75rem;
+  border-inline-start: .15rem solid var(--md-typeset-a-color);
+}
+.exam-items summary:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+}
