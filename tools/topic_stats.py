@@ -22,8 +22,8 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-GENERATOR = "e0348a12f2a2153ef23ba4a37d3e7dccb064bf85"
-PIN = "921751498d1111138f504fb852562796f772ada83bdfe3b49b331eee6e0ba929"
+GENERATOR = "85746e82fff77db19054efcf85625ed7e3cfb96d"
+PIN = "9920f61eed7a9221e2132fc1e9e6f9279446038a0d680e8f45c9fc90ed160245"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",

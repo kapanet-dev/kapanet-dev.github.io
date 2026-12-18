@@ -31,7 +31,7 @@ appraisal_practice,기초,원가법·적산법과 감가수정,32,0,1,5,감정�
 appraisal_practice,기초,원가법·적산법과 감가수정,33,0,1,10,감정평가 실무기준,400 감정평가의 절차와 방법,,3.2,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,원가방식
 appraisal_practice,기초,자료 수집·실지조사·분석,19,1,,,감정평가 실무기준,400 감정평가의 절차와 방법,,1,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,감정평가 절차
 appraisal_practice,기초,자료 수집·실지조사·분석,29,0,1,10,감정평가 실무기준,400 감정평가의 절차와 방법,,1,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,감정평가 절차
-appraisal_practice,기초,최유효이용 분석,34,0,2,20,감정평가 실무기준,400 감정평가의 절차와 방법,,2.2,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,34회 최유효이용 미달
+appraisal_practice,기초,최유효이용 분석,34,0,2,20,감정평가 실무기준,400 감정평가의 절차와 방법,,2.2,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,대상물건의 이용 현황과 최유효이용 비교
 appraisal_practice,기초,평가검토·평가서 검토,23,1,,,,,,,,단일 목차 직접 대응 미확인
 appraisal_practice,기초,평가검토·평가서 검토,29,1,2,10,,,,,,단일 목차 직접 대응 미확인
 appraisal_practice,기초,평가검토·평가서 검토,35,1,2,20,,,,,,단일 목차 직접 대응 미확인
@@ -66,8 +66,8 @@ appraisal_practice,목적별,환지와 청산금,35,1,2,20,,,,,,단일 목차 �
 appraisal_practice,목적별,환지와 청산금,37,1,2,10,,,,,,단일 목차 직접 대응 미확인
 appraisal_practice,보상평가,농축어업 손실보상,26,1,2,10,,,,,,단일 목차 직접 대응 미확인
 appraisal_practice,보상평가,농축어업 손실보상,33,0,1,6,,,,,,단일 목차 직접 대응 미확인
-appraisal_practice,보상평가,도로용지 보상,28,1,3,40,감정평가 실무기준,800 보상평가,810,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,28회 미지급용지·사도·예정공도
-appraisal_practice,보상평가,도로용지 보상,31,1,2,20,감정평가 실무기준,800 보상평가,810,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,28회 미지급용지·사도·예정공도
+appraisal_practice,보상평가,도로용지 보상,28,1,3,40,감정평가 실무기준,800 보상평가,810,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,도로용지의 유형별 보상평가
+appraisal_practice,보상평가,도로용지 보상,31,1,2,20,감정평가 실무기준,800 보상평가,810,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,도로용지의 유형별 보상평가
 appraisal_practice,보상평가,생활보상,33,0,1,8,,,,,,단일 목차 직접 대응 미확인
 appraisal_practice,보상평가,영업손실보상,27,1,1,10,감정평가 실무기준,800 보상평가,840,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,영업손실
 appraisal_practice,보상평가,영업손실보상,31,1,1,10,감정평가 실무기준,800 보상평가,840,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,영업손실
@@ -86,8 +86,8 @@ appraisal_practice,보상평가,토지의 취득·사용과 잔여지 보상평�
 appraisal_practice,보상평가,토지의 취득·사용과 잔여지 보상평가,21,1,,,감정평가 실무기준,800 보상평가,,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,810과 820 공통
 appraisal_practice,보상평가,토지의 취득·사용과 잔여지 보상평가,23,1,,,감정평가 실무기준,800 보상평가,,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,810과 820 공통
 appraisal_practice,보상평가,토지의 취득·사용과 잔여지 보상평가,24,1,,,감정평가 실무기준,800 보상평가,,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,810과 820 공통
-appraisal_practice,보상평가,환매권 상실 손해평가,25,1,4,30,,,,,,25회 보상평가 유지·직접 대응 없음
-appraisal_practice,보상평가,환매권 상실 손해평가,36,1,2,20,,,,,,25회 보상평가 유지·직접 대응 없음
+appraisal_practice,보상평가,환매권 상실 손해평가,25,1,4,30,,,,,,환매권 상실에 따른 손해평가는 보상평가 분류 유지·직접 대응 목차 미확인
+appraisal_practice,보상평가,환매권 상실 손해평가,36,1,2,20,,,,,,환매권 상실에 따른 손해평가는 보상평가 분류 유지·직접 대응 목차 미확인
 appraisal_practice,유형별,건물,36,1,1,20,감정평가 실무기준,600 물건별 감정평가,610,2,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,건물
 appraisal_practice,유형별,건물·토지건물 일체·구분소유,20,1,,,감정평가 실무기준,600 물건별 감정평가,610,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,2와 3 공통
 appraisal_practice,유형별,공장재단·광업재단·기계기구,20,1,,,감정평가 실무기준,600 물건별 감정평가,,,https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000229230&chrClsCd=010201,620과 630 공통
