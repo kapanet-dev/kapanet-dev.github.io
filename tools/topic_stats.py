@@ -51,6 +51,12 @@ SECOND = dict(
 
 
 def label(name):
+    if name == "도시정비법/소규모주택정비법":
+        return (
+            law_link("도시정비법", "도시 및 주거환경정비법")
+            + "/"
+            + law_link("소규모주택정비법", "빈집 및 소규모주택 정비에 관한 특례법")
+        )
     law = {
         "민법총칙": "민법",
         "물권법": "민법",
@@ -60,6 +66,10 @@ def label(name):
     }.get(name, name)
     if law != "민법" and law not in LAWS:
         return escape(name)
+    return law_link(name, law)
+
+
+def law_link(name, law):
     url = "https://www.law.go.kr/" + quote("법령/" + law.replace(" ", ""))
     return (
         f'<a href="{url}" aria-label="{escape(name)} (현행 {law})">{escape(name)}</a>'
