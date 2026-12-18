@@ -172,12 +172,13 @@ def toc_guide(paths):
 
 def table(title, rounds, groups, totals, topics=False, *, subject, paths=None):
     headers = (["영역", "주제"] if topics else ["영역"]) + ["합계"] + [round_header(subject, r) for r in rounds]
-    peak = max(max(row.values()) for row in groups.values()) or 1
+    rows = [(key, row) for key, row in groups.items() if any(row.values())]
+    peak = max((max(row.values()) for _, row in rows), default=1)
     out = [f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
            f'<table class="exam-stats"><caption>{title} · 회차별 막대 최댓값 {peak}</caption><thead><tr>']
     out.extend(f'<th scope="col">{h}</th>' for h in headers)
     out.append("</tr></thead>")
-    rows = [*groups.items(), (("전체", "합계") if topics else ("전체",), totals)]
+    rows.append((("전체", "합계") if topics else ("전체",), totals))
     for area, run in groupby(rows, key=lambda item: item[0][0] if topics else None):
         previous = None
         block = list(run)
@@ -277,7 +278,7 @@ def second_details(data, subject, name):
                          f'<li><a href="{url}">{int(number)}번 {kind} 원문</a>{points}'
                          f' · {escape(key[0])} › {escape(key[1])}{issue}</li>'))
 
-    out = ["### 세부 주제별 회차 통계\n\n대문항은 19회부터, 소문항과 확인 배점은 25회부터 표시합니다. 해당 지표에서 전체 합계가 0인 주제는 생략합니다.\n\n"]
+    out = ["### 세부 주제별 회차 통계\n\n대문항은 19회부터, 소문항과 확인 배점은 25회부터 표시합니다.\n\n"]
     paths = toc_paths(data["second_topics.csv"], subject)
     out.append(toc_guide(paths))
     for metric, title in metrics.items():
@@ -291,8 +292,7 @@ def second_details(data, subject, name):
                     values[r] = int(value)
                 if r >= 25 and values[r] != counts[key, r, metric]:
                     raise ValueError((subject, key, r, metric, "문항 불일치"))
-            if sum(values.values()):
-                groups[key] = values
+            groups[key] = values
         expected = {r: totals[metric, r] for r in rounds}
         for r in rounds:
             if sum(row[r] for row in groups.values()) != expected[r]:
@@ -324,7 +324,7 @@ def on_page_markdown(markdown, page, **kwargs):
     result = [f"# {stage}차 시험 과목별 주제 통계\n\n",
               "과거 출제 빈도는 미래 출제를 예측하지 않습니다. 주제는 비공식 편집 분류입니다.\n\n",
               "현행 분류로 집계했습니다. 법령 링크는 현행 조문을 엽니다. "
-              "표의 회차를 누르면 해당 과목의 GitHub 원문 폴더가 열립니다. 표는 좌우로 스크롤할 수 있습니다. —는 집계값이 없는 칸입니다.\n\n"]
+              "표의 회차를 누르면 해당 과목의 GitHub 원문 폴더가 열립니다. 표는 좌우로 스크롤할 수 있습니다. 모든 회차의 값이 0이거나 없는 항목은 생략합니다. —는 집계값이 없는 칸입니다.\n\n"]
     if first:
         result.append("부동산학원론은 27–37회, 나머지는 19–37회입니다. 영역과 주제는 같은 문항을 두 수준으로 보여줍니다.\n\n")
     else:
