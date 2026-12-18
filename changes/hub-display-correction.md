@@ -1,0 +1,1 @@
+- 학습 허브와 README의 공식 명칭을 KAPANET-DEV로, 운영자 표기를 KAPANET-DEV 운영자로 바로잡았습니다.
