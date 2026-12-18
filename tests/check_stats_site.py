@@ -21,8 +21,8 @@ class PublishedStats(unittest.TestCase):
         for stage, subject in [("1", "appraisal_law"), ("2", "compensation_law")]:
             path = root / stage / "index.html"
             html = path.read_text(encoding="utf8")
-            for sha in ("3f243bfcf8dab890ac6f45638c914e05db0c2032",
-                        "6a7f52ae79a38eeaa6a6bb608ce1e8f9011eb1ba"):
+            for sha in ("d0f8a71377d3f4d0eeb5a239f105e2f45c6e982a",
+                        "e0348a12f2a2153ef23ba4a37d3e7dccb064bf85"):
                 self.assertIn(f'href="https://github.com/kapanet-dev/kapa_exam/commit/{sha}"', html)
             snippet = crosswalk(subject).strip()
             if candidate:
@@ -33,6 +33,7 @@ class PublishedStats(unittest.TestCase):
             self.assertIn("현행 분류로 집계했습니다", html)
         filename = "search.json" if candidate else "search/search_index.json"
         index = json.loads((site / filename).read_text(encoding="utf-8"))
+        self.assertNotIn("목차별 분류표", str(index))
         legacy = r"구법|구 지적법|측량수로지적법|구 국토계획법|토지수용법|부동산\s*가격공시\s*및\s*감정평가에\s*관한\s*법률"
         self.assertNotRegex(unquote(str(index)), legacy)
         for path in site.rglob("*.html"):

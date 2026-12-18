@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import unittest
+import re
 from unittest.mock import patch
 from collections import Counter
 from types import SimpleNamespace
 from urllib.parse import unquote
 
-from tools.topic_stats import SECOND, load, on_page_markdown, table
+from tools.topic_stats import SECOND, load, on_page_markdown, table, toc_paths
 
 
 def page(stage):
@@ -15,6 +16,53 @@ def page(stage):
 
 
 class CurrentStats(unittest.TestCase):
+    def test_exported_toc(self):
+        data = load()
+        for stage, file, count in [(1, "first.csv", 134), (2, "second_topics.csv", 77)]:
+            rows = data[file]
+            expected = {(r["subject"], r["major"], r["minor"]) for r in rows if r["authority"]}
+            self.assertEqual(len(expected), count)
+            subjects = {key[0] for key in expected}
+            actual = {(subject, *key) for subject in subjects for key in toc_paths(rows, subject)}
+            self.assertEqual(actual, expected)
+            self.assertEqual(page(stage).count("<summary>목차별 분류표"), len(subjects))
+        self.assertIn("K-IFRS › 제1007호", page(1))
+        self.assertIn("감정평가 실무기준 › 600 물건별 감정평가 › 610 › 3.2", page(2))
+
+    def test_toc_safety_and_conflicts(self):
+        row = dict(subject="civil_law", major="A", minor="a", authority="민법",
+                   chapter="제1장", source_url="https://www.law.go.kr/법령/민법")
+        for url in ("javascript:alert(1)", "//www.law.go.kr/a", "http://law.go.kr/a",
+                    "https://law.go.kr.evil.org/a", "https://law.go.kr@evil.org/a",
+                    'https://law.go.kr/"onclick="x', "https://law.go.kr/a\\b"):
+            self.assertFalse(toc_paths([dict(row, source_url=url)], "civil_law"))
+        for change in (dict(authority=""), dict(chapter="제2장"), dict(source_url="")):
+            self.assertFalse(toc_paths([row, dict(row, **change), row], "civil_law"))
+
+    def test_toc_preserves_tables(self):
+        data = load()
+        for stage, file in [(1, "first.csv"), (2, "second_topics.csv")]:
+            rows = data[file]
+            for row in rows:
+                row.update(authority="", source_url="")
+            with patch("tools.topic_stats.load", return_value=data):
+                before = page(stage)
+                for row in rows:
+                    if row["subject"] == rows[0]["subject"]:
+                        row.update(authority="기준 <A>", part="편", chapter="장", section="절",
+                                   source_url="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=1&chrClsCd=2", basis="internal")
+                after = page(stage)
+                self.assertEqual(after.count("<summary>목차별 분류표"), 1)
+                self.assertIn('class="exam-path-short" data-search-exclude', after)
+                self.assertIn("기준 &lt;A&gt; › 편 › 장 › 절", after)
+                self.assertIn("admRulSeq=1&amp;chrClsCd=2", after)
+                self.assertNotIn("internal", after)
+                stripped = re.sub(r'<details class="exam-toc" data-search-exclude>.*?</details>\n\n',
+                                  "", after, flags=re.S)
+                stripped = re.sub(r'<span class="exam-path(?:-short)?" data-search-exclude>.*?</a></span>',
+                                  "", stripped)
+                self.assertEqual(before, stripped)
+
     def test_consecutive_areas_only(self):
         groups = {("A", "a"): {1: 1}, ("A", "b"): {1: 2},
                   ("B", "c"): {1: 3}, ("A", "d"): {1: 4}}
@@ -68,7 +116,7 @@ class CurrentStats(unittest.TestCase):
         self.assertNotIn("REPORT.txt", html)
 
     def test_admin_guide(self):
-        self.assertNotIn("exam-guide", page(1))
+        self.assertNotIn('<details class="exam-guide">', page(1))
         html = page(2)
         self.assertEqual(html.count('<details class="exam-guide">'), 1)
         note = html.split('<details class="exam-guide">')[1].split('</details>')[0]
@@ -108,7 +156,7 @@ class CurrentStats(unittest.TestCase):
         self.assertIn(">합계</th><td>1290</td>", html)
         self.assertEqual(html.count('<details class="exam-items">'), 39)
         for term in ("기계기구", "영업권", "행정계획", "행정입법"):
-            self.assertIn(f">{term}</th>", html)
+            self.assertRegex(html, f">{term}(?:</th>|<span class=)")
         self.assertNotIn(">미확정</th>", html)
         sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}), subject="appraisal_practice")
         self.assertEqual(sample.count("<td>—</td>"), 1)

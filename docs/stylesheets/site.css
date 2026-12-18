@@ -102,18 +102,18 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
-.md-typeset details:is(.exam-crosswalk, .exam-guide) {
+.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc) {
   margin: .6rem 0 1.2rem;
   overflow-wrap: anywhere;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide) > summary {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: .6rem;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide) > summary:focus-visible {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
@@ -205,3 +205,22 @@
   text-underline-offset: .18em;
 }
 .exam-stats a.exam-round:focus-visible { outline: 2px solid currentColor; }
+
+.exam-path {
+  display: block;
+  margin-top: .15rem;
+  font-size: .9em;
+  line-height: 1.45;
+  font-weight: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.exam-path-short { margin-inline-start: .3em; }
+.md-typeset .exam-stats :is(.exam-path, .exam-path-short) a {
+  color: var(--md-default-fg-color--light);
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+}
+.md-typeset .exam-stats :is(.exam-path, .exam-path-short) a:is(:hover, :focus-visible) {
+  color: var(--md-accent-fg-color);
+}
