@@ -6,7 +6,14 @@ from collections import Counter
 from types import SimpleNamespace
 from urllib.parse import unquote
 
-from tools.topic_stats import SECOND, group_scores, load, on_page_markdown, table, toc_paths
+from tools.topic_stats import (
+    SECOND,
+    group_scores,
+    load,
+    on_page_markdown,
+    table,
+    toc_paths,
+)
 
 
 def page(stage):
@@ -20,21 +27,39 @@ class CurrentStats(unittest.TestCase):
         data = load()
         for stage, file, count in [(1, "first.csv", 134), (2, "second_topics.csv", 77)]:
             rows = data[file]
-            expected = {(r["subject"], r["major"], r["minor"]) for r in rows if r["authority"]}
+            expected = {
+                (r["subject"], r["major"], r["minor"]) for r in rows if r["authority"]
+            }
             self.assertEqual(len(expected), count)
             subjects = {key[0] for key in expected}
-            actual = {(subject, *key) for subject in subjects for key in toc_paths(rows, subject)}
+            actual = {
+                (subject, *key)
+                for subject in subjects
+                for key in toc_paths(rows, subject)
+            }
             self.assertEqual(actual, expected)
             self.assertEqual(page(stage).count("<summary>목차별 분류표"), len(subjects))
         self.assertIn("K-IFRS › 제1007호", page(1))
         self.assertIn("감정평가 실무기준 › 600 물건별 감정평가 › 610 › 3.2", page(2))
 
     def test_toc_safety_and_conflicts(self):
-        row = dict(subject="civil_law", major="A", minor="a", authority="민법",
-                   chapter="제1장", source_url="https://www.law.go.kr/법령/민법")
-        for url in ("javascript:alert(1)", "//www.law.go.kr/a", "http://law.go.kr/a",
-                    "https://law.go.kr.evil.org/a", "https://law.go.kr@evil.org/a",
-                    'https://law.go.kr/"onclick="x', "https://law.go.kr/a\\b"):
+        row = dict(
+            subject="civil_law",
+            major="A",
+            minor="a",
+            authority="민법",
+            chapter="제1장",
+            source_url="https://www.law.go.kr/법령/민법",
+        )
+        for url in (
+            "javascript:alert(1)",
+            "//www.law.go.kr/a",
+            "http://law.go.kr/a",
+            "https://law.go.kr.evil.org/a",
+            "https://law.go.kr@evil.org/a",
+            'https://law.go.kr/"onclick="x',
+            "https://law.go.kr/a\\b",
+        ):
             self.assertFalse(toc_paths([dict(row, source_url=url)], "civil_law"))
         for change in (dict(authority=""), dict(chapter="제2장"), dict(source_url="")):
             self.assertFalse(toc_paths([row, dict(row, **change), row], "civil_law"))
@@ -49,23 +74,40 @@ class CurrentStats(unittest.TestCase):
                 before = page(stage)
                 for row in rows:
                     if row["subject"] == rows[0]["subject"]:
-                        row.update(authority="기준 <A>", part="편", chapter="장", section="절",
-                                   source_url="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=1&chrClsCd=2", basis="internal")
+                        row.update(
+                            authority="기준 <A>",
+                            part="편",
+                            chapter="장",
+                            section="절",
+                            source_url="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=1&chrClsCd=2",
+                            basis="internal",
+                        )
                 after = page(stage)
                 self.assertEqual(after.count("<summary>목차별 분류표"), 1)
                 self.assertIn('class="exam-path-short" data-search-exclude', after)
                 self.assertIn("기준 &lt;A&gt; › 편 › 장 › 절", after)
                 self.assertIn("admRulSeq=1&amp;chrClsCd=2", after)
                 self.assertNotIn("internal", after)
-                stripped = re.sub(r'<details class="exam-toc" data-search-exclude>.*?</details>\n\n',
-                                  "", after, flags=re.S)
-                stripped = re.sub(r'<span class="exam-path(?:-short)?" data-search-exclude>.*?</a></span>',
-                                  "", stripped)
+                stripped = re.sub(
+                    r'<details class="exam-toc" data-search-exclude>.*?</details>\n\n',
+                    "",
+                    after,
+                    flags=re.S,
+                )
+                stripped = re.sub(
+                    r'<span class="exam-path(?:-short)?" data-search-exclude>.*?</a></span>',
+                    "",
+                    stripped,
+                )
                 self.assertEqual(before, stripped)
 
     def test_consecutive_areas_only(self):
-        groups = {("A", "a"): {1: 1}, ("A", "b"): {1: 2},
-                  ("B", "c"): {1: 3}, ("A", "d"): {1: 4}}
+        groups = {
+            ("A", "a"): {1: 1},
+            ("A", "b"): {1: 2},
+            ("B", "c"): {1: 3},
+            ("A", "d"): {1: 4},
+        }
         html = table("test", [1], groups, {1: 10}, topics=True, subject="economics")
         blocks = html.split("<tbody>")[1:]
         self.assertEqual(len(blocks), 4)
@@ -84,8 +126,12 @@ class CurrentStats(unittest.TestCase):
             self.assertEqual(html.count('class="exam-crosswalk"'), 1)
             block = html.split("<caption>" + last_caption, 1)[1]
             tail = block.split("</table></div>", 1)[1].strip()
-            self.assertTrue(tail.startswith('<details class="exam-crosswalk" data-search-exclude>'
-                                            '<summary>구법과 현행법 대응 보기</summary>'))
+            self.assertTrue(
+                tail.startswith(
+                    '<details class="exam-crosswalk" data-search-exclude>'
+                    "<summary>구법과 현행법 대응 보기</summary>"
+                )
+            )
             note = tail.split("</details>", 1)[0]
             self.assertIn(example, note)
             self.assertIn("/법령/", note)
@@ -93,17 +139,27 @@ class CurrentStats(unittest.TestCase):
     def test_round_folders(self):
         from tools.topic_stats import FIRST, SECOND
         import re
+
         for stage, directory, subjects in [(1, "first", FIRST), (2, "second", SECOND)]:
             html = page(stage)
             tables = re.findall(r'<table class="exam-stats">(.*?)</table>', html, re.S)
             self.assertEqual(len(tables), 10 if stage == 1 else 18)
             for tab in tables:
-                subject, = [k for k, title in subjects.items() if tab.startswith("<caption>" + title)]
+                (subject,) = [
+                    k
+                    for k, title in subjects.items()
+                    if tab.startswith("<caption>" + title)
+                ]
                 header = tab.split("</thead>")[0]
                 links = re.findall(r'href="([^"]+)"[^>]*>([0-9]+)회</a>', header)
                 first = int(re.search(r"\((\d+)–37회\)", header)[1])
-                expected = [(f"https://github.com/kapanet-dev/kapa_exam/tree/main/{directory}/{subject}/{n}",
-                             str(n)) for n in range(first, 38)]
+                expected = [
+                    (
+                        f"https://github.com/kapanet-dev/kapa_exam/tree/main/{directory}/{subject}/{n}",
+                        str(n),
+                    )
+                    for n in range(first, 38)
+                ]
                 self.assertEqual(links, expected)
 
     def test_first(self):
@@ -112,22 +168,39 @@ class CurrentStats(unittest.TestCase):
         self.assertIn("부동산학원론 주제별 문항 수 (27–37회)", html)
         self.assertIn("재무보고 개념체계", html)
         self.assertIn("/법령/공간정보의구축및관리등에관한법률", html)
-        self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
+        self.assertEqual(
+            html.count("구법"), html.count('<details class="exam-crosswalk"')
+        )
         self.assertNotIn("REPORT.txt", html)
 
     def test_admin_guide(self):
         self.assertNotIn('<details class="exam-guide">', page(1))
         html = page(2)
         self.assertEqual(html.count('<details class="exam-guide">'), 1)
-        note = html.split('<details class="exam-guide">')[1].split('</details>')[0]
-        for term in ("평등", "신뢰보호", "권한남용금지", "법규명령", "행정규칙", "대집행",
-                     "비권력적", "계획재량", "계획보장청구권", "하자 치유", "/법령/행정기본법"):
+        note = html.split('<details class="exam-guide">')[1].split("</details>")[0]
+        for term in (
+            "평등",
+            "신뢰보호",
+            "권한남용금지",
+            "법규명령",
+            "행정규칙",
+            "대집행",
+            "비권력적",
+            "계획재량",
+            "계획보장청구권",
+            "하자 치유",
+            "/법령/행정기본법",
+        ):
             self.assertIn(term, note)
         self.assertNotIn("exam-stats", note)
 
     def test_buyback_compensation(self):
-        rows = [r for r in load()["second_items.csv"]
-                if r["subject"] == "appraisal_practice" and r["minor"] == "환매권 상실 손해평가"]
+        rows = [
+            r
+            for r in load()["second_items.csv"]
+            if r["subject"] == "appraisal_practice"
+            and r["minor"] == "환매권 상실 손해평가"
+        ]
         expected = {}
         for question, points in [("25/02", [5, 5, 15, 5]), ("36/03", [10, 10])]:
             root = "appraisal_practice/" + question
@@ -156,26 +229,43 @@ class CurrentStats(unittest.TestCase):
             return html
 
         for stage, count in [(1, 10), (2, 18)]:
-            with patch("tools.topic_stats.table", side_effect=checked_table) as render_table:
+            with patch(
+                "tools.topic_stats.table", side_effect=checked_table
+            ) as render_table:
                 page(stage)
                 self.assertEqual(render_table.call_count, count)
 
     def test_zero_cells_and_rowspan(self):
         groups = {("A", "empty"): {25: 0}, ("A", "mixed"): {25: 0, 26: 10}}
-        html = table("표", [25, 26, 27], groups, {25: 0, 26: 10}, True, subject="appraisal_practice")
+        html = table(
+            "표",
+            [25, 26, 27],
+            groups,
+            {25: 0, 26: 10},
+            True,
+            subject="appraisal_practice",
+        )
         self.assertNotIn(">empty<", html)
         self.assertIn('rowspan="1" class="exam-area">A', html)
-        self.assertIn('>mixed</th><td>10</td><td style="--share:0.000000%">0</td>', html)
+        self.assertIn(
+            '>mixed</th><td>10</td><td style="--share:0.000000%">0</td>', html
+        )
         self.assertEqual(html.count("<td>—</td>"), 2)
 
     def test_second(self):
         html = page(2)
-        self.assertNotIn("rowspan", html.split("### 세부")[0].split('<details class="exam-guide"')[0])
+        self.assertNotIn(
+            "rowspan", html.split("### 세부")[0].split('<details class="exam-guide"')[0]
+        )
         self.assertEqual(html.count("<caption>"), 18)
         self.assertIn("감정평가실무 소문항 수 (25–37회)", html)
         self.assertIn("보상법규 소문항 수 (19–37회)", html)
         self.assertEqual(html.count("배점(점) (25–37회)"), 12)
-        for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
+        for law in [
+            "행정소송법",
+            "행정심판법",
+            "공익사업을위한토지등의취득및보상에관한법률",
+        ]:
             self.assertIn("/법령/" + law, html)
         for area, total in [("보상평가", 360), ("목적별", 325), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
@@ -189,9 +279,17 @@ class CurrentStats(unittest.TestCase):
         for term in ("기계기구", "영업권", "행정계획", "행정입법"):
             self.assertRegex(html, f">{term}(?:</th>|<span class=)")
         self.assertNotIn(">미확정</th>", html)
-        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}), subject="appraisal_practice")
+        sample = table(
+            "결측",
+            [25, 26],
+            {("기초",): Counter({25: 1})},
+            Counter({25: 1, 26: 0}),
+            subject="appraisal_practice",
+        )
         self.assertEqual(sample.count("<td>—</td>"), 1)
-        self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
+        self.assertEqual(
+            html.count("구법"), html.count('<details class="exam-crosswalk"')
+        )
 
     def test_category_totals_and_public_scope(self):
         data = load()
@@ -199,15 +297,26 @@ class CurrentStats(unittest.TestCase):
         for file in ["first.csv", "law.csv", "valuation.csv"]:
             for row in data[file]:
                 category = row.get("major_id") or row.get("law") or row["major"]
-                for metric in ["questions", "subquestions", "known_points", "unallocated_points"]:
+                for metric in [
+                    "questions",
+                    "subquestions",
+                    "known_points",
+                    "unallocated_points",
+                ]:
                     if row.get(metric):
                         if int(row["round"]) < 25:
-                            self.assertIn(metric, ["questions", "subquestions"] if file == "law.csv" else ["questions"])
+                            self.assertIn(
+                                metric,
+                                ["questions", "subquestions"]
+                                if file == "law.csv"
+                                else ["questions"],
+                            )
                         actual[row["subject"], category, metric] += int(row[metric])
-        expected = {(r["subject"], r["category"], r["metric"]): int(r["total"])
-                    for r in data["categories.csv"]}
+        expected = {
+            (r["subject"], r["category"], r["metric"]): int(r["total"])
+            for r in data["categories.csv"]
+        }
         self.assertEqual(dict(actual), expected)
-
 
     def test_group_allocation_across_rounds(self):
         subject = "appraisal_theory"
@@ -221,19 +330,38 @@ class CurrentStats(unittest.TestCase):
             items.append(dict(key, id=base + "#q1", points="90", major="A", minor="a"))
             children = [base + "#q2.1", base + "#q2.2"]
             items.append(dict(key, id=children[0], points="", major="A", minor="a"))
-            items.append(dict(key, id=children[1], points="", major="B" if mode == "unallocated" else "A",
-                              minor="a" if mode == "topic" else "b"))
-            groups.append(dict(subject=subject, round=str(r), group_id=base + "#q2",
-                               child_ids="|".join(children), points="10", source_line="12",
-                               source=f"second/{base}.tex", allocation=mode,
-                               major="" if mode == "unallocated" else "A", minor="a" if mode == "topic" else ""))
+            items.append(
+                dict(
+                    key,
+                    id=children[1],
+                    points="",
+                    major="B" if mode == "unallocated" else "A",
+                    minor="a" if mode == "topic" else "b",
+                )
+            )
+            groups.append(
+                dict(
+                    subject=subject,
+                    round=str(r),
+                    group_id=base + "#q2",
+                    child_ids="|".join(children),
+                    points="10",
+                    source_line="12",
+                    source=f"second/{base}.tex",
+                    allocation=mode,
+                    major="" if mode == "unallocated" else "A",
+                    minor="a" if mode == "topic" else "",
+                )
+            )
         data = {"second_items.csv": items, "group_points.csv": groups}
         counts = Counter()
         shared, notes, areas = group_scores(data, subject, totals, counts)
         self.assertEqual(len(shared), 26)
         for r in range(25, 38):
             self.assertEqual(len(notes[r]), 1)
-            self.assertEqual(counts[("A", "a"), r, "known_points"], 10 if r % 3 == 0 else 0)
+            self.assertEqual(
+                counts[("A", "a"), r, "known_points"], 10 if r % 3 == 0 else 0
+            )
             self.assertEqual(areas[r], 10 if r % 3 == 1 else 0)
         groups.append(groups[0])
         with self.assertRaisesRegex(ValueError, "공동배점 문항"):
@@ -241,18 +369,39 @@ class CurrentStats(unittest.TestCase):
 
     def test_shared_practice_points(self):
         data = load()
-        def practice33(name):
-            return [r for r in data[name + ".csv"]
-                    if r["subject"] == "appraisal_practice" and r["round"] == "33"]
 
-        pair = [r for r in practice33("second_items") if r["id"].startswith("appraisal_practice/33/02#q3.")]
+        def practice33(name):
+            return [
+                r
+                for r in data[name + ".csv"]
+                if r["subject"] == "appraisal_practice" and r["round"] == "33"
+            ]
+
+        pair = [
+            r
+            for r in practice33("second_items")
+            if r["id"].startswith("appraisal_practice/33/02#q3.")
+        ]
         self.assertEqual(len(pair), 2)
         self.assertTrue(all(not r["points"] for r in pair))
-        self.assertEqual(sum(int(r["points"] or 0) for r in data["second_items.csv"]), 3890)
-        self.assertEqual(sum(int(r["known_points"] or 0) for r in data["second_topics.csv"]), 3900)
+        self.assertEqual(
+            sum(int(r["points"] or 0) for r in data["second_items.csv"]), 3890
+        )
+        self.assertEqual(
+            sum(int(r["known_points"] or 0) for r in data["second_topics.csv"]), 3900
+        )
         self.assertEqual(sum(int(r["points"]) for r in data["group_points.csv"]), 10)
-        self.assertEqual(next(r["known_points"] for r in practice33("valuation") if r["major"] == "기초"), "34")
-        topic = next(r for r in practice33("second_topics") if r["minor"] == pair[0]["minor"])
+        self.assertEqual(
+            next(
+                r["known_points"]
+                for r in practice33("valuation")
+                if r["major"] == "기초"
+            ),
+            "34",
+        )
+        topic = next(
+            r for r in practice33("second_topics") if r["minor"] == pair[0]["minor"]
+        )
         self.assertEqual(topic["known_points"], "20")
         with patch("tools.topic_stats.load", return_value=data):
             html = page(2)
@@ -290,19 +439,37 @@ class CurrentStats(unittest.TestCase):
         items = data["second_items.csv"] = []
         for subject in SECOND:
             for r in range(19, 38):
-                values = {v["metric"]: v["total"] for v in data["totals.csv"]
-                          if v["subject"] == subject and int(v["round"]) == r}
+                values = {
+                    v["metric"]: v["total"]
+                    for v in data["totals.csv"]
+                    if v["subject"] == subject and int(v["round"]) == r
+                }
                 key = dict(subject=subject, round=str(r), major="영역", minor="주제")
-                topics.append(dict(key, questions=values["questions"],
-                                   subquestions=values["subquestions"] if r >= 25 else "",
-                                   known_points=values.get("known_points", "")))
+                topics.append(
+                    dict(
+                        key,
+                        questions=values["questions"],
+                        subquestions=values["subquestions"] if r >= 25 else "",
+                        known_points=values.get("known_points", ""),
+                    )
+                )
                 if r < 25:
                     continue
                 for i in range(1, int(values["questions"]) + 1):
-                    items.append(dict(key, unit="questions", id=f"{subject}/{r}/{i:02}", points=""))
+                    items.append(
+                        dict(
+                            key, unit="questions", id=f"{subject}/{r}/{i:02}", points=""
+                        )
+                    )
                 for i in range(1, int(values["subquestions"]) + 1):
-                    items.append(dict(key, unit="subquestions", id=f"{subject}/{r}/01#q{i}",
-                                      points=values["known_points"] if i == 1 else ""))
+                    items.append(
+                        dict(
+                            key,
+                            unit="subquestions",
+                            id=f"{subject}/{r}/01#q{i}",
+                            points=values["known_points"] if i == 1 else "",
+                        )
+                    )
         topics[0]["questions"] = str(int(topics[0]["questions"]) - 1)
         topics.append(dict(topics[0], minor="기타", questions="1"))
         items[0]["detail"] = "세부 <확인>"
@@ -313,7 +480,9 @@ class CurrentStats(unittest.TestCase):
             self.assertEqual(page(1), first)
             html = page(2)
             self.assertEqual(html.count('class="exam-issue"'), 1)
-            self.assertIn('주제<div class="exam-issue">세부 쟁점 · 세부 &lt;확인&gt;</div>', html)
+            self.assertIn(
+                '주제<div class="exam-issue">세부 쟁점 · 세부 &lt;확인&gt;</div>', html
+            )
             self.assertEqual(html.count("<caption>"), 18)
             self.assertEqual(html.count('class="exam-items"'), 39)
             self.assertIn('rowspan="2" class="exam-area">영역', html)

@@ -29,12 +29,30 @@ def build(work):
         uri = f"topic-stats/{stage}.md"
         page = SimpleNamespace(file=SimpleNamespace(src_uri=uri))
         source = work / "docs" / uri
-        source.write_text(on_page_markdown(source.read_text(encoding="utf8"), page), encoding="utf8")
-    (work / "mkdocs.yml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf8")
-    subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict", "-d", str(work / "baseline")],
-                   cwd=ROOT, check=True)
-    subprocess.run([sys.executable, "-m", "zensical", "build", "--clean", "--strict"],
-                   cwd=work, check=True)
+        source.write_text(
+            on_page_markdown(source.read_text(encoding="utf8"), page), encoding="utf8"
+        )
+    (work / "mkdocs.yml").write_text(
+        yaml.safe_dump(config, allow_unicode=True), encoding="utf8"
+    )
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "mkdocs",
+            "build",
+            "--strict",
+            "-d",
+            str(work / "baseline"),
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+    subprocess.run(
+        [sys.executable, "-m", "zensical", "build", "--clean", "--strict"],
+        cwd=work,
+        check=True,
+    )
     return config["site_url"]
 
 
@@ -44,7 +62,9 @@ def snapshot(root, origin, candidate):
         route = path.relative_to(root).as_posix()
         if path.name == "index.html":
             route = route.removesuffix("index.html")
-        pages[urljoin(origin, route)] = BeautifulSoup(path.read_text(encoding="utf8"), "html.parser")
+        pages[urljoin(origin, route)] = BeautifulSoup(
+            path.read_text(encoding="utf8"), "html.parser"
+        )
 
     def resolve(base, value):
         url = urlsplit(urljoin(base, value))
@@ -67,21 +87,41 @@ def snapshot(root, origin, candidate):
             resolve(route, tag.get("href", tag.get("src")))
         article = html.select_one("article")
         links = sorted(resolve(route, a["href"]) for a in article.select("a[href]"))
-        tables = [[[cell.get_text(" ", strip=True) for cell in row.select("th, td")]
-                   for row in table.select("tr")] for table in article.select("table")]
+        tables = [
+            [
+                [cell.get_text(" ", strip=True) for cell in row.select("th, td")]
+                for row in table.select("tr")
+            ]
+            for table in article.select("table")
+        ]
         content[route] = (links, tables)
 
-    filename, key = ("search.json", "items") if candidate else ("search/search_index.json", "docs")
+    filename, key = (
+        ("search.json", "items") if candidate else ("search/search_index.json", "docs")
+    )
     entries = json.loads((root / filename).read_text(encoding="utf8"))[key]
     search = []
     for item in entries:
         location = resolve(origin, item["location"])
         title = item["title"]
-        if not candidate and title == "Index" and location == urljoin(origin, "updates/sets/1/"):
+        if (
+            not candidate
+            and title == "Index"
+            and location == urljoin(origin, "updates/sets/1/")
+        ):
             title = pages[location].select_one("article h1").get_text(strip=True)
         search.append((location, title, item["text"]))
-    print(root.name, len(content), "pages,", sum(len(v[0]) for v in content.values() if v),
-          "links,", sum(len(v[1]) for v in content.values() if v), "tables,", len(search), "search entries")
+    print(
+        root.name,
+        len(content),
+        "pages,",
+        sum(len(v[0]) for v in content.values() if v),
+        "links,",
+        sum(len(v[1]) for v in content.values() if v),
+        "tables,",
+        len(search),
+        "search entries",
+    )
     return content, sorted(search)
 
 
@@ -104,5 +144,7 @@ def compare(output=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, help="New directory for the validated Zensical site")
+    parser.add_argument(
+        "--output", type=Path, help="New directory for the validated Zensical site"
+    )
     compare(parser.parse_args().output)
