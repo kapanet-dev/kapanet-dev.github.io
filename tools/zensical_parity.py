@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import shutil
 import subprocess
@@ -19,7 +21,7 @@ from tools.topic_stats import on_page_markdown
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(work):
+def build(work, *, baseline=True):
     for name in ("docs", "overrides"):
         shutil.copytree(ROOT / name, work / name)
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf8"))
@@ -35,19 +37,20 @@ def build(work):
     (work / "mkdocs.yml").write_text(
         yaml.safe_dump(config, allow_unicode=True), encoding="utf8"
     )
-    subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "mkdocs",
-            "build",
-            "--strict",
-            "-d",
-            str(work / "baseline"),
-        ],
-        cwd=ROOT,
-        check=True,
-    )
+    if baseline:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "mkdocs",
+                "build",
+                "--strict",
+                "-d",
+                str(work / "baseline"),
+            ],
+            cwd=ROOT,
+            check=True,
+        )
     subprocess.run(
         [sys.executable, "-m", "zensical", "build", "--clean", "--strict"],
         cwd=work,
@@ -182,6 +185,22 @@ def snapshot(root, origin, candidate):
     return content, sorted(search)
 
 
+def preview():
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        origin = build(work, baseline=False)
+        site = work / "site"
+        snapshot(site, origin, True)
+        check_stats_site.PublishedStats().check_site(site, True)
+        handler = partial(SimpleHTTPRequestHandler, directory=str(site))
+        with ThreadingHTTPServer(("127.0.0.1", 8000), handler) as server:
+            print("http://127.0.0.1:8000/", flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+
+
 def compare(output=None):
     checks = unittest.TestCase()
     with tempfile.TemporaryDirectory() as directory:
@@ -201,7 +220,15 @@ def compare(output=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--preview", action="store_true", help="Build and serve Zensical only"
+    )
+    mode.add_argument(
         "--output", type=Path, help="New directory for the validated Zensical site"
     )
-    compare(parser.parse_args().output)
+    args = parser.parse_args()
+    if args.preview:
+        preview()
+    else:
+        compare(args.output)
