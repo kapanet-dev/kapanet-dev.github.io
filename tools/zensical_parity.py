@@ -56,6 +56,32 @@ def build(work):
     return config["site_url"]
 
 
+def check_hubs(html, origin):
+    checks = unittest.TestCase()
+    labels = ["시험 안내", "시장 데이터", "법령·실무기준", "스킬"]
+    routes = [
+        urljoin(origin, path + "/")
+        for path in ("exams", "market-data", "standards", "skills")
+    ]
+    for selector in (
+        ".md-tabs__list > li > a",
+        ".md-nav--primary > ul > li > a",
+        ".kapa-hubs a",
+    ):
+        links = html.select(selector)
+        if selector != ".kapa-hubs a":
+            checks.assertNotIn(
+                "시험 주제 통계", [a.get_text(strip=True) for a in links]
+            )
+            links = links[1:5]
+        checks.assertEqual([next(a.stripped_strings) for a in links], labels)
+        checks.assertEqual([urljoin(origin, a["href"]) for a in links], routes)
+    checks.assertIsNotNone(html.select_one("article #resources"))
+    targets = {a["href"] for a in html.select("article a[href]")}
+    checks.assertEqual(sum(link.endswith("/wiki") for link in targets), 9)
+    checks.assertIn(urljoin(origin, "kapa_skills/docs/PRACTITIONER/"), targets)
+
+
 def snapshot(root, origin, candidate):
     pages = {}
     for path in root.rglob("*.html"):
@@ -65,6 +91,17 @@ def snapshot(root, origin, candidate):
         pages[urljoin(origin, route)] = BeautifulSoup(
             path.read_text(encoding="utf8"), "html.parser"
         )
+
+    if candidate:
+        check_hubs(pages[origin], origin)
+        exams = urljoin(origin, "exams/")
+        destinations = {
+            urljoin(exams, a["href"]) for a in pages[exams].select("article a[href]")
+        }
+        for stage in (1, 2):
+            path = urljoin(origin, f"topic-stats/{stage}/")
+            if path not in pages or path not in destinations:
+                raise ValueError(path)
 
     def resolve(base, value):
         url = urlsplit(urljoin(base, value))

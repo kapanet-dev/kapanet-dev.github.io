@@ -8,6 +8,7 @@ strict: true
 theme:
   name: material
   language: ko
+  features: [navigation.tabs]
   custom_dir: overrides
   font: false
   logo: assets/kapanet-mark.svg
@@ -34,12 +35,14 @@ markdown_extensions:
   - attr_list
 nav:
   - 시작하기: index.md
+  - 시험 안내: exams.md
+  - 시장 데이터: market-data.md
+  - 법령·실무기준: standards.md
+  - 스킬: skills.md
   - 자료와 이용 안내: resources.md
-  - 시장 데이터 탐색: market-data.md
   - 업데이트 공지: updates/index.md
-  - 시험 주제 통계:
-      - 1차: topic-stats/1.md
-      - 2차: topic-stats/2.md
+not_in_nav: |
+  topic-stats/*.md
 plugins:
   - search:
       lang: ko
