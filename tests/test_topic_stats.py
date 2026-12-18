@@ -27,22 +27,19 @@ class CurrentStats(unittest.TestCase):
         self.assertIn('<tr><th scope="row">b</th><td>2</td>', blocks[0])
 
     def test_crosswalk(self):
-        for stage, subject, count, example in [
-            (1, "감정평가관계법규", 2, "22회 19번"),
-            (2, "감정평가 및 보상법규", 3, "27회 2번 첫 물음"),
+        for stage, last_caption, example in [
+            (1, "감정평가관계법규 주제별 문항 수", "구 지적법·측량수로지적법 계열"),
+            (2, "감정평가 및 보상법규 배점(점)", "27회 2번 첫 물음"),
         ]:
-            blocks = page(stage).split("<caption>")[1:]
-            self.assertEqual(sum(b.startswith(subject) for b in blocks), count)
-            for block in blocks:
-                tail = block.split("</table></div>")[1].strip()
-                if block.startswith(subject):
-                    self.assertTrue(tail.startswith('<details class="exam-crosswalk" data-search-exclude>'
-                                                    '<summary>구법과 현행법 대응 보기</summary>'))
-                    self.assertIn(example, tail)
-                    self.assertIn("/법령/", tail)
-                    self.assertIn("</details>", tail)
-                else:
-                    self.assertNotIn("exam-crosswalk", tail)
+            html = page(stage)
+            self.assertEqual(html.count('class="exam-crosswalk"'), 1)
+            block = html.split("<caption>" + last_caption, 1)[1]
+            tail = block.split("</table></div>", 1)[1].strip()
+            self.assertTrue(tail.startswith('<details class="exam-crosswalk" data-search-exclude>'
+                                            '<summary>구법과 현행법 대응 보기</summary>'))
+            note = tail.split("</details>", 1)[0]
+            self.assertIn(example, note)
+            self.assertIn("/법령/", note)
 
     def test_first(self):
         html = page(1)

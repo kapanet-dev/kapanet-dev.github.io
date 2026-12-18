@@ -134,7 +134,7 @@ def render(data, subject, metric, title, topics=False):
     rounds = sorted(totals)
     if any(sum(row[r] for row in groups.values()) != totals[r] for r in rounds):
         raise ValueError(title)
-    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics) + crosswalk(subject)
+    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics)
 
 
 def on_page_markdown(markdown, page, **kwargs):
@@ -164,4 +164,5 @@ def on_page_markdown(markdown, page, **kwargs):
             for metric, title in [("questions", "대문항 수"), ("subquestions", "소문항 수"),
                                   ("known_points", "배점(점)")]:
                 result.append(render(data, subject, metric, name + " " + title))
+        result.append(crosswalk(subject))
     return "".join(result)
