@@ -22,8 +22,8 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-GENERATOR = "85746e82fff77db19054efcf85625ed7e3cfb96d"
-PIN = "9920f61eed7a9221e2132fc1e9e6f9279446038a0d680e8f45c9fc90ed160245"
+GENERATOR = "2ea4481c7ffdc88ed2c328d83361b101a33a5f99"
+PIN = "9fc0969e48c6c43e3ed0a06821a9bd71882b33e27388c5ba05f1a9c2064c5228"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -111,6 +111,8 @@ def read_manifest():
 def load(manifest=None):
     if manifest is None:
         manifest = read_manifest()
+    if manifest["schema"] not in (3, 4) or ("group_points.csv" in manifest["sha256"]) != (manifest["schema"] == 4):
+        raise ValueError("공동배점 명세 불일치")
     return {name: list(csv.DictReader(verified(name, digest).splitlines()[1:]))
             for name, digest in manifest["sha256"].items()}
 
@@ -233,6 +235,66 @@ def render(data, subject, metric, title, topics=False):
                                     subject=subject, paths=paths)
 
 
+def group_scores(data, subject, totals, counts):
+    shared, notes, area_only = {}, defaultdict(list), Counter()
+    if "group_points.csv" not in data:  # Schema 3 predates printed group evidence.
+        return shared, notes, area_only
+    leaves = {row["id"]: row for row in data["second_items.csv"]
+              if row["subject"] == subject and row["unit"] == "subquestions"}
+    missing = {key for key, row in leaves.items() if not row["points"]}
+    groups = set()
+    pending, credited = Counter(), Counter()
+    for row in data["group_points.csv"]:
+        if row["subject"] not in SECOND:
+            raise ValueError("공동배점 과목")
+        if row["subject"] != subject:
+            continue
+        gid = row["group_id"]
+        base, _, part = gid.partition("#")
+        r, score, line = int(row["round"]), int(row["points"]), int(row["source_line"])
+        children = row["child_ids"].split("|")
+        if (gid in groups or not 25 <= r <= 37 or score <= 0 or line <= 0
+                or not re.fullmatch(r"q\d+(?:\.\d+)*", part)
+                or not re.fullmatch(f"{subject}/{r}/[0-9]+", base)
+                or row["source"] != f"second/{base}.tex"
+                or len(children) < 2 or len(set(children)) != len(children)
+                or any(c not in missing or not c.startswith(gid + ".") for c in children)
+                or set(children) != {c for c in leaves if c.startswith(gid + ".")}):
+            raise ValueError(("공동배점 문항 또는 개별 배점 중복", gid))
+        groups.add(gid)
+        missing.difference_update(children)
+        keys = {(leaves[c]["major"], leaves[c]["minor"]) for c in children}
+        majors = {key[0] for key in keys}
+        major = next(iter(majors)) if len(majors) == 1 else ""
+        minor = next(iter(keys))[1] if len(keys) == 1 else ""
+        mode = "topic" if minor else "area" if major else "unallocated"
+        if (mode, major, minor) != (row["allocation"], row["major"], row["minor"]):
+            raise ValueError(("공동배점 문항 주제 불일치", gid))
+        if mode == "unallocated":
+            pending[r] += score
+        else:
+            credited[r] += score
+            if mode == "area":
+                area_only[r] += score
+        if mode == "topic":
+            counts[(major, minor), r, "known_points"] += score
+        for child in children:
+            shared[child] = gid
+        label = {"topic": "공통 주제", "area": "공통 영역에만", "unallocated": "미배분"}[mode]
+        url = f"https://github.com/kapanet-dev/kapa_exam/blob/{GENERATOR}/{row['source']}#L{line}"
+        notes[r].append(f'<p><a href="{url}">{int(base.split("/")[-1])}번 물음 {part[1:]}</a>'
+                        f' 공동배점 {score}점 · {label}</p>')
+    if missing:
+        raise ValueError(("공동배점 누락", sorted(missing)))
+    for row in leaves.values():
+        credited[int(row["round"])] += int(row["points"] or 0)
+    for r in range(25, 38):
+        if (credited[r] + pending[r] != 100 or credited[r] != totals["known_points", r]
+                or pending[r] != totals.get(("unallocated_points", r), 0)):
+            raise ValueError(("공동배점 회차 합계", subject, r))
+    return shared, notes, area_only
+
+
 def second_details(data, subject, name):
     metrics = {"questions": "대문항 수", "subquestions": "소문항 수", "known_points": "확인 배점(점)"}
     totals = {(r["metric"], int(r["round"])): int(r["total"])
@@ -249,6 +311,7 @@ def second_details(data, subject, name):
 
     items = defaultdict(list)
     counts = Counter()
+    shared, notes, area_only = group_scores(data, subject, totals, counts)
     seen = set()
     for row in data["second_items.csv"]:
         if row["subject"] != subject:
@@ -269,6 +332,9 @@ def second_details(data, subject, name):
         if part:
             counts[key, r, "known_points"] += int(row["points"] or 0)
             points = f' · {int(row["points"])}점' if row["points"] else " · 배점 미확인"
+            if row["id"] in shared:
+                group_id = shared[row["id"]]
+                points = f" · 공동배점 {escape(group_id.split('#')[1])}"
         kind = "물음 " + escape(part.removeprefix("q")) if part else "대문항"
         url = f"https://github.com/kapanet-dev/kapa_exam/blob/main/second/{base}.tex"
         detail = row.get("detail", "").strip()
@@ -294,16 +360,20 @@ def second_details(data, subject, name):
                     raise ValueError((subject, key, r, metric, "문항 불일치"))
             groups[key] = values
         expected = {r: totals[metric, r] for r in rounds}
+        if metric == "known_points":
+            for r in rounds:
+                expected[r] -= area_only[r]
         for r in rounds:
             if sum(row[r] for row in groups.values()) != expected[r]:
                 raise ValueError((subject, r, metric, "합계 불일치"))
         out.append(table(f"{name} 세부 주제별 {title} ({rounds.start}–37회)",
                          rounds, groups, expected, topics=True, subject=subject, paths=paths))
 
-    out.append("### 문항별 분류 보기\n\n원문 링크는 해당 대문항 파일을 엽니다. 소문항에만 확인된 배점을 표시합니다.\n\n")
+    out.append("### 문항별 분류 보기\n\n원문 링크는 해당 대문항 파일을 엽니다. 개별 배점과 공동배점을 구분합니다.\n\n")
     for r in range(25, 38):
         extra = totals.get(("unallocated_points", r), 0)
         note = f"<p>미배분 {extra}점은 세부 주제별 확인 배점에서 제외했습니다.</p>" if extra else ""
+        note += "".join(notes[r])
         out.append(f'<details class="exam-items"><summary>{name} {r}회</summary>{note}<ul>')
         out.extend(line for _, _, line in sorted(items[r], key=lambda item: item[:2]))
         out.append("</ul></details>\n\n")
@@ -329,7 +399,7 @@ def on_page_markdown(markdown, page, **kwargs):
         result.append("부동산학원론은 27–37회, 나머지는 19–37회입니다. 영역과 주제는 같은 문항을 두 수준으로 보여줍니다.\n\n")
     else:
         result.append("19–24회는 집계만 제공합니다. 대문항과 법규 소문항은 19회부터, 실무·이론 소문항과 전 과목 배점은 25회부터입니다. "
-                      "대분류 배점에는 실무 33회 미배분 10점이 포함됩니다. 세부 주제별 소문항과 확인 배점은 법규도 25회부터이며 미배분 점수는 제외합니다.\n\n")
+                      "대분류 배점에는 미배분 점수도 포함합니다. 세부 주제별 소문항과 확인 배점은 법규도 25회부터이며 해당 주제에 귀속된 점수만 표시합니다.\n\n")
     result.append(f"[생성기 {GENERATOR[:7]}](https://github.com/kapanet-dev/kapa_exam/commit/{GENERATOR}) "
                   f"· [입력 커밋 {source[:7]}](https://github.com/kapanet-dev/kapa_exam/commit/{source}) · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
     for subject, name in (FIRST if first else SECOND).items():

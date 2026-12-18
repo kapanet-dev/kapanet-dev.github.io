@@ -196,7 +196,7 @@ appraisal_theory,26,appraisal_theory/26/01#q3,subquestions,목적별,담보·보
 appraisal_theory,26,appraisal_theory/26/01#q4,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,10,현황기준 원칙과 조건부평가
 appraisal_theory,26,appraisal_theory/26/02,questions,목적별,담보·보상·경매·정비·재무보고의 평가목적,,평가목적별 평가방법과 가액 차이
 appraisal_theory,26,appraisal_theory/26/02#q1,subquestions,목적별,담보·보상·경매·정비·재무보고의 평가목적,20,보상·경매·담보평가의 비교
-appraisal_theory,26,appraisal_theory/26/02#q2,subquestions,목적별,기타 방식(개발법·잔여법 등),10,개발 중인 토지의 공제방식과 가산방식
+appraisal_theory,26,appraisal_theory/26/02#q2,subquestions,감정평가방식,기타 방식(개발법·잔여법 등),10,개발 중인 토지의 공제방식과 가산방식
 appraisal_theory,26,appraisal_theory/26/03,questions,가치이론,부동산 권리와 가치의 배분,,토지사용권 평가
 appraisal_theory,26,appraisal_theory/26/03#q1,subquestions,가치이론,부동산 권리와 가치의 배분,20,장기 토지사용권의 평가 3방식
 appraisal_theory,26,appraisal_theory/26/04,questions,시장·지역·개별분석,시장규제와 부동산시장의 반응,,부동산 조세와 시장반응
@@ -205,7 +205,7 @@ appraisal_theory,27,appraisal_theory/27/01,questions,유형별,기업가치 평�
 appraisal_theory,27,appraisal_theory/27/01#q1,subquestions,유형별,기업가치 평가,10,기업가치의 구성요소
 appraisal_theory,27,appraisal_theory/27/01#q2,subquestions,유형별,기업가치 평가,20,기업가치 평가방법의 비교
 appraisal_theory,27,appraisal_theory/27/01#q3,subquestions,유형별,기업가치 평가,10,기업가치의 시산가액 조정과 배분
-appraisal_theory,27,appraisal_theory/27/02,questions,감정평가방식,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
+appraisal_theory,27,appraisal_theory/27/02,questions,목적별,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
 appraisal_theory,27,appraisal_theory/27/02#q1,subquestions,목적별,재무보고와 공정가치 평가,10,공정가치와 시장가치
 appraisal_theory,27,appraisal_theory/27/02#q2,subquestions,감정평가방식,수익방식과 환원율,15,할인율과 최종환원율의 관계
 appraisal_theory,27,appraisal_theory/27/02#q3,subquestions,감정평가방식,비교방식·공시지가기준법,5,공시지가기준법의 그 밖의 요인 보정
@@ -221,7 +221,7 @@ appraisal_theory,28,appraisal_theory/28/01#q3,subquestions,감정평가방식,�
 appraisal_theory,28,appraisal_theory/28/02,questions,감정평가방식,시산가액 조정·검증,,시산가액 조정
 appraisal_theory,28,appraisal_theory/28/02#q1,subquestions,감정평가방식,시산가액 조정·검증,5,시산가액 조정의 법적 근거
 appraisal_theory,28,appraisal_theory/28/02#q2,subquestions,감정평가방식,시산가액 조정·검증,15,시산가액 조정의 전제와 물건별 주된 방법
-appraisal_theory,28,appraisal_theory/28/02#q3,subquestions,감정평가방식,평가액 결정·보고서·심사,10,감정평가액의 표시방법
+appraisal_theory,28,appraisal_theory/28/02#q3,subquestions,감정평가절차·보고,평가액 결정·보고서·심사,10,감정평가액의 표시방법
 appraisal_theory,28,appraisal_theory/28/03,questions,목적별,정비사업의 종전·종후자산 평가,,정비사업의 종후자산 평가
 appraisal_theory,28,appraisal_theory/28/03#q1,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종후자산의 기준가치
 appraisal_theory,28,appraisal_theory/28/03#q2,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종후자산의 평가방식
@@ -234,9 +234,9 @@ appraisal_theory,29,appraisal_theory/29/01#q3,subquestions,감정평가방식,�
 appraisal_theory,29,appraisal_theory/29/02,questions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,,교통 접근성과 지역분석
 appraisal_theory,29,appraisal_theory/29/02#q1,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,15,역세권의 지역분석
 appraisal_theory,29,appraisal_theory/29/02#q2,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,15,교통 접근성과 용도별 시장반응
-appraisal_theory,29,appraisal_theory/29/03,questions,가치이론,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
-appraisal_theory,29,appraisal_theory/29/03#q1,subquestions,가치이론,재무보고와 공정가치 평가,5,감정평가와 회계감정의 구분
-appraisal_theory,29,appraisal_theory/29/03#q2,subquestions,가치이론,재무보고와 공정가치 평가,15,공정가치·시장가치·장부가치의 비교
+appraisal_theory,29,appraisal_theory/29/03,questions,목적별,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
+appraisal_theory,29,appraisal_theory/29/03#q1,subquestions,목적별,재무보고와 공정가치 평가,5,감정평가와 회계감정의 구분
+appraisal_theory,29,appraisal_theory/29/03#q2,subquestions,목적별,재무보고와 공정가치 평가,15,공정가치·시장가치·장부가치의 비교
 appraisal_theory,29,appraisal_theory/29/04,questions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,,감정평가의 공정성과 독립성
 appraisal_theory,29,appraisal_theory/29/04#q1,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,10,공정성과 독립성의 이론적 근거
 appraisal_theory,30,appraisal_theory/30/01,questions,유형별,택지 평가와 개발법,,택지 평가와 개발법
@@ -254,9 +254,9 @@ appraisal_theory,30,appraisal_theory/30/04#q1,subquestions,목적별,가격공�
 appraisal_theory,31,appraisal_theory/31/01,questions,감정평가의 기초·기능,평가의 의의·기능과 제도,,감정평가의 의의와 필요성
 appraisal_theory,31,appraisal_theory/31/01#q1,subquestions,감정평가의 기초·기능,평가의 의의·기능과 제도,20,기준가치 확정과 복수 감정평가
 appraisal_theory,31,appraisal_theory/31/01#q2,subquestions,감정평가의 기초·기능,평가의 의의·기능과 제도,20,거래가격의 한계와 감정평가의 필요성
-appraisal_theory,31,appraisal_theory/31/02,questions,목적별,비교방식·공시지가기준법,,토지의 공시지가기준법
+appraisal_theory,31,appraisal_theory/31/02,questions,감정평가방식,비교방식·공시지가기준법,,토지의 공시지가기준법
 appraisal_theory,31,appraisal_theory/31/02#q1,subquestions,목적별,가격공시제도·표준지 평가기준,15,표준지공시지가와 개별공시지가
-appraisal_theory,31,appraisal_theory/31/02#q2,subquestions,목적별,비교방식·공시지가기준법,15,공시지가기준법과 거래사례비교법
+appraisal_theory,31,appraisal_theory/31/02#q2,subquestions,감정평가방식,비교방식·공시지가기준법,15,공시지가기준법과 거래사례비교법
 appraisal_theory,31,appraisal_theory/31/03,questions,목적별,정비사업의 종전·종후자산 평가,,정비사업의 종전자산 평가와 현금청산
 appraisal_theory,31,appraisal_theory/31/03#q1,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종전자산 평가와 현금청산의 기준시점·가액 성격
 appraisal_theory,31,appraisal_theory/31/03#q2,subquestions,목적별,정비사업의 종전·종후자산 평가,10,정비사업의 개발이익 반영
@@ -266,7 +266,7 @@ appraisal_theory,32,appraisal_theory/32/01,questions,시장·지역·개별분�
 appraisal_theory,32,appraisal_theory/32/01#q1,subquestions,시장·지역·개별분석,부동산금융과 평가시장,20,대출금리와 공간시장·자산시장
 appraisal_theory,32,appraisal_theory/32/01#q2,subquestions,시장·지역·개별분석,시장규제와 부동산시장의 반응,10,양도소득세와 부동산시장
 appraisal_theory,32,appraisal_theory/32/01#q3,subquestions,시장·지역·개별분석,시장분석·수급 및 시장성,10,경기변동과 평가 3방식
-appraisal_theory,32,appraisal_theory/32/02,questions,감정평가의 기초·기능,감정평가 절차와 대상물건 확인,,감정평가 절차와 직업윤리
+appraisal_theory,32,appraisal_theory/32/02,questions,감정평가절차·보고,감정평가 절차와 대상물건 확인,,감정평가 절차와 직업윤리
 appraisal_theory,32,appraisal_theory/32/02#q1,subquestions,감정평가절차·보고,감정평가 절차와 대상물건 확인,10,감정평가의 업무절차
 appraisal_theory,32,appraisal_theory/32/02#q2,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,20,기본윤리와 업무윤리
 appraisal_theory,32,appraisal_theory/32/03,questions,유형별,광평수 토지 평가,,광평수 토지 평가
@@ -292,7 +292,7 @@ appraisal_theory,34,appraisal_theory/34/01#q2,subquestions,감정평가방식,�
 appraisal_theory,34,appraisal_theory/34/01#q3,subquestions,감정평가방식,수익방식과 환원율,10,확률적 할인현금흐름분석법
 appraisal_theory,34,appraisal_theory/34/02,questions,목적별,분양가상한제와 평가사의 역할,,택지비 평가와 감정평가서 심사
 appraisal_theory,34,appraisal_theory/34/02#q1,subquestions,목적별,분양가상한제와 평가사의 역할,15,택지비 평가의 기준가치
-appraisal_theory,34,appraisal_theory/34/02#q2,subquestions,감정평가절차·보고,비교방식·공시지가기준법,15,그 밖의 요인 보정과 지역요인 비교
+appraisal_theory,34,appraisal_theory/34/02#q2,subquestions,감정평가방식,비교방식·공시지가기준법,15,그 밖의 요인 보정과 지역요인 비교
 appraisal_theory,34,appraisal_theory/34/03,questions,목적별,담보·보상·경매·정비·재무보고의 평가목적,,담보평가의 독립성과 심사
 appraisal_theory,34,appraisal_theory/34/03#q1,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,10,감정평가의 공정성과 독립성
 appraisal_theory,34,appraisal_theory/34/03#q2,subquestions,감정평가절차·보고,감정평가심사와 검토,10,담보평가서 심사자의 역할
@@ -328,10 +328,10 @@ appraisal_theory,37,appraisal_theory/37/01#q1,subquestions,시장·지역·개�
 appraisal_theory,37,appraisal_theory/37/01#q2,subquestions,목적별,가격공시제도·표준지 평가기준,20,표준지공시지가의 평가기준
 appraisal_theory,37,appraisal_theory/37/02,questions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,,감정평가액의 평활화와 시차
 appraisal_theory,37,appraisal_theory/37/02#q1,subquestions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,15,평활화의 시장 요인과 평가사 의사결정
-appraisal_theory,37,appraisal_theory/37/02#q2,subquestions,가치이론,시장변동·평가시차와 신뢰성,15,시장가치 반영 시차와 평가의 신뢰성
+appraisal_theory,37,appraisal_theory/37/02#q2,subquestions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,15,시장가치 반영 시차와 평가의 신뢰성
 appraisal_theory,37,appraisal_theory/37/03,questions,가치이론,가치발생·형성요인과 가격원칙,,가치형성요인과 회귀분석
 appraisal_theory,37,appraisal_theory/37/03#q1,subquestions,가치이론,가치발생·형성요인과 가격원칙,10,가치형성요인의 인과관계
-appraisal_theory,37,appraisal_theory/37/03#q2,subquestions,가치이론,대량평가·회귀분석과 자동산정,10,회귀분석의 자료선정과 결과 해석
+appraisal_theory,37,appraisal_theory/37/03#q2,subquestions,응용,대량평가·회귀분석과 자동산정,10,회귀분석의 자료선정과 결과 해석
 appraisal_theory,37,appraisal_theory/37/04,questions,감정평가절차·보고,감정평가 절차와 대상물건 확인,,대상물건의 확인과 물적 불일치
 appraisal_theory,37,appraisal_theory/37/04#q1,subquestions,감정평가절차·보고,감정평가 절차와 대상물건 확인,10,토지·건물의 물적 불일치 처리
 compensation_law,25,compensation_law/25/01,questions,행정구제법(행정소송법),취소소송의 대상적격,,취소소송의 대상적격
