@@ -1,19 +1,23 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# KAPANET-DEV 열린 학습
+# KAPANET-DEV
 
 ## 어디서 시작할까요? { #_1 }
 
-<nav class="kapa-start kapa-hubs" aria-label="홈 빠른 탐색" markdown="1">
+<nav class="kapa-start kapa-audiences" aria-label="대상별 안내" markdown="1">
 
-- [시험 안내<br><em>기출문제와 출제 통계</em>](exams.md)
-- [시장 데이터<br><em>실거래 자료와 지표</em>](market-data.md)
-- [법령·실무기준<br><em>조문과 평가 절차</em>](standards.md)
-- [스킬<br><em>업무별 지침과 도구</em>](skills.md)
+- [수험생 안내<br><em>기출문제와 출제 통계</em>](exams.md)
+- [실무자 안내<br><em>평가 절차와 시장 자료</em>](practitioners.md)
 
 </nav>
 
-- **수험생**은 [시험 안내](exams.md)에서 기출문제와 출제 빈도를 확인하세요.
-- **실무자**는 [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 평가 절차를 찾고 [시장 자료](market-data.md)를 대조하세요.
+<nav class="kapa-start kapa-hubs" aria-label="홈 빠른 탐색" markdown="1">
+
+- [시장 데이터](market-data.md)
+- [법령·실무기준](standards.md)
+- [스킬](skills.md)
+
+</nav>
+
 - **두 분야 모두** 에이전트가 [스킬](skills.md)로 검토 순서를 잡고 [MCP](https://kapanet-dev.github.io/kapa_mcp/)로 기출과 법령 원문을 찾을 수 있습니다.
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
@@ -54,7 +58,7 @@
 
 [기출문제](https://github.com/kapanet-dev/kapa_exam/wiki) · [시험·실무 자료 검색](https://github.com/kapanet-dev/kapa_mcp/wiki) · [법령·실무기준](https://github.com/kapanet-dev/kapa_skills/wiki) · [판례·해석](https://github.com/kapanet-dev/kapa_knowledge/wiki) · [시장 데이터](https://github.com/kapanet-dev/kapa_runtime/wiki)
 
-[학습 허브](https://github.com/kapanet-dev/kapanet-dev.github.io/wiki) · [에이전트 환경 설정](https://github.com/kapanet-dev/agent-kit/wiki) · [공통 운영](https://github.com/kapanet-dev/.github/wiki) · [계정 안내](https://github.com/kapanet-dev/kapanet-dev/wiki)
+[허브 위키](https://github.com/kapanet-dev/kapanet-dev.github.io/wiki) · [에이전트 환경 설정](https://github.com/kapanet-dev/agent-kit/wiki) · [공통 운영](https://github.com/kapanet-dev/.github/wiki) · [계정 안내](https://github.com/kapanet-dev/kapanet-dev/wiki)
 
 ### 저장소와 문서 { #_6 }
 

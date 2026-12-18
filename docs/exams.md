@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# 시험 안내
+# 수험생 안내
 
 ## 1차 객관식
 
