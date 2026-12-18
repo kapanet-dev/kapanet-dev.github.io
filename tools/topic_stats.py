@@ -39,6 +39,38 @@ def label(name):
     return f'<a href="{url}" aria-label="{escape(name)} (현행 {law})">{escape(name)}</a>'
 
 
+def crosswalk(subject):
+    if subject not in ("appraisal_law", "compensation_law"):
+        return ""
+    prices = label("부동산 가격공시에 관한 법률")
+    appraisal = label("감정평가 및 감정평가사에 관한 법률")
+    if subject == "appraisal_law":
+        items = [
+            f"구 부동산 가격공시 및 감정평가에 관한 법률 70문항 중 개별지가 공시기한(19회 17번) 등 39문항은 {prices}, "
+            f"입목의 평가대상 여부(26회 21번) 등 30문항은 {appraisal}에 집계했습니다.",
+            f"나머지 1문항(22회 19번)은 복수 감정결과의 증명력이 쟁점이어서 {label('토지보상법')}의 보상금 증감소송으로 셌습니다.",
+            f"구 지적법·측량수로지적법 계열 32문항(19회 35번 벌칙 등)은 {label('공간정보의 구축 및 관리 등에 관한 법률')}, "
+            f"구 국토계획법상 토지거래허가·선매 등 20문항(25회 13번 선매 등)은 {label('부동산 거래신고 등에 관한 법률')}에 포함했습니다.",
+            f"미관지구와 입지규제최소구역은 {label('국토의 계획 및 이용에 관한 법률')}의 용도지구·구역으로, "
+            f"가로주택정비사업(28회 40번·29회 38번)은 {label('빈집 및 소규모주택 정비에 관한 특례법')}으로 분류했습니다.",
+        ]
+    else:
+        items = [
+            f"구 부동산 가격공시 및 감정평가에 관한 법률을 인용한 대문항 중 25회 2번(표준지공시지가 불복)은 {prices}, "
+            f"27회 4번(감정평가업자 업무정지)은 {appraisal}에 각각 한 번씩 셌습니다.",
+            f"소문항에서 별도로 묻는 일반 행정소송과 심판은 각각 {label('행정소송법')}과 {label('행정심판법')}으로, "
+            f"보상금 증감소송은 {label('토지보상법')}으로 분류했습니다.",
+            "27회 2번 첫 물음은 본문과 인용 법명(토지수용법 제72조제1호)이 달라 조문 대응을 보류했습니다. "
+            "권리구제 10점은 혼합미배분에만 포함했습니다.",
+        ]
+    return (
+        '<details class="exam-crosswalk" data-search-exclude>'
+        '<summary>구법과 현행법 대응 보기</summary>'
+        '<p>출제 당시 쟁점을 현행 학습 주제별로 집계한 예입니다. 조문 승계 여부나 현행 정답을 판단하지 않습니다.</p>'
+        '<ul>' + "".join(f"<li>{item}</li>" for item in items) + '</ul></details>\n\n'
+    )
+
+
 def verified(name, digest):
     data = (ROOT / name).read_bytes()
     if b"\r" in data or hashlib.sha256(data).hexdigest() != digest:
@@ -102,7 +134,7 @@ def render(data, subject, metric, title, topics=False):
     rounds = sorted(totals)
     if any(sum(row[r] for row in groups.values()) != totals[r] for r in rounds):
         raise ValueError(title)
-    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics)
+    return table(f"{title} ({rounds[0]}–{rounds[-1]}회)", rounds, groups, totals, topics) + crosswalk(subject)
 
 
 def on_page_markdown(markdown, page, **kwargs):

@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote
 
+from tools.topic_stats import crosswalk
+
 SITE = Path(__file__).resolve().parents[1] / "site"
 
 
@@ -12,11 +14,21 @@ class PublishedStats(unittest.TestCase):
         root = SITE / "topic-stats"
         self.assertEqual({p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()},
                          {"1/index.html", "2/index.html"})
-        for stage in ("1", "2"):
-            html = (root / stage / "index.html").read_text(encoding="utf-8")
+        exceptions = {}
+        for stage, subject, count in [("1", "appraisal_law", 2), ("2", "compensation_law", 3)]:
+            path = root / stage / "index.html"
+            snippet = crosswalk(subject).strip()
+            exceptions[path] = snippet
+            html = path.read_text(encoding="utf-8")
+            self.assertEqual(html.count(snippet), count)
             self.assertIn("현행 분류로 집계했습니다", html)
         index = json.loads((SITE / "search/search_index.json").read_text(encoding="utf-8"))
-        self.assertNotIn("구법", str(index))
+        legacy = r"구법|구 지적법|측량수로지적법|구 국토계획법|토지수용법|부동산\s*가격공시\s*및\s*감정평가에\s*관한\s*법률"
+        self.assertNotRegex(unquote(str(index)), legacy)
         for path in SITE.rglob("*.html"):
-            text = unquote(path.read_text(encoding="utf-8"))
-            self.assertNotRegex(text, r"구법|topic-stats/[^\"'<> ]+\.(?:svg|txt|json)", str(path))
+            text = path.read_text(encoding="utf-8")
+            if path in exceptions:
+                text = text.replace(exceptions[path], "")
+            text = unquote(text)
+            self.assertNotRegex(text, legacy, str(path))
+            self.assertNotRegex(text, r"topic-stats/[^\"'<> ]+\.(?:svg|txt|json)", str(path))

@@ -102,6 +102,22 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
+.md-typeset details.exam-crosswalk {
+  margin: .6rem 0 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .exam-crosswalk > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .6rem;
+}
+
+.md-typeset .exam-crosswalk > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
 .exam-scroll {
   container-type: inline-size;
   max-width: 100%;

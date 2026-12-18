@@ -26,13 +26,31 @@ class CurrentStats(unittest.TestCase):
             self.assertEqual(block.count('scope="row"'), size)
         self.assertIn('<tr><th scope="row">b</th><td>2</td>', blocks[0])
 
+    def test_crosswalk(self):
+        for stage, subject, count, example in [
+            (1, "감정평가관계법규", 2, "22회 19번"),
+            (2, "감정평가 및 보상법규", 3, "27회 2번 첫 물음"),
+        ]:
+            blocks = page(stage).split("<caption>")[1:]
+            self.assertEqual(sum(b.startswith(subject) for b in blocks), count)
+            for block in blocks:
+                tail = block.split("</table></div>")[1].strip()
+                if block.startswith(subject):
+                    self.assertTrue(tail.startswith('<details class="exam-crosswalk" data-search-exclude>'
+                                                    '<summary>구법과 현행법 대응 보기</summary>'))
+                    self.assertIn(example, tail)
+                    self.assertIn("/법령/", tail)
+                    self.assertIn("</details>", tail)
+                else:
+                    self.assertNotIn("exam-crosswalk", tail)
+
     def test_first(self):
         html = page(1)
         self.assertEqual(html.count('class="exam-scroll"'), 10)
         self.assertIn("부동산학원론 주제별 문항 수 (27–37회)", html)
         self.assertIn("재무보고 개념체계", html)
         self.assertIn("/법령/공간정보의구축및관리등에관한법률", html)
-        self.assertNotIn("구법", html)
+        self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
         self.assertNotIn("REPORT.txt", html)
 
     def test_second(self):
@@ -48,7 +66,7 @@ class CurrentStats(unittest.TestCase):
             self.assertIn(f">{area}</th><td>{total}</td>", html)
         self.assertEqual(html.count(">전체</th><td>1300</td>"), 3)
         self.assertIn("<td>—</td>", html)
-        self.assertNotIn("구법", html)
+        self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
 
     def test_category_totals_and_public_scope(self):
         data = load()
