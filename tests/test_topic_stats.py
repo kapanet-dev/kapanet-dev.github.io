@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
-from tools.topic_stats import label, on_page_markdown
+from tools.topic_stats import correspondence, label, on_page_markdown
 
 
 class TopicStats(unittest.TestCase):
@@ -38,3 +38,32 @@ class TopicStats(unittest.TestCase):
             self.assertEqual(label(name), name)
         for name in ("건축법", "민법총칙", "물권법"):
             self.assertIn("https://www.law.go.kr/", label(name))
+
+    def test_historical_correspondence(self):
+        root = Path(__file__).resolve().parents[1] / "docs/topic-stats"
+        report = (root / "REPORT.txt").read_text("utf8")
+        first = correspondence((root / "1.md").read_text("utf8"), "1", report)
+        second = correspondence((root / "2.md").read_text("utf8"), "2", report)
+        for text in ("지적법 | 19~20회 | 8문항", "측량ㆍ수로조사 및 지적에 관한 법률 | 21~26회 | 24문항",
+                     "27~37회 | 44문항", "29문항", "19회 35번, 21회 34번, 22회 33번",
+                     "76 (10.00%) | 100 (13.16%)", "현행 영역에 합산하지 않았습니다",
+                     "https://www.law.go.kr/법령/공간정보의구축및관리등에관한법률",
+                     "cadastre-statistics-revision.json", "출제 당시 문구와 원정답"):
+            self.assertIn(text, first)
+        self.assertEqual(first.count("760문항 중 76문항"), 1)
+        self.assertIn("제19·21·25회", second)
+        self.assertIn("총 3대문항", second)
+        self.assertIn("중복 합산하지 않았습니다", second)
+        for page in (first, second):
+            self.assertIn("/법령/부동산가격공시에관한법률", page)
+            self.assertIn("/법령/감정평가및감정평가사에관한법률", page)
+            self.assertNotIn("EXAM/", page)
+        historical = re.findall(r"^\| 구법\(출제 당시\) \| ([0-9 |]+)$", report, re.M)
+        self.assertEqual([sum(map(int, re.findall(r"\d+", r))) for r in historical], [132, 3])
+
+    def test_new_report_does_not_inherit_reviewed_counts(self):
+        source = "## 감정평가관계법규\n\n### 현행 법령 계열로 다시 집계하면\n76문항\n### 영역별 평균 비중\n"
+        result = correspondence(source, "1", "new report")
+        self.assertIn("새 판본 확인 전", result)
+        self.assertIn("영역별 평균 비중", result)
+        self.assertNotIn("76문항", result)

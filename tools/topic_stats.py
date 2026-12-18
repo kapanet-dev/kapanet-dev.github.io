@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Render kapa_exam publishing/topic-stats artifacts without modifying them."""
+import hashlib
 import re
 from html import escape
 from pathlib import Path
@@ -76,6 +77,27 @@ def chart(root, report, key, kind):
     return table(subject + " 상위 세부 주제별 문항 수", ["주제", *rounds], data, True)
 
 
+# Bind editorial counts to the reviewed HF report. New exports retain their
+# own text and tables until the correspondence has been checked again.
+REPORT_SHA = "30d23efb4a9b67b6da82d778422f3a1bd6bd90f211275e0b47db54c4b1581dfd"
+EXAM = "https://github.com/kapanet-dev/kapa_exam/blob/00d1bd943a6c19813acd81c589aea06a8e0be8ea"
+
+
+def correspondence(markdown, stage, report):
+    subject = "감정평가관계법규" if stage == "1" else "감정평가 및 보상법규"
+    heading = f"## {subject}\n"
+    before, found, rest = markdown.partition(heading)
+    if not found:
+        return markdown
+    if "### 영역별 평균 비중" in rest and rest.startswith("\n### 현행 법령 계열로 다시 집계하면\n"):
+        rest = rest[rest.index("### 영역별 평균 비중"):]
+    if hashlib.sha256(report.encode()).hexdigest() != REPORT_SHA:
+        return before + found + "\n현행 분류 대응은 새 판본 확인 전입니다.\n" + rest
+    note = Path(__file__).with_name(f"law-{stage}.md").read_text(encoding="utf8")
+    note = note.replace("EXAM/", EXAM + "/publishing/").replace("BASE/", EXAM + "/")
+    return before + found + "\n" + note + "\n\n" + rest
+
+
 def on_page_markdown(markdown, page, **kwargs):
     if page.file.src_uri not in {"topic-stats/1.md", "topic-stats/2.md"}:
         return markdown
@@ -85,6 +107,6 @@ def on_page_markdown(markdown, page, **kwargs):
         headers, _, *data = rows(match.group())
         return table("영역별 평균 비중", headers, data)
 
-    markdown = markdown.replace("표와 그래프", "표")
+    markdown = correspondence(markdown, Path(page.file.src_uri).stem, report)
     markdown = markdown.replace("\n## ", "\n법령 링크는 현행 법령을 엽니다. 출제 당시 조문과 다를 수 있습니다. 넓은 표는 좌우로 스크롤하세요.\n\n## ", 1)
     return IMAGE.sub(lambda m: chart(root, report, *m.groups()), TABLE.sub(average, markdown))
