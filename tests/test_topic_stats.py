@@ -50,19 +50,34 @@ class CurrentStats(unittest.TestCase):
         self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
         self.assertNotIn("REPORT.txt", html)
 
+    def test_admin_guide(self):
+        self.assertNotIn("exam-guide", page(1))
+        html = page(2)
+        self.assertEqual(html.count('<details class="exam-guide">'), 1)
+        note = html.split('<details class="exam-guide">')[1].split('</details>')[0]
+        for term in ("평등", "신뢰보호", "권한남용금지", "법규명령", "행정규칙", "대집행",
+                     "비권력적", "계획재량", "계획보장청구권", "하자 치유", "/법령/행정기본법"):
+            self.assertIn(term, note)
+        self.assertNotIn("exam-stats", note)
+
     def test_second(self):
         html = page(2)
-        self.assertNotIn("rowspan", html)
+        self.assertNotIn("rowspan", html.split('<details class="exam-guide"')[0])
         self.assertEqual(html.count("<caption>"), 9)
         self.assertIn("감정평가실무 소문항 수 (25–37회)", html)
         self.assertIn("보상법규 소문항 수 (19–37회)", html)
         self.assertEqual(html.count("배점(점) (25–37회)"), 6)
         for law in ["행정소송법", "행정심판법", "공익사업을위한토지등의취득및보상에관한법률"]:
             self.assertIn("/법령/" + law, html)
-        for area, total in [("보상평가", 310), ("미배분", 10), ("혼합미배분", 25)]:
+        for area, total in [("보상평가", 310), ("미배분", 10), ("혼합미배분", 0), ("행정법 일반", 75)]:
             self.assertIn(f">{area}</th><td>{total}</td>", html)
+        self.assertIn(">토지보상법</a></th><td>445</td>", html)
+        self.assertIn("토지보상법상 이의신청(10점)", html)
+        self.assertIn("행정법 일반의 하자 치유(15점)", html)
         self.assertEqual(html.count(">전체</th><td>1300</td>"), 3)
-        self.assertIn("<td>—</td>", html)
+        self.assertNotIn(">미확정</th>", html)
+        sample = table("결측", [25, 26], {("기초",): Counter({25: 1})}, Counter({25: 1, 26: 0}))
+        self.assertEqual(sample.count("<td>—</td>"), 1)
         self.assertEqual(html.count("구법"), html.count('<details class="exam-crosswalk"'))
 
     def test_category_totals_and_public_scope(self):

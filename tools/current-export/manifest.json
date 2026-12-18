@@ -1,11 +1,12 @@
 {
   "schema": 2,
   "sha256": {
-    "categories.csv": "023576f181591d8861110f2915e24de552d67396349a407c0334a729c4d0656c",
+    "admin_topics.csv": "1ca7eecd72ecb919157ba3b06d074ae7df96f2258c0e0f8907784005e508938b",
+    "categories.csv": "4f893c96319e30a681c2e338b2fc20ff15bd9fa03cf259709921400fc31d2772",
     "first.csv": "52d2fc2e1b971b7dde77e2a6993a0f460072afb5a4e522179a9c133ed3841a90",
-    "law.csv": "a3537c87022ff2c7bf4a010907fa14e62fd6d0b9d5e37d917eb5908ae4f642b8",
-    "totals.csv": "faac30a57a26b662aa832cf32b9ec6b723b4f697f66b90e26522b83827932de9",
-    "valuation.csv": "13debec4d172e9073c014dd94bb142ef602b900a6c52770c6c2e7ec7e9e68434"
+    "law.csv": "ce09f49d8672e70ddeca6cb7f79992a465bef4ff02801414e254b29d4739a153",
+    "totals.csv": "ee687222b620038718ff2f7a77c83658c2ff07bfc5e428904b31fe7a8e0b2399",
+    "valuation.csv": "6990d3ea85b753db84ec62c11ed9dbb0139d703705e207c3d75ebfbb3064b560"
   },
-  "source_commit": "44994444c7feea2967f5bf4be9a22d62490242d7"
+  "source_commit": "005fa34fab14978e17cf74ddec294b952aecbf94"
 }

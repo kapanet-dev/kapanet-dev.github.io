@@ -102,18 +102,18 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
-.md-typeset details.exam-crosswalk {
+.md-typeset details:is(.exam-crosswalk, .exam-guide) {
   margin: .6rem 0 1.2rem;
   overflow-wrap: anywhere;
 }
 
-.md-typeset .exam-crosswalk > summary {
+.md-typeset :is(.exam-crosswalk, .exam-guide) > summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: .6rem;
 }
 
-.md-typeset .exam-crosswalk > summary:focus-visible {
+.md-typeset :is(.exam-crosswalk, .exam-guide) > summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
@@ -174,3 +174,12 @@
   width: clamp(5rem, 40cqw, 13rem);
   max-width: clamp(5rem, 40cqw, 13rem);
 }
+
+.md-typeset .exam-guide-table {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.md-typeset .exam-guide-table th[scope="col"]:last-child { width: 50%; }
+.md-typeset .exam-guide-table :is(th, td) { text-align: left; vertical-align: top; }

@@ -21,7 +21,7 @@ LAWS = {
 }
 
 ROOT = Path(__file__).with_name("current-export")
-PIN = "48c593a62839692d49a0461d915470dd9465925b210131eac5dc00f2b7d8bd1b"
+PIN = "d32ccd7c5bed1cff86e3b98d906e6ce57b6b312a4951c3ed7f83de8cf9b5ba0a"
 FIRST = dict(accounting="회계학", appraisal_law="감정평가관계법규", civil_law="민법",
              economics="경제학원론", real_estate="부동산학원론")
 SECOND = dict(appraisal_practice="감정평가실무", appraisal_theory="감정평가이론",
@@ -60,8 +60,8 @@ def crosswalk(subject):
             f"27회 4번(감정평가업자 업무정지)은 {appraisal}에 각각 한 번씩 셌습니다.",
             f"소문항에서 별도로 묻는 일반 행정소송과 심판은 각각 {label('행정소송법')}과 {label('행정심판법')}으로, "
             f"보상금 증감소송은 {label('토지보상법')}으로 분류했습니다.",
-            "27회 2번 첫 물음은 본문과 인용 법명(토지수용법 제72조제1호)이 달라 조문 대응을 보류했습니다. "
-            "권리구제 10점은 혼합미배분에만 포함했습니다.",
+            "27회 2번 첫 물음은 토지보상법상 이의신청(10점)으로 집계했습니다. "
+            "30회 1번 물음 3은 행정법 일반의 하자 치유(15점)로 집계했습니다.",
         ]
     return (
         '<details class="exam-crosswalk" data-search-exclude>'
@@ -69,6 +69,30 @@ def crosswalk(subject):
         '<p>출제 당시 쟁점을 현행 학습 주제별로 집계한 예입니다. 조문 승계 여부나 현행 정답을 판단하지 않습니다.</p>'
         '<ul>' + "".join(f"<li>{item}</li>" for item in items) + '</ul></details>\n\n'
     )
+
+
+def topic_guide(records):
+    groups = defaultdict(list)
+    for item in records:
+        groups[item["law"], item["category"]].append(item["topic"])
+    rows = [(area, category, ", ".join(topics)) for (area, category), topics in groups.items()]
+    out = ['<details class="exam-guide"><summary>행정법 영역과 주제 분류 기준</summary>',
+           '<p>문항마다 중심 쟁점을 한 번만 집계합니다. 관련 원칙은 별도로 더하지 않습니다. '
+           '아래 표는 분류 기준이며 출제 횟수를 나타내지 않습니다.</p>',
+           '<div class="exam-scroll" tabindex="0" role="region" aria-label="행정법 분류 기준">',
+           '<table class="exam-guide-table"><thead><tr><th scope="col">영역</th>'
+           '<th scope="col">주제</th><th scope="col">세부 쟁점</th></tr></thead>']
+    for area, group in groupby(rows, key=lambda row: row[0]):
+        block = list(group)
+        out.append("<tbody>")
+        for index, (_, topic, issue) in enumerate(block):
+            out.append("<tr>")
+            if index == 0:
+                out.append(f'<th scope="rowgroup" rowspan="{len(block)}">{label(area)}</th>')
+            out.append(f'<th scope="row">{escape(topic)}</th><td>{escape(issue)}</td></tr>')
+        out.append("</tbody>")
+    out.append('</table></div></details>\n\n')
+    return "".join(out)
 
 
 def verified(name, digest):
@@ -153,8 +177,8 @@ def on_page_markdown(markdown, page, **kwargs):
     else:
         result.append("19–24회는 집계만 제공합니다. 대문항과 법규 소문항은 19회부터, 실무·이론 소문항과 전 과목 배점은 25회부터입니다. "
                       "배점 합계에는 미배분 점수가 포함됩니다. 상세 주제는 공개 집계에서 확인되는 범위만 표시합니다.\n\n")
-    result.append("[kapa_exam 6a8c1cd](https://github.com/kapanet-dev/kapa_exam/tree/6a8c1cd4a7a31f3575d2efa151511c4fe54ae967/publishing/topic-stats/current-export) "
-                  "· 입력 커밋 4499444 · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
+    result.append("[kapa_exam 1387e7b](https://github.com/kapanet-dev/kapa_exam/tree/1387e7b1bebb5fc62ae6b214fa8fc27ff78aa0b3/publishing/topic-stats/current-export) "
+                  "· 입력 커밋 005fa34 · 통계 AGPL-3.0-only · 원자료 이용조건 별도 적용\n\n")
     for subject, name in (FIRST if first else SECOND).items():
         result.append(f"## {name}\n\n")
         if first:
@@ -165,4 +189,6 @@ def on_page_markdown(markdown, page, **kwargs):
                                   ("known_points", "배점(점)")]:
                 result.append(render(data, subject, metric, name + " " + title))
         result.append(crosswalk(subject))
+        if subject == "compensation_law":
+            result.append(topic_guide(data["admin_topics.csv"]))
     return "".join(result)
