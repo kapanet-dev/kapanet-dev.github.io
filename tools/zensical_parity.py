@@ -105,13 +105,35 @@ def snapshot(root, origin, candidate):
 
     if candidate:
         check_hubs(pages[origin], origin)
+        catalog = pages[urljoin(origin, "skills/")].select_one("#skill-list")
+        rows = catalog.select("section li a")
+        links = {a["href"] for a in rows}
+        if (
+            not rows
+            or len(rows) != len(links)
+            or not all(
+                link.startswith(urljoin(origin, "kapa_skills/"))
+                and link.endswith("/SKILL/")
+                for link in links
+            )
+        ):
+            raise ValueError("Check unique skill detail links")
+        for selector in ("input[type=search]", "select", "button", "[role=status]"):
+            if not catalog.select_one(selector):
+                raise ValueError(selector)
         skills = pages[urljoin(origin, "skills/")].select(".kapa-skills-nav a")
+        if [a.get_text(strip=True) for a in skills] != [
+            "스킬 목록",
+            "실무자 가이드",
+            "허브 홈",
+        ]:
+            raise ValueError("Check skills labels")
         if [a["href"] for a in skills] != [
             urljoin(origin, path)
             for path in (
                 "skills/",
                 "kapa_skills/docs/PRACTITIONER/",
-                "kapa_skills/skills-index/",
+                "",
             )
         ] or [a.get("aria-current") for a in skills] != ["page", None, None]:
             raise ValueError("Check skills navigation and current page")

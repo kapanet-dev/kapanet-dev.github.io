@@ -33,6 +33,12 @@ jobs:
       - run: python -I -B tools/update_sync/stable_set.py verify-remote
       - run: python -m pip install -r requirements-parity.txt
       - run: python -m unittest discover -s tests -p test_topic_stats.py
+      - name: Verify the complete skills catalog against the stable plugin
+        run: |
+          sha=$(python -c 'from tools.skills import pin; print(pin())')
+          git init -q "$RUNNER_TEMP/skills"
+          git -C "$RUNNER_TEMP/skills" fetch --depth=1 https://github.com/kapanet-dev/kapa_skills.git "$sha"
+          python tools/skills.py "$RUNNER_TEMP/skills" --check
       - name: Compare strict builds and stage validated Zensical output
         run: python -m tools.zensical_parity --output site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
