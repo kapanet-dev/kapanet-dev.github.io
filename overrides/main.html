@@ -21,5 +21,12 @@ historical law coverage or official second-exam answers. Preserve warnings and
     <a href="https://kapanet-dev.github.io/kapa_mcp/">MCP 설치</a>
     <a href="{{ config.site_url }}#resources">자료 안내</a>
   </nav>
+  {% if page and page.url == "skills/" %}
+  <nav class="kapa-skills-nav" aria-label="스킬 탐색">
+    <a href="https://kapanet-dev.github.io/skills/" aria-current="page">스킬 안내</a>
+    <a href="https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/">실무자 가이드</a>
+    <a href="https://kapanet-dev.github.io/kapa_skills/skills-index/">스킬 목록</a>
+  </nav>
+  {% endif %}
   {{ super() }}
 {% endblock %}

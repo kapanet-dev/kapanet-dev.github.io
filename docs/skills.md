@@ -1,8 +1,12 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-# 스킬
+# 스킬 안내
 
 스킬은 업무에 따라 자료를 찾고 검토하는 순서를 정리한 지침입니다.
-[스킬 목록](https://kapanet-dev.github.io/kapa_skills/)에서 주제를 고르거나 [실무자 안내](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에서 업무 순서대로 읽으세요.
+업무 순서대로 시작하려면 **실무자 가이드**를, 필요한 주제를 직접 찾으려면 **스킬 목록**을 선택하세요.
+
+관련 자료는 [법령·실무기준](standards.md)과 [시장 데이터](market-data.md)에서 확인하세요. 시험 문제와 출제 통계는 [수험생 안내](exams.md)에서 찾을 수 있습니다.
+
+## 에이전트에게 요청하기
 
 로컬 MCP를 연결한 에이전트에게 다음처럼 요청해 보세요.
 
