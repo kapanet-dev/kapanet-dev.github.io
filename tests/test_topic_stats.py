@@ -388,6 +388,8 @@ class CurrentStats(unittest.TestCase):
             True,
             subject="appraisal_practice",
         )
+        self.assertIn("최대 10, 합계 제외", html)
+        self.assertIn('<td style="--share:100.000000%">10</td>', html)
         self.assertNotIn(">empty<", html)
         self.assertIn('rowspan="1" class="exam-area">A', html)
         self.assertIn(

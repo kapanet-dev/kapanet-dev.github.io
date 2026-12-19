@@ -248,7 +248,7 @@ def table(title, rounds, groups, totals, topics=False, *, subject, paths=None):
     peak = max((max(row.values()) for _, row in rows), default=1)
     out = [
         f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
-        f'<table class="exam-stats"><caption>{title} · 회차별 막대 최댓값 {peak}</caption><thead><tr>',
+        f'<table class="exam-stats"><caption>{title} · 값이 클수록 배경색이 진해집니다 (최대 {peak}, 합계 제외)</caption><thead><tr>',
     ]
     out.extend(f'<th scope="col">{h}</th>' for h in headers)
     out.append("</tr></thead>")
