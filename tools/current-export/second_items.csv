@@ -1,0 +1,481 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+subject,round,id,unit,major,minor,points,detail
+appraisal_practice,25,appraisal_practice/25/01,questions,목적별,정비사업평가,,주택재개발 정비구역 내 공유지 처분
+appraisal_practice,25,appraisal_practice/25/01#q1,subquestions,목적별,정비사업평가,30,주택재개발 정비구역 내 공유지 처분
+appraisal_practice,25,appraisal_practice/25/02,questions,보상평가,환매권 상실 손해평가,,환매권 상실 손해액
+appraisal_practice,25,appraisal_practice/25/02#q1,subquestions,보상평가,환매권 상실 손해평가,5,비교표준지와 적용공시지가 선정
+appraisal_practice,25,appraisal_practice/25/02#q2,subquestions,보상평가,환매권 상실 손해평가,5,환매권 상실 시점의 토지가치
+appraisal_practice,25,appraisal_practice/25/02#q3,subquestions,보상평가,환매권 상실 손해평가,15,환매금액 산정
+appraisal_practice,25,appraisal_practice/25/02#q4,subquestions,보상평가,환매권 상실 손해평가,5,환매권 상실 손해액
+appraisal_practice,25,appraisal_practice/25/03,questions,유형별,토지,,토지 합병과 공장설비
+appraisal_practice,25,appraisal_practice/25/03#q1,subquestions,유형별,토지,10,토지 합병증분과 차액배분
+appraisal_practice,25,appraisal_practice/25/03#q2,subquestions,유형별,기계기구,10,공장설비의 재조달원가와 정률법
+appraisal_practice,25,appraisal_practice/25/04,questions,유형별,임대권·임차권,,임대권·임차권 가치와 수익률
+appraisal_practice,25,appraisal_practice/25/04#q1,subquestions,기초,수익환원법·수익분석법과 DCF,10,평균수익률과 감정평가액의 평활화
+appraisal_practice,25,appraisal_practice/25/04#q2.1,subquestions,유형별,임대권·임차권,5,임차권 수익률
+appraisal_practice,25,appraisal_practice/25/04#q2.2,subquestions,유형별,임대권·임차권,5,완전소유권과 임대권·임차권의 가치 관계
+appraisal_practice,26,appraisal_practice/26/01,questions,기초,시산가액 조정·평가서,,시산가액 조정
+appraisal_practice,26,appraisal_practice/26/01#q1,subquestions,유형별,구분건물,10,구분건물의 층별효용지수
+appraisal_practice,26,appraisal_practice/26/01#q2,subquestions,기초,시산가액 조정·평가서,30,시산가액 조정
+appraisal_practice,26,appraisal_practice/26/02,questions,보상평가,토지 사용보상,,구분지상권 보상
+appraisal_practice,26,appraisal_practice/26/02#q1,subquestions,보상평가,토지 사용보상,10,구분지상권 평가방법 비교
+appraisal_practice,26,appraisal_practice/26/02#q2,subquestions,보상평가,토지 사용보상,20,구분지상권 보상액과 시산가액 조정
+appraisal_practice,26,appraisal_practice/26/03,questions,보상평가,농축어업 손실보상,,농지와 농업손실 보상
+appraisal_practice,26,appraisal_practice/26/03#q1,subquestions,보상평가,토지 취득보상,10,편입토지 보상액
+appraisal_practice,26,appraisal_practice/26/03#q2.1,subquestions,보상평가,농축어업 손실보상,5,농업손실 보상 요건
+appraisal_practice,26,appraisal_practice/26/03#q2.2,subquestions,보상평가,농축어업 손실보상,5,농업손실 보상액 배분
+appraisal_practice,26,appraisal_practice/26/04,questions,목적별,경매평가,,부동산 경매평가
+appraisal_practice,26,appraisal_practice/26/04#q1,subquestions,목적별,경매평가,10,제시외 건물과 대지의 사용 제한
+appraisal_practice,27,appraisal_practice/27/01,questions,목적별,투자안 분석과 컨설팅,,부동산 투자타당성 분석
+appraisal_practice,27,appraisal_practice/27/01#q1,subquestions,기초,시산가액 조정·평가서,25,평가방식별 시산가액 산정
+appraisal_practice,27,appraisal_practice/27/01#q2,subquestions,목적별,투자안 분석과 컨설팅,15,순현재가치와 투자 의사결정
+appraisal_practice,27,appraisal_practice/27/02,questions,목적별,투자안 분석과 컨설팅,,부동산 투자타당성 분석
+appraisal_practice,27,appraisal_practice/27/02#q1,subquestions,목적별,투자안 분석과 컨설팅,10,요구수익률과 적정 매입가격
+appraisal_practice,27,appraisal_practice/27/02#q2,subquestions,기초,수익환원법·수익분석법과 DCF,10,직접환원법
+appraisal_practice,27,appraisal_practice/27/02#q3,subquestions,유형별,임대권·임차권,10,임차권 수익률
+appraisal_practice,27,appraisal_practice/27/03,questions,유형별,기계기구,,기계기구 평가
+appraisal_practice,27,appraisal_practice/27/03#q1,subquestions,유형별,기계기구,10,유휴 기계기구의 처분가치
+appraisal_practice,27,appraisal_practice/27/03#q2,subquestions,유형별,기계기구,10,가동 기계기구의 가치
+appraisal_practice,27,appraisal_practice/27/04,questions,보상평가,영업손실보상,,영업 휴업손실 보상
+appraisal_practice,27,appraisal_practice/27/04#q1,subquestions,보상평가,영업손실보상,10,잔여시설 보수와 영업장 이전
+appraisal_practice,28,appraisal_practice/28/01,questions,보상평가,도로용지 보상,,도로용지 보상
+appraisal_practice,28,appraisal_practice/28/01#q1,subquestions,보상평가,도로용지 보상,15,미지급용지
+appraisal_practice,28,appraisal_practice/28/01#q2,subquestions,보상평가,도로용지 보상,15,사실상 사도
+appraisal_practice,28,appraisal_practice/28/01#q3,subquestions,보상평가,도로용지 보상,10,예정공도
+appraisal_practice,28,appraisal_practice/28/02,questions,유형별,토지,,오염토지 평가
+appraisal_practice,28,appraisal_practice/28/02#q1,subquestions,유형별,토지,10,오염이 없는 상태의 토지가치
+appraisal_practice,28,appraisal_practice/28/02#q2,subquestions,유형별,토지,15,오염에 따른 토지가치 하락
+appraisal_practice,28,appraisal_practice/28/02#q3,subquestions,유형별,토지,5,오염토지의 스티그마
+appraisal_practice,28,appraisal_practice/28/03,questions,목적별,소송평가,,소송상 토지 임대료
+appraisal_practice,28,appraisal_practice/28/03#q1,subquestions,목적별,소송평가,10,적산임료의 기초가액
+appraisal_practice,28,appraisal_practice/28/03#q2,subquestions,목적별,소송평가,10,기대이율과 적산임료
+appraisal_practice,28,appraisal_practice/28/04,questions,기초,거래사례비교법·임대사례비교법,,거래사례비교법
+appraisal_practice,28,appraisal_practice/28/04#q1,subquestions,기초,거래사례비교법·임대사례비교법,10,구분건물의 거래사례비교법
+appraisal_practice,29,appraisal_practice/29/01,questions,보상평가,토지 사용보상,,지하공간 사용보상
+appraisal_practice,29,appraisal_practice/29/01#q1,subquestions,기초,자료 수집·실지조사·분석,10,인근지역 판정
+appraisal_practice,29,appraisal_practice/29/01#q2,subquestions,보상평가,토지 사용보상,15,지하공간 사용보상의 기초 토지가액
+appraisal_practice,29,appraisal_practice/29/01#q3,subquestions,보상평가,토지 사용보상,10,지하공간 사용보상액
+appraisal_practice,29,appraisal_practice/29/01#q4,subquestions,보상평가,토지 사용보상,5,지하공간 사용보상 기준의 한계
+appraisal_practice,29,appraisal_practice/29/02,questions,유형별,임대료,,건물 임대료 평가
+appraisal_practice,29,appraisal_practice/29/02#q1,subquestions,유형별,임대료,20,건물 임대료의 적산법
+appraisal_practice,29,appraisal_practice/29/02#q2,subquestions,유형별,임대료,10,임대사례비교법과 임대료 조정
+appraisal_practice,29,appraisal_practice/29/03,questions,목적별,처분·매각평가,,선박 해체처분
+appraisal_practice,29,appraisal_practice/29/03#q1,subquestions,유형별,동산·차량·선박·항공기,10,선박의 해체처분가격
+appraisal_practice,29,appraisal_practice/29/03#q2,subquestions,목적별,처분·매각평가,10,일괄매각과 분리매각의 경제성
+appraisal_practice,29,appraisal_practice/29/04,questions,기초,평가검토·평가서 검토,,감정평가액 적정성 검토
+appraisal_practice,29,appraisal_practice/29/04#q1,subquestions,기초,평가검토·평가서 검토,5,조소득승수에 의한 가치 검증
+appraisal_practice,29,appraisal_practice/29/04#q2,subquestions,기초,평가검토·평가서 검토,5,가치산정 논리와 검토의견
+appraisal_practice,30,appraisal_practice/30/01,questions,유형별,기업가치,,기업가치와 무형자산
+appraisal_practice,30,appraisal_practice/30/01#q1,subquestions,유형별,기업가치,25,기업가치 평가
+appraisal_practice,30,appraisal_practice/30/01#q2,subquestions,유형별,지식재산권,10,특허권의 잔존수명과 가치
+appraisal_practice,30,appraisal_practice/30/01#q3,subquestions,유형별,영업권,5,영업권 평가
+appraisal_practice,30,appraisal_practice/30/02,questions,보상평가,토지 취득보상,,토지 수용보상
+appraisal_practice,30,appraisal_practice/30/02#q1,subquestions,보상평가,토지 취득보상,30,수용재결 단계의 토지보상
+appraisal_practice,30,appraisal_practice/30/03,questions,목적별,개발 타당성·최유효이용 분석,,개발사업 타당성 분석
+appraisal_practice,30,appraisal_practice/30/03#q1,subquestions,목적별,개발 타당성·최유효이용 분석,20,개발사업 타당성 분석
+appraisal_practice,30,appraisal_practice/30/04,questions,기초,거래사례비교법·임대사례비교법,,거래사례의 사정보정
+appraisal_practice,30,appraisal_practice/30/04#q1,subquestions,기초,거래사례비교법·임대사례비교법,5,거래사례의 사정보정
+appraisal_practice,30,appraisal_practice/30/04#q2,subquestions,기초,수익환원법·수익분석법과 DCF,5,계약임대료와 시장임대료에 따른 환원율 차이
+appraisal_practice,31,appraisal_practice/31/01,questions,유형별,영업권,,기업 인수와 영업권
+appraisal_practice,31,appraisal_practice/31/01#q1,subquestions,유형별,토지·건물 일체,30,부동산 공정가치와 시산가액 조정
+appraisal_practice,31,appraisal_practice/31/01#q2,subquestions,유형별,영업권,10,영업권 평가
+appraisal_practice,31,appraisal_practice/31/02,questions,목적별,담보평가,,수익용 부동산 담보평가
+appraisal_practice,31,appraisal_practice/31/02#q1,subquestions,목적별,담보평가,15,할인율과 재매도환원율
+appraisal_practice,31,appraisal_practice/31/02#q2,subquestions,목적별,담보평가,15,수익가격과 원가법 시산가액의 균형
+appraisal_practice,31,appraisal_practice/31/03,questions,보상평가,도로용지 보상,,도로용지 보상
+appraisal_practice,31,appraisal_practice/31/03#q1,subquestions,보상평가,도로용지 보상,10,도로 이용현황에 따른 토지보상
+appraisal_practice,31,appraisal_practice/31/03#q2,subquestions,보상평가,도로용지 보상,10,도로 편입 전 이용상황에 따른 토지보상
+appraisal_practice,31,appraisal_practice/31/04,questions,보상평가,영업손실보상,,영업 휴업손실 보상
+appraisal_practice,31,appraisal_practice/31/04#q1,subquestions,보상평가,영업손실보상,10,영업 휴업손실 보상
+appraisal_practice,32,appraisal_practice/32/01,questions,기초,시산가액 조정·평가서,,시산가액 조정
+appraisal_practice,32,appraisal_practice/32/01#q1,subquestions,기초,구분평가와 일괄평가,18,토지·건물의 구분평가
+appraisal_practice,32,appraisal_practice/32/01#q2,subquestions,기초,거래사례비교법·임대사례비교법,7,일괄 거래사례비교법
+appraisal_practice,32,appraisal_practice/32/01#q3,subquestions,기초,수익환원법·수익분석법과 DCF,12,일괄 수익환원법
+appraisal_practice,32,appraisal_practice/32/01#q4,subquestions,기초,시산가액 조정·평가서,3,시산가액 조정
+appraisal_practice,32,appraisal_practice/32/02,questions,목적별,소송평가,,소송상 토지 임대료
+appraisal_practice,32,appraisal_practice/32/02#q1,subquestions,목적별,소송평가,5,임대료 감정결과의 적정성 검토
+appraisal_practice,32,appraisal_practice/32/02#q2,subquestions,목적별,소송평가,15,적산임료의 기대이율
+appraisal_practice,32,appraisal_practice/32/02#q3,subquestions,목적별,소송평가,5,연도별 적산임료
+appraisal_practice,32,appraisal_practice/32/02#q4,subquestions,기초,원가법·적산법과 감가수정,5,적산법의 특성과 적용상 유의사항
+appraisal_practice,32,appraisal_practice/32/03,questions,보상평가,토지 취득보상,,토지 수용보상
+appraisal_practice,32,appraisal_practice/32/03#q1,subquestions,보상평가,토지 취득보상,20,이의재결 단계의 토지보상
+appraisal_practice,32,appraisal_practice/32/04,questions,보상평가,지장물·이전비 보상평가,,건축물 보상
+appraisal_practice,32,appraisal_practice/32/04#q1,subquestions,보상평가,지장물·이전비 보상평가,10,건축물 일부 편입과 보수비
+appraisal_practice,33,appraisal_practice/33/01,questions,보상평가,토지 취득보상,,토지·지장물과 생활보상
+appraisal_practice,33,appraisal_practice/33/01#q1,subquestions,보상평가,토지 취득보상,10,편입토지 보상액
+appraisal_practice,33,appraisal_practice/33/01#q2,subquestions,보상평가,지장물·이전비 보상평가,10,건축물 보상
+appraisal_practice,33,appraisal_practice/33/01#q3,subquestions,보상평가,지장물·이전비 보상평가,6,수목 보상
+appraisal_practice,33,appraisal_practice/33/01#q4,subquestions,보상평가,생활보상,8,이주정착금·주거이전비·이사비
+appraisal_practice,33,appraisal_practice/33/01#q5,subquestions,보상평가,농축어업 손실보상,6,축산업 손실보상
+appraisal_practice,33,appraisal_practice/33/02,questions,기초,거래사례비교법·임대사례비교법,,거래사례의 사정보정
+appraisal_practice,33,appraisal_practice/33/02#q1,subquestions,기초,원가법·적산법과 감가수정,10,미완성 건물의 공정률과 토지가격 배분
+appraisal_practice,33,appraisal_practice/33/02#q2,subquestions,기초,거래사례비교법·임대사례비교법,10,저당대출 인수조건의 사정보정
+appraisal_practice,33,appraisal_practice/33/02#q3.1,subquestions,기초,거래사례비교법·임대사례비교법,,낙찰가격의 사정보정
+appraisal_practice,33,appraisal_practice/33/02#q3.2,subquestions,기초,거래사례비교법·임대사례비교법,,낙찰사례와 평가선례의 보정방법
+appraisal_practice,33,appraisal_practice/33/03,questions,유형별,임대권·임차권,,토지 장기임차권 평가
+appraisal_practice,33,appraisal_practice/33/03#q1,subquestions,유형별,임대권·임차권,6,매입금액 기준 임차권 평가
+appraisal_practice,33,appraisal_practice/33/03#q2,subquestions,유형별,임대권·임차권,6,거래사례 기준 임차권 평가
+appraisal_practice,33,appraisal_practice/33/03#q3,subquestions,유형별,임대권·임차권,4,임차권 시산가액 조정
+appraisal_practice,33,appraisal_practice/33/03#q4,subquestions,기초,감정평가제도와 직업윤리,4,복수감정평가의 장단점
+appraisal_practice,33,appraisal_practice/33/04,questions,목적별,권리금 평가,,상가 권리금 평가
+appraisal_practice,33,appraisal_practice/33/04#q1,subquestions,목적별,권리금 평가,10,시설·영업·바닥권리금
+appraisal_practice,34,appraisal_practice/34/01,questions,기초,시산가액 조정·평가서,,시산가액 조정과 최유효이용
+appraisal_practice,34,appraisal_practice/34/01#q1,subquestions,기초,구분평가와 일괄평가,5,토지·건물의 구분평가
+appraisal_practice,34,appraisal_practice/34/01#q2,subquestions,기초,거래사례비교법·임대사례비교법,5,거래사례비교법
+appraisal_practice,34,appraisal_practice/34/01#q3,subquestions,기초,수익환원법·수익분석법과 DCF,5,직접환원법
+appraisal_practice,34,appraisal_practice/34/01#q4,subquestions,기초,시산가액 조정·평가서,5,시산가액 조정
+appraisal_practice,34,appraisal_practice/34/01#q5,subquestions,기초,최유효이용 분석,15,할인현금흐름법에 의한 최유효이용 가치
+appraisal_practice,34,appraisal_practice/34/01#q6,subquestions,기초,최유효이용 분석,5,최유효이용 미달에 따른 가치손실
+appraisal_practice,34,appraisal_practice/34/02,questions,목적별,정비사업평가,,가로주택정비사업 관리처분계획
+appraisal_practice,34,appraisal_practice/34/02#q1,subquestions,목적별,정비사업평가,20,정비사업 종전자산 평가
+appraisal_practice,34,appraisal_practice/34/02#q2,subquestions,목적별,정비사업평가,5,조합원 분담금과 환급금
+appraisal_practice,34,appraisal_practice/34/02#q3,subquestions,목적별,정비사업평가,5,종전자산과 종후자산 평가기준
+appraisal_practice,34,appraisal_practice/34/03,questions,목적별,개발 타당성·최유효이용 분석,,개발사업 타당성 분석
+appraisal_practice,34,appraisal_practice/34/03#q1,subquestions,목적별,개발 타당성·최유효이용 분석,10,개발가능임대료
+appraisal_practice,34,appraisal_practice/34/03#q2,subquestions,목적별,개발 타당성·최유효이용 분석,10,적정 개발시기
+appraisal_practice,34,appraisal_practice/34/04,questions,보상평가,잔여지 보상,,잔여지 손실보상
+appraisal_practice,34,appraisal_practice/34/04#q1,subquestions,보상평가,잔여지 보상,10,잔여지 손실보상
+appraisal_practice,35,appraisal_practice/35/01,questions,보상평가,토지 취득보상,,토지·지장물 보상
+appraisal_practice,35,appraisal_practice/35/01#q1,subquestions,보상평가,토지 취득보상,10,적용공시지가의 공시기준일
+appraisal_practice,35,appraisal_practice/35/01#q2,subquestions,보상평가,토지 취득보상,10,사업 영향을 배제한 지가변동률 선정
+appraisal_practice,35,appraisal_practice/35/01#q3,subquestions,보상평가,토지 취득보상,10,편입토지 보상액
+appraisal_practice,35,appraisal_practice/35/01#q4,subquestions,보상평가,지장물·이전비 보상평가,10,건축물 보상
+appraisal_practice,35,appraisal_practice/35/02,questions,기초,평가검토·평가서 검토,,감정평가액 적정성 검토
+appraisal_practice,35,appraisal_practice/35/02#q1,subquestions,기초,평가검토·평가서 검토,10,시산가액 조정기준과 적정성
+appraisal_practice,35,appraisal_practice/35/02#q2,subquestions,기초,평가검토·평가서 검토,10,환원율 적정성 검토
+appraisal_practice,35,appraisal_practice/35/02#q3,subquestions,기초,수익환원법·수익분석법과 DCF,10,시장환원율과 건물의 유효잔존내용연수
+appraisal_practice,35,appraisal_practice/35/03,questions,목적별,환지와 청산금,,환지확정처분조서에 따른 사정면적과 토지가치
+appraisal_practice,35,appraisal_practice/35/03#q1,subquestions,목적별,환지와 청산금,10,환지확정처분조서상 청산금 정산 후 사정면적과 토지가치
+appraisal_practice,35,appraisal_practice/35/03#q2,subquestions,목적별,환지와 청산금,10,환지확정처분조서상 청산금 미정산 시 사정면적과 토지가치
+appraisal_practice,35,appraisal_practice/35/04,questions,유형별,영업권,,영업권의 초과수익
+appraisal_practice,35,appraisal_practice/35/04#q1,subquestions,유형별,영업권,5,영업권 성립을 위한 초과수익 요건
+appraisal_practice,35,appraisal_practice/35/04#q2,subquestions,유형별,영업권,5,정상수익률 산정방법
+appraisal_practice,36,appraisal_practice/36/01,questions,유형별,건물,,공사중단 부동산 평가
+appraisal_practice,36,appraisal_practice/36/01#q1,subquestions,유형별,건물,20,미완성 부동산과 준공 후 매입가치
+appraisal_practice,36,appraisal_practice/36/01#q2,subquestions,유형별,토지·건물 일체,10,준공 후 부동산의 수익가격
+appraisal_practice,36,appraisal_practice/36/01#q3,subquestions,목적별,투자안 분석과 컨설팅,10,시장변동과 투자수익성 지표
+appraisal_practice,36,appraisal_practice/36/02,questions,유형별,기업가치,,기업가치와 영업권
+appraisal_practice,36,appraisal_practice/36/02#q1,subquestions,유형별,기업가치,20,영업관련 기업가치
+appraisal_practice,36,appraisal_practice/36/02#q2,subquestions,유형별,영업권,10,영업권 평가
+appraisal_practice,36,appraisal_practice/36/03,questions,보상평가,환매권 상실 손해평가,,환매권 상실 손해액
+appraisal_practice,36,appraisal_practice/36/03#q1,subquestions,보상평가,환매권 상실 손해평가,10,환매권 상실 시점의 토지가치
+appraisal_practice,36,appraisal_practice/36/03#q2,subquestions,보상평가,환매권 상실 손해평가,10,환매금액 산정을 위한 인근 유사토지 지가변동률
+appraisal_practice,36,appraisal_practice/36/04,questions,목적별,경매평가,,분묘 소재 토지의 경매평가
+appraisal_practice,36,appraisal_practice/36/04#q1,subquestions,목적별,경매평가,5,분묘기지권 성립 요건
+appraisal_practice,36,appraisal_practice/36/04#q2,subquestions,목적별,경매평가,5,분묘기지권에 따른 토지가치 조정
+appraisal_practice,37,appraisal_practice/37/01,questions,목적별,소송평가,,가로주택정비사업 분양 미신청 토지의 법원감정
+appraisal_practice,37,appraisal_practice/37/01#q1,subquestions,목적별,소송평가,10,공시지가기준법
+appraisal_practice,37,appraisal_practice/37/01#q2,subquestions,목적별,소송평가,10,개발법
+appraisal_practice,37,appraisal_practice/37/01#q3,subquestions,기초,평가방법의 선택과 비교,10,공시지가기준법과 개발법 비교
+appraisal_practice,37,appraisal_practice/37/01#q4,subquestions,기초,시산가액 조정·평가서,10,시산가액 조정
+appraisal_practice,37,appraisal_practice/37/02,questions,목적별,환경오염·손해·가치하락액,,토양오염 손해액
+appraisal_practice,37,appraisal_practice/37/02#q1,subquestions,목적별,환경오염·손해·가치하락액,15,토양정화비용
+appraisal_practice,37,appraisal_practice/37/02#q2,subquestions,목적별,환경오염·손해·가치하락액,10,휴업에 따른 영업이익과 고정비 손실
+appraisal_practice,37,appraisal_practice/37/02#q3,subquestions,기초,감정평가제도와 직업윤리,5,감정평가사의 성실의무
+appraisal_practice,37,appraisal_practice/37/03,questions,유형별,임야·과수원·염전,,과수원 평가
+appraisal_practice,37,appraisal_practice/37/03#q1,subquestions,유형별,토지,5,과수원 부지 평가
+appraisal_practice,37,appraisal_practice/37/03#q2,subquestions,유형별,임야·과수원·염전,15,수익수와 유령수 평가
+appraisal_practice,37,appraisal_practice/37/04,questions,목적별,환지와 청산금,,환지예정지 지정 전후의 토지가치
+appraisal_practice,37,appraisal_practice/37/04#q1,subquestions,목적별,환지와 청산금,5,청산금 미납 상태의 환지예정지 평가
+appraisal_practice,37,appraisal_practice/37/04#q2,subquestions,목적별,환지와 청산금,5,환지예정지 지정 전 토지평가
+appraisal_theory,25,appraisal_theory/25/01,questions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,,물건의 상태와 이용제한에 따른 평가
+appraisal_theory,25,appraisal_theory/25/01#q1,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,10,리모델링 건물의 평가 3방식
+appraisal_theory,25,appraisal_theory/25/01#q2,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,15,토양오염 의심 토지의 평가절차
+appraisal_theory,25,appraisal_theory/25/01#q3,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,15,토지이용 제한과 가치손실
+appraisal_theory,25,appraisal_theory/25/02,questions,감정평가방식,시산가액 조정·검증,,구분점포 평가와 시산가액 조정
+appraisal_theory,25,appraisal_theory/25/02#q1,subquestions,감정평가방식,비교방식·공시지가기준법,25,구분점포의 거래조건 보정과 평가방법
+appraisal_theory,25,appraisal_theory/25/02#q2,subquestions,감정평가방식,시산가액 조정·검증,10,시산가액 조정의 기준과 재검토
+appraisal_theory,25,appraisal_theory/25/03,questions,감정평가절차·보고,감정평가심사와 검토,,감정평가검토
+appraisal_theory,25,appraisal_theory/25/03#q1,subquestions,감정평가절차·보고,감정평가심사와 검토,15,감정평가검토의 기능과 절차
+appraisal_theory,25,appraisal_theory/25/04,questions,유형별,영업권·상가권리금 평가,,상가권리금
+appraisal_theory,25,appraisal_theory/25/04#q1,subquestions,유형별,영업권·상가권리금 평가,10,상가권리금의 개념과 구성
+appraisal_theory,26,appraisal_theory/26/01,questions,유형별,토지·건물의 평가단위와 일단지,,토지·건물의 평가단위와 평가조건
+appraisal_theory,26,appraisal_theory/26/01#q1,subquestions,유형별,토지·건물의 평가단위와 일단지,15,토지·건물의 개별평가 원칙
+appraisal_theory,26,appraisal_theory/26/01#q2,subquestions,유형별,토지·건물의 평가단위와 일단지,10,건물의 부분평가 요건
+appraisal_theory,26,appraisal_theory/26/01#q3,subquestions,목적별,담보·보상·경매·정비·재무보고의 평가목적,5,지상건물이 있는 토지의 경매평가
+appraisal_theory,26,appraisal_theory/26/01#q4,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,10,현황기준 원칙과 조건부평가
+appraisal_theory,26,appraisal_theory/26/02,questions,목적별,담보·보상·경매·정비·재무보고의 평가목적,,평가목적별 평가방법과 가액 차이
+appraisal_theory,26,appraisal_theory/26/02#q1,subquestions,목적별,담보·보상·경매·정비·재무보고의 평가목적,20,보상·경매·담보평가의 비교
+appraisal_theory,26,appraisal_theory/26/02#q2,subquestions,감정평가방식,기타 방식(개발법·잔여법 등),10,개발 중인 토지의 공제방식과 가산방식
+appraisal_theory,26,appraisal_theory/26/03,questions,가치이론,부동산 권리와 가치의 배분,,토지사용권 평가
+appraisal_theory,26,appraisal_theory/26/03#q1,subquestions,가치이론,부동산 권리와 가치의 배분,20,장기 토지사용권의 평가 3방식
+appraisal_theory,26,appraisal_theory/26/04,questions,시장·지역·개별분석,시장규제와 부동산시장의 반응,,부동산 조세와 시장반응
+appraisal_theory,26,appraisal_theory/26/04#q1,subquestions,시장·지역·개별분석,시장규제와 부동산시장의 반응,10,보유세와 부동산시장
+appraisal_theory,27,appraisal_theory/27/01,questions,유형별,기업가치 평가,,계속기업가치 평가
+appraisal_theory,27,appraisal_theory/27/01#q1,subquestions,유형별,기업가치 평가,10,기업가치의 구성요소
+appraisal_theory,27,appraisal_theory/27/01#q2,subquestions,유형별,기업가치 평가,20,기업가치 평가방법의 비교
+appraisal_theory,27,appraisal_theory/27/01#q3,subquestions,유형별,기업가치 평가,10,기업가치의 시산가액 조정과 배분
+appraisal_theory,27,appraisal_theory/27/02,questions,목적별,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
+appraisal_theory,27,appraisal_theory/27/02#q1,subquestions,목적별,재무보고와 공정가치 평가,10,공정가치와 시장가치
+appraisal_theory,27,appraisal_theory/27/02#q2,subquestions,감정평가방식,수익방식과 환원율,15,할인율과 최종환원율의 관계
+appraisal_theory,27,appraisal_theory/27/02#q3,subquestions,감정평가방식,비교방식·공시지가기준법,5,공시지가기준법의 그 밖의 요인 보정
+appraisal_theory,27,appraisal_theory/27/03,questions,유형별,환경오염 부동산 평가,,환경오염에 따른 가치하락
+appraisal_theory,27,appraisal_theory/27/03#q1,subquestions,유형별,환경오염 부동산 평가,15,환경피해의 가치하락 요인과 가격원칙
+appraisal_theory,27,appraisal_theory/27/03#q2,subquestions,유형별,환경오염 부동산 평가,5,환경오염의 스티그마 효과
+appraisal_theory,27,appraisal_theory/27/04,questions,시장·지역·개별분석,부동산금융과 평가시장,,금리와 부동산시장
+appraisal_theory,27,appraisal_theory/27/04#q1,subquestions,시장·지역·개별분석,부동산금융과 평가시장,10,기준금리와 부동산시장
+appraisal_theory,28,appraisal_theory/28/01,questions,가치이론,최유효이용과 용도전환,,최유효이용 분석
+appraisal_theory,28,appraisal_theory/28/01#q1,subquestions,가치이론,최유효이용과 용도전환,20,최유효이용의 판정기준과 분석방법
+appraisal_theory,28,appraisal_theory/28/01#q2,subquestions,가치이론,최유효이용과 용도전환,10,나지와 개량부동산의 최유효이용 비교
+appraisal_theory,28,appraisal_theory/28/01#q3,subquestions,감정평가방식,원가방식과 감가이론,10,토지·건물의 원가방식과 감가수정
+appraisal_theory,28,appraisal_theory/28/02,questions,감정평가방식,시산가액 조정·검증,,시산가액 조정
+appraisal_theory,28,appraisal_theory/28/02#q1,subquestions,감정평가방식,시산가액 조정·검증,5,시산가액 조정의 법적 근거
+appraisal_theory,28,appraisal_theory/28/02#q2,subquestions,감정평가방식,시산가액 조정·검증,15,시산가액 조정의 전제와 물건별 주된 방법
+appraisal_theory,28,appraisal_theory/28/02#q3,subquestions,감정평가절차·보고,평가액 결정·보고서·심사,10,감정평가액의 표시방법
+appraisal_theory,28,appraisal_theory/28/03,questions,목적별,정비사업의 종전·종후자산 평가,,정비사업의 종후자산 평가
+appraisal_theory,28,appraisal_theory/28/03#q1,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종후자산의 기준가치
+appraisal_theory,28,appraisal_theory/28/03#q2,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종후자산의 평가방식
+appraisal_theory,28,appraisal_theory/28/04,questions,유형별,영업권·상가권리금 평가,,영업권과 상가권리금
+appraisal_theory,28,appraisal_theory/28/04#q1,subquestions,유형별,영업권·상가권리금 평가,10,영업권과 상가권리금의 비교
+appraisal_theory,29,appraisal_theory/29/01,questions,가치이론,가치발생·형성요인과 가격원칙,,부동산 가격결정과 가치의 3면성
+appraisal_theory,29,appraisal_theory/29/01#q1,subquestions,가치이론,가치발생·형성요인과 가격원칙,10,가치발생요인과 가격결정요인
+appraisal_theory,29,appraisal_theory/29/01#q2,subquestions,가치이론,가치발생·형성요인과 가격원칙,10,가격결정과 가치의 3면성
+appraisal_theory,29,appraisal_theory/29/01#q3,subquestions,감정평가방식,가치추계이론과 감정평가 3방식,20,가치의 3면성과 3방식 6방법
+appraisal_theory,29,appraisal_theory/29/02,questions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,,교통 접근성과 지역분석
+appraisal_theory,29,appraisal_theory/29/02#q1,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,15,역세권의 지역분석
+appraisal_theory,29,appraisal_theory/29/02#q2,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,15,교통 접근성과 용도별 시장반응
+appraisal_theory,29,appraisal_theory/29/03,questions,목적별,재무보고와 공정가치 평가,,재무보고 목적의 공정가치 평가
+appraisal_theory,29,appraisal_theory/29/03#q1,subquestions,목적별,재무보고와 공정가치 평가,5,감정평가와 회계감정의 구분
+appraisal_theory,29,appraisal_theory/29/03#q2,subquestions,목적별,재무보고와 공정가치 평가,15,공정가치·시장가치·장부가치의 비교
+appraisal_theory,29,appraisal_theory/29/04,questions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,,감정평가의 공정성과 독립성
+appraisal_theory,29,appraisal_theory/29/04#q1,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,10,공정성과 독립성의 이론적 근거
+appraisal_theory,30,appraisal_theory/30/01,questions,유형별,택지 평가와 개발법,,택지 평가와 개발법
+appraisal_theory,30,appraisal_theory/30/01#q1,subquestions,유형별,택지 평가와 개발법,10,조성택지의 평가방법
+appraisal_theory,30,appraisal_theory/30/01#q2,subquestions,유형별,택지 평가와 개발법,10,최유효이용과 택지 평가
+appraisal_theory,30,appraisal_theory/30/01#q3,subquestions,유형별,택지 평가와 개발법,20,개발법의 분양수입과 개발비용 할인
+appraisal_theory,30,appraisal_theory/30/02,questions,가치이론,시장가치·시장가치 외 가치,,시장가치와 가치이론
+appraisal_theory,30,appraisal_theory/30/02#q1,subquestions,가치이론,시장가치·시장가치 외 가치,10,시장가치의 최유력가격 개념
+appraisal_theory,30,appraisal_theory/30/02#q2,subquestions,가치이론,시장가치·시장가치 외 가치,10,최고가격과 성립 가능성이 가장 높은 가격
+appraisal_theory,30,appraisal_theory/30/02#q3,subquestions,감정평가방식,가치추계이론과 감정평가 3방식,10,가치이론과 가치추계이론
+appraisal_theory,30,appraisal_theory/30/03,questions,가치이론,시장가치·시장가치 외 가치,,시장가치 외의 가치
+appraisal_theory,30,appraisal_theory/30/03#q1,subquestions,가치이론,시장가치·시장가치 외 가치,20,시장가치 외의 가치 유형
+appraisal_theory,30,appraisal_theory/30/04,questions,목적별,가격공시제도·표준지 평가기준,,부동산 가격공시제도
+appraisal_theory,30,appraisal_theory/30/04#q1,subquestions,목적별,가격공시제도·표준지 평가기준,10,조사·평가와 조사·산정의 비교
+appraisal_theory,31,appraisal_theory/31/01,questions,감정평가의 기초·기능,평가의 의의·기능과 제도,,감정평가의 의의와 필요성
+appraisal_theory,31,appraisal_theory/31/01#q1,subquestions,감정평가의 기초·기능,평가의 의의·기능과 제도,20,기준가치 확정과 복수 감정평가
+appraisal_theory,31,appraisal_theory/31/01#q2,subquestions,감정평가의 기초·기능,평가의 의의·기능과 제도,20,거래가격의 한계와 감정평가의 필요성
+appraisal_theory,31,appraisal_theory/31/02,questions,감정평가방식,비교방식·공시지가기준법,,토지의 공시지가기준법
+appraisal_theory,31,appraisal_theory/31/02#q1,subquestions,목적별,가격공시제도·표준지 평가기준,15,표준지공시지가와 개별공시지가
+appraisal_theory,31,appraisal_theory/31/02#q2,subquestions,감정평가방식,비교방식·공시지가기준법,15,공시지가기준법과 거래사례비교법
+appraisal_theory,31,appraisal_theory/31/03,questions,목적별,정비사업의 종전·종후자산 평가,,재개발 종전자산 평가와 손실보상(현금청산) 평가
+appraisal_theory,31,appraisal_theory/31/03#q1,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종전자산 평가와 현금청산의 기준시점·가액 성격
+appraisal_theory,31,appraisal_theory/31/03#q2,subquestions,목적별,정비사업의 종전·종후자산 평가,10,종전자산 평가와 현금청산 보상평가의 개발이익 반영 여부
+appraisal_theory,31,appraisal_theory/31/04,questions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,,현황기준 원칙과 조건부평가
+appraisal_theory,31,appraisal_theory/31/04#q1,subquestions,감정평가의 기초·기능,평가기준·국제기준과 평가조건,10,현황기준 원칙의 예외
+appraisal_theory,32,appraisal_theory/32/01,questions,시장·지역·개별분석,시장분석·수급 및 시장성,,금리·조세와 부동산 경기변동
+appraisal_theory,32,appraisal_theory/32/01#q1,subquestions,시장·지역·개별분석,부동산금융과 평가시장,20,대출금리와 공간시장·자산시장
+appraisal_theory,32,appraisal_theory/32/01#q2,subquestions,시장·지역·개별분석,시장규제와 부동산시장의 반응,10,양도소득세와 부동산시장
+appraisal_theory,32,appraisal_theory/32/01#q3,subquestions,시장·지역·개별분석,시장분석·수급 및 시장성,10,경기변동과 평가 3방식
+appraisal_theory,32,appraisal_theory/32/02,questions,감정평가절차·보고,감정평가 절차와 대상물건 확인,,감정평가 절차와 직업윤리
+appraisal_theory,32,appraisal_theory/32/02#q1,subquestions,감정평가절차·보고,감정평가 절차와 대상물건 확인,10,감정평가의 업무절차
+appraisal_theory,32,appraisal_theory/32/02#q2,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,20,기본윤리와 업무윤리
+appraisal_theory,32,appraisal_theory/32/03,questions,유형별,광평수 토지 평가,,광평수 토지 평가
+appraisal_theory,32,appraisal_theory/32/03#q1,subquestions,유형별,광평수 토지 평가,10,토지 규모에 따른 감가와 증가
+appraisal_theory,32,appraisal_theory/32/03#q2,subquestions,유형별,광평수 토지 평가,10,단독이용 광평수 토지의 평가방법
+appraisal_theory,32,appraisal_theory/32/04,questions,감정평가절차·보고,감정평가심사와 검토,,감정평가심사와 감정평가검토
+appraisal_theory,32,appraisal_theory/32/04#q1,subquestions,감정평가절차·보고,감정평가심사와 검토,10,감정평가심사와 검토의 비교
+appraisal_theory,33,appraisal_theory/33/01,questions,유형별,지식재산권 평가,,지식재산권 평가
+appraisal_theory,33,appraisal_theory/33/01#q1,subquestions,유형별,지식재산권 평가,10,지식재산권의 유형과 가격자료
+appraisal_theory,33,appraisal_theory/33/01#q2,subquestions,유형별,지식재산권 평가,10,평가 3방식의 성립 근거와 상호관계
+appraisal_theory,33,appraisal_theory/33/01#q3,subquestions,유형별,지식재산권 평가,20,지식재산권의 평가 3방식
+appraisal_theory,33,appraisal_theory/33/02,questions,감정평가방식,수익방식과 환원율,,자본환원율의 결정과 조정
+appraisal_theory,33,appraisal_theory/33/02#q1,subquestions,감정평가방식,수익방식과 환원율,20,투자결합법과 엘우드법
+appraisal_theory,33,appraisal_theory/33/02#q2,subquestions,감정평가방식,수익방식과 환원율,10,자본환원율의 조정
+appraisal_theory,33,appraisal_theory/33/03,questions,목적별,손해액 평가이론,,부동산 손해액 평가
+appraisal_theory,33,appraisal_theory/33/03#q1,subquestions,목적별,손해액 평가이론,10,시장자료에 의한 손해액 산정
+appraisal_theory,33,appraisal_theory/33/03#q2,subquestions,목적별,손해액 평가이론,10,시장자료 부족 시 손해액 추정과 상한
+appraisal_theory,33,appraisal_theory/33/04,questions,유형별,초과토지·잉여토지 평가,,초과토지와 잉여토지
+appraisal_theory,33,appraisal_theory/33/04#q1,subquestions,유형별,초과토지·잉여토지 평가,10,초과토지와 잉여토지의 판정
+appraisal_theory,34,appraisal_theory/34/01,questions,감정평가방식,수익방식과 환원율,,직접환원법과 할인현금흐름분석법
+appraisal_theory,34,appraisal_theory/34/01#q1,subquestions,감정평가방식,수익방식과 환원율,15,직접환원법과 할인현금흐름분석법의 가정
+appraisal_theory,34,appraisal_theory/34/01#q2,subquestions,감정평가방식,수익방식과 환원율,15,수익환원법의 투하자본 회수
+appraisal_theory,34,appraisal_theory/34/01#q3,subquestions,감정평가방식,수익방식과 환원율,10,확률적 할인현금흐름분석법
+appraisal_theory,34,appraisal_theory/34/02,questions,목적별,분양가상한제와 평가사의 역할,,택지비 평가와 감정평가서 심사
+appraisal_theory,34,appraisal_theory/34/02#q1,subquestions,목적별,분양가상한제와 평가사의 역할,15,택지비 평가의 기준가치
+appraisal_theory,34,appraisal_theory/34/02#q2,subquestions,감정평가방식,비교방식·공시지가기준법,15,그 밖의 요인 보정과 지역요인 비교
+appraisal_theory,34,appraisal_theory/34/03,questions,목적별,담보·보상·경매·정비·재무보고의 평가목적,,담보평가의 독립성과 심사
+appraisal_theory,34,appraisal_theory/34/03#q1,subquestions,감정평가의 기초·기능,직업윤리·독립성·전문가 판단,10,감정평가의 공정성과 독립성
+appraisal_theory,34,appraisal_theory/34/03#q2,subquestions,감정평가절차·보고,감정평가심사와 검토,10,담보평가서 심사자의 역할
+appraisal_theory,34,appraisal_theory/34/04,questions,감정평가절차·보고,자료수집·확인과 자료의 적격성,,거래사례의 적격성
+appraisal_theory,34,appraisal_theory/34/04#q1,subquestions,감정평가절차·보고,자료수집·확인과 자료의 적격성,10,거래사례의 수집·선정 요건
+appraisal_theory,35,appraisal_theory/35/01,questions,감정평가방식,원가방식과 감가이론,,원가법의 재조달원가와 감가수정
+appraisal_theory,35,appraisal_theory/35/01#q1,subquestions,감정평가방식,원가방식과 감가이론,15,재생산원가의 구성과 산정
+appraisal_theory,35,appraisal_theory/35/01#q2,subquestions,감정평가방식,원가방식과 감가이론,10,감가수정과 회계상 감가상각
+appraisal_theory,35,appraisal_theory/35/01#q3,subquestions,감정평가방식,원가방식과 감가이론,15,건물의 감가요인
+appraisal_theory,35,appraisal_theory/35/02,questions,유형별,토지·건물의 평가단위와 일단지,,토지·건물의 개별평가와 일괄평가
+appraisal_theory,35,appraisal_theory/35/02#q1,subquestions,유형별,토지·건물의 평가단위와 일단지,10,토지·건물의 개별평가 원칙
+appraisal_theory,35,appraisal_theory/35/02#q2,subquestions,유형별,토지·건물의 평가단위와 일단지,10,토지·건물의 일괄평가 요건
+appraisal_theory,35,appraisal_theory/35/02#q3,subquestions,유형별,토지·건물의 평가단위와 일단지,10,평가단위별 평가방법
+appraisal_theory,35,appraisal_theory/35/03,questions,응용,상담·자문 및 투자분석,,탁상자문
+appraisal_theory,35,appraisal_theory/35/03#q1,subquestions,응용,상담·자문 및 투자분석,10,탁상자문의 개념과 방식
+appraisal_theory,35,appraisal_theory/35/03#q2,subquestions,응용,상담·자문 및 투자분석,10,탁상자문과 감정평가의 구분
+appraisal_theory,35,appraisal_theory/35/04,questions,가치이론,가치발생·형성요인과 가격원칙,,ESG와 건물가치
+appraisal_theory,35,appraisal_theory/35/04#q1,subquestions,가치이론,가치발생·형성요인과 가격원칙,10,친환경 인증 건물의 가치형성요인
+appraisal_theory,36,appraisal_theory/36/01,questions,유형별,토지·건물의 평가단위와 일단지,,토지의 일단지 판정과 최유효이용
+appraisal_theory,36,appraisal_theory/36/01#q1,subquestions,유형별,토지·건물의 평가단위와 일단지,15,일단지의 성립요건
+appraisal_theory,36,appraisal_theory/36/01#q2,subquestions,가치이론,최유효이용과 용도전환,15,최유효이용의 경제적 타당성
+appraisal_theory,36,appraisal_theory/36/01#q3,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,10,거래사례를 통한 지역 지가수준 분석
+appraisal_theory,36,appraisal_theory/36/02,questions,목적별,담보·보상·경매·정비·재무보고의 평가목적,,평가목적별 경제적 가치 판정
+appraisal_theory,36,appraisal_theory/36/02#q1,subquestions,목적별,담보·보상·경매·정비·재무보고의 평가목적,10,경제적 가치와 가치판정의 의의
+appraisal_theory,36,appraisal_theory/36/02#q2,subquestions,목적별,담보·보상·경매·정비·재무보고의 평가목적,20,공시지가·보상·종전자산 평가의 가치판정
+appraisal_theory,36,appraisal_theory/36/03,questions,시장·지역·개별분석,부동산금융과 평가시장,,경기침체와 부동산금융·평가
+appraisal_theory,36,appraisal_theory/36/03#q1,subquestions,시장·지역·개별분석,부동산금융과 평가시장,10,부동산 프로젝트금융의 부실위험
+appraisal_theory,36,appraisal_theory/36/03#q2,subquestions,시장·지역·개별분석,시장분석·수급 및 시장성,10,경기침체기의 거래사례비교법
+appraisal_theory,36,appraisal_theory/36/04,questions,시장·지역·개별분석,시장규제와 부동산시장의 반응,,토지거래 규제와 시장반응
+appraisal_theory,36,appraisal_theory/36/04#q1,subquestions,시장·지역·개별분석,시장규제와 부동산시장의 반응,10,토지거래허가제와 부동산시장
+appraisal_theory,37,appraisal_theory/37/01,questions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,,지역분석과 표준지공시지가
+appraisal_theory,37,appraisal_theory/37/01#q1,subquestions,시장·지역·개별분석,지역분석·인근지역과 동일수급권,20,지역분석의 목적과 절차
+appraisal_theory,37,appraisal_theory/37/01#q2,subquestions,목적별,가격공시제도·표준지 평가기준,20,표준지공시지가의 평가기준
+appraisal_theory,37,appraisal_theory/37/02,questions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,,감정평가액의 평활화와 시차
+appraisal_theory,37,appraisal_theory/37/02#q1,subquestions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,15,평활화의 시장 요인과 평가사 의사결정
+appraisal_theory,37,appraisal_theory/37/02#q2,subquestions,시장·지역·개별분석,시장변동·평가시차와 신뢰성,15,시장가치 반영 시차와 평가의 신뢰성
+appraisal_theory,37,appraisal_theory/37/03,questions,가치이론,가치발생·형성요인과 가격원칙,,가치형성요인과 회귀분석
+appraisal_theory,37,appraisal_theory/37/03#q1,subquestions,가치이론,가치발생·형성요인과 가격원칙,10,가치형성요인의 인과관계
+appraisal_theory,37,appraisal_theory/37/03#q2,subquestions,응용,대량평가·회귀분석과 자동산정,10,회귀분석의 자료선정과 결과 해석
+appraisal_theory,37,appraisal_theory/37/04,questions,감정평가절차·보고,감정평가 절차와 대상물건 확인,,대상물건의 확인과 물적 불일치
+appraisal_theory,37,appraisal_theory/37/04#q1,subquestions,감정평가절차·보고,감정평가 절차와 대상물건 확인,10,토지·건물의 물적 불일치 처리
+compensation_law,25,compensation_law/25/01,questions,도시 및 주거환경정비법,조합설립인가,,재개발 조합설립인가와 재결에 대한 쟁송
+compensation_law,25,compensation_law/25/01#q1,subquestions,도시 및 주거환경정비법,조합설립인가,20,조합설립인가의 법적 성질과 쟁송
+compensation_law,25,compensation_law/25/01#q2,subquestions,행정구제법(행정소송법),취소소송의 대상적격,20,수용재결과 이의재결의 대상적격
+compensation_law,25,compensation_law/25/02,questions,부동산 가격공시에 관한 법률,공시가격의 불복과 하자승계,,표준지공시지가 결정에 대한 불복
+compensation_law,25,compensation_law/25/02#q1,subquestions,행정구제법(행정소송법),원고적격과 협의의 소익,15,취소소송의 원고적격
+compensation_law,25,compensation_law/25/02#q2,subquestions,행정구제법(행정소송법),소송참가와 판결의 효력,15,제3자의 소송참가와 취소판결의 효력
+compensation_law,25,compensation_law/25/03,questions,국가배상법,국가배상,,재판작용과 국가배상
+compensation_law,25,compensation_law/25/03#q1,subquestions,국가배상법,국가배상,20,재판작용과 국가배상
+compensation_law,25,compensation_law/25/04,questions,토지보상법,협의취득과 협의성립 확인,,사업인정 전후의 협의와 협의취득
+compensation_law,25,compensation_law/25/04#q1,subquestions,토지보상법,협의취득과 협의성립 확인,10,사업인정 전후의 협의와 협의취득
+compensation_law,26,compensation_law/26/01,questions,행정법 일반,행정입법,,행정입법·평가기준의 대외적 구속력
+compensation_law,26,compensation_law/26/01#q1,subquestions,행정법 일반,행정입법,20,행정입법·평가기준의 대외적 구속력
+compensation_law,26,compensation_law/26/01#q2,subquestions,토지보상법,이의신청·취소소송·보상금 증감소송,20,보상금 증감소송
+compensation_law,26,compensation_law/26/02,questions,토지보상법,이주대책·생활보상,,무허가건축물과 주거이전비 보상
+compensation_law,26,compensation_law/26/02#q1,subquestions,토지보상법,지장물 보상,10,무허가건축물의 보상 범위
+compensation_law,26,compensation_law/26/02#q2,subquestions,토지보상법,이주대책·생활보상,20,주거이전비 지급요건
+compensation_law,26,compensation_law/26/03,questions,토지보상법,잔여지·잔여건축물 보상과 수용청구,,잔여지 공사비 보상
+compensation_law,26,compensation_law/26/03#q1,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,10,잔여지 공사비 보상
+compensation_law,26,compensation_law/26/03#q2,subquestions,토지보상법,손실보상청구와 재결전치,10,손실보상청구와 재결전치
+compensation_law,26,compensation_law/26/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가방법과 평가기준,,토지의 감정평가방법과 적용기준
+compensation_law,26,compensation_law/26/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가방법과 평가기준,10,토지의 감정평가방법과 적용기준
+compensation_law,27,compensation_law/27/01,questions,행정절차법,행정절차,,거부처분의 절차적 적법성
+compensation_law,27,compensation_law/27/01#q1,subquestions,행정절차법,행정절차,20,사전통지와 이유제시
+compensation_law,27,compensation_law/27/01#q2,subquestions,행정구제법(행정소송법),처분사유의 추가·변경,20,처분사유의 추가·변경
+compensation_law,27,compensation_law/27/02,questions,행정구제법(행정소송법),이의신청·취소소송·보상금 증감소송,,수용재결에 대한 불복
+compensation_law,27,compensation_law/27/02#q1,subquestions,토지보상법,이의신청·취소소송·보상금 증감소송,10,재결에 대한 이의신청
+compensation_law,27,compensation_law/27/02#q2,subquestions,행정구제법(행정소송법),항고·당사자소송의 선택 및 요건,20,재결취소소송의 피고적격
+compensation_law,27,compensation_law/27/03,questions,행정구제법(행정소송법),사업인정과 수용재결 간 하자승계,,사업인정과 수용재결 간 하자승계
+compensation_law,27,compensation_law/27/03#q1,subquestions,행정구제법(행정소송법),사업인정과 수용재결 간 하자승계,20,사업인정과 수용재결 간 하자승계
+compensation_law,27,compensation_law/27/04,questions,감정평가 및 감정평가사에 관한 법률,원고적격과 협의의 소익,,취소소송의 협의의 소익
+compensation_law,27,compensation_law/27/04#q1,subquestions,행정구제법(행정소송법),원고적격과 협의의 소익,10,취소소송의 협의의 소익
+compensation_law,28,compensation_law/28/01,questions,행정구제법(행정소송법),수용·사용재결과 재결신청청구,,수용재결의 위법사유
+compensation_law,28,compensation_law/28/01#q1,subquestions,행정구제법(행정소송법),사업인정과 수용재결 간 하자승계,20,사업인정과 수용재결 간 하자승계
+compensation_law,28,compensation_law/28/01#q2,subquestions,토지보상법,공용수용·사업인정·공공필요,10,사업시행자의 사업수행능력과 수용요건
+compensation_law,28,compensation_law/28/01#q3,subquestions,토지보상법,토지보상 평가기준과 개발이익 배제,10,공법상 제한을 받는 토지의 보상평가
+compensation_law,28,compensation_law/28/02,questions,토지보상법,이주대책·생활보상,,이주대책 대상자 선정
+compensation_law,28,compensation_law/28/02#q1,subquestions,토지보상법,이주대책·생활보상,15,이주대책 선정기준과 재량통제
+compensation_law,28,compensation_law/28/02#q2,subquestions,행정구제법(행정소송법),항고·당사자소송의 선택 및 요건,15,이주대책 대상자 선정에 대한 불복
+compensation_law,28,compensation_law/28/03,questions,도시 및 주거환경정비법,매도청구와 수용재결,,사실상 도로의 매도청구와 수용재결 비교
+compensation_law,28,compensation_law/28/03#q1,subquestions,도시 및 주거환경정비법,매도청구와 수용재결,10,매도청구소송과 보상금 증감소송
+compensation_law,28,compensation_law/28/03#q2,subquestions,도시 및 주거환경정비법,매도청구와 수용재결,10,매도청구 시가와 수용보상액의 평가기준
+compensation_law,28,compensation_law/28/04,questions,토지보상법,토지보상 평가기준과 개발이익 배제,,토지보상과 개발이익 배제
+compensation_law,28,compensation_law/28/04#q1,subquestions,토지보상법,토지보상 평가기준과 개발이익 배제,10,토지보상과 개발이익 배제
+compensation_law,29,compensation_law/29/01,questions,토지보상법,이주대책·생활보상,,주거이전비 지급요건
+compensation_law,29,compensation_law/29/01#q1,subquestions,토지보상법,이주대책·생활보상,30,주거이전비 청구권의 포기
+compensation_law,29,compensation_law/29/01#q2,subquestions,토지보상법,사업구역 밖 간접손실보상,10,사업구역 밖 영업손실보상
+compensation_law,29,compensation_law/29/02,questions,감정평가 및 감정평가사에 관한 법률,지도·감독·징계·벌칙과 구제,,감정평가사 징계절차
+compensation_law,29,compensation_law/29/02#q1,subquestions,감정평가 및 감정평가사에 관한 법률,지도·감독·징계·벌칙과 구제,20,감정평가사 징계절차
+compensation_law,29,compensation_law/29/02#q2,subquestions,행정구제법(행정소송법),처분사유의 추가·변경,10,처분사유의 추가·변경
+compensation_law,29,compensation_law/29/03,questions,부동산 가격공시에 관한 법률,개별공시지가 산정과 정정,,개별공시지가 산정과 토지가격비준표
+compensation_law,29,compensation_law/29/03#q1,subquestions,부동산 가격공시에 관한 법률,개별공시지가 산정과 정정,20,개별공시지가 산정과 토지가격비준표
+compensation_law,29,compensation_law/29/04,questions,부동산 가격공시에 관한 법률,부동산가격공시위원회,,중앙부동산가격공시위원회의 구성과 기능
+compensation_law,29,compensation_law/29/04#q1,subquestions,부동산 가격공시에 관한 법률,부동산가격공시위원회,10,중앙부동산가격공시위원회의 구성과 기능
+compensation_law,30,compensation_law/30/01,questions,행정구제법(행정소송법),공시가격의 불복과 하자승계,,개별공시지가 정정과 불복
+compensation_law,30,compensation_law/30/01#q1,subquestions,행정구제법(행정소송법),취소소송의 제소기간,15,개별공시지가 취소소송의 제소기간
+compensation_law,30,compensation_law/30/01#q2,subquestions,부동산 가격공시에 관한 법률,개별공시지가 산정과 정정,10,개별공시지가의 직권정정
+compensation_law,30,compensation_law/30/01#q3,subquestions,행정법 일반,행정행위,15,행정행위의 하자 치유
+compensation_law,30,compensation_law/30/02,questions,토지보상법,잔여지·잔여건축물 보상과 수용청구,,잔여지·잔여건축물 손실보상
+compensation_law,30,compensation_law/30/02#q1,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,10,잔여지 공사비 보상
+compensation_law,30,compensation_law/30/02#q2,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,20,잔여지·잔여건축물 가치하락의 보상청구
+compensation_law,30,compensation_law/30/03,questions,토지보상법,사업구역 밖 간접손실보상,,사업구역 밖 간접손실보상
+compensation_law,30,compensation_law/30/03#q1,subquestions,토지보상법,사업구역 밖 간접손실보상,20,사업구역 밖 간접손실보상
+compensation_law,30,compensation_law/30/04,questions,토지보상법,협의취득과 협의성립 확인,,협의전치와 협의성립 확인
+compensation_law,30,compensation_law/30/04#q1,subquestions,토지보상법,협의취득과 협의성립 확인,10,협의전치와 협의성립 확인
+compensation_law,31,compensation_law/31/01,questions,토지보상법,이의신청·취소소송·보상금 증감소송,,보상금 증감소송
+compensation_law,31,compensation_law/31/01#q1,subquestions,토지보상법,이의신청·취소소송·보상금 증감소송,15,보상금 증감소송
+compensation_law,31,compensation_law/31/01#q2,subquestions,토지보상법,토지보상 평가기준과 개발이익 배제,10,공법상 제한을 받는 토지의 보상평가
+compensation_law,31,compensation_law/31/01#q3,subquestions,토지보상법,공용수용·사업인정·공공필요,15,공물의 수용과 공익의 비교형량
+compensation_law,31,compensation_law/31/02,questions,국가배상법,국가배상,,공시지가 오류와 국가배상
+compensation_law,31,compensation_law/31/02#q1,subquestions,부동산 가격공시에 관한 법률,개별공시지가 산정과 정정,5,개별공시지가의 정정사유
+compensation_law,31,compensation_law/31/02#q2,subquestions,행정구제법(행정소송법),취소소송의 제소기간,10,취소소송의 대상과 제소기간
+compensation_law,31,compensation_law/31/02#q3,subquestions,국가배상법,국가배상,15,국가배상과 상당인과관계
+compensation_law,31,compensation_law/31/03,questions,감정평가 및 감정평가사에 관한 법률,감정평가업무의 범위와 자격,,감정평가업무의 범위와 무자격 평가
+compensation_law,31,compensation_law/31/03#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가업무의 범위와 자격,20,감정평가업무의 범위와 무자격 평가
+compensation_law,31,compensation_law/31/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가방법과 평가기준,,감정평가 기준과 타당성조사
+compensation_law,31,compensation_law/31/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가방법과 평가기준,10,감정평가 기준과 타당성조사
+compensation_law,32,compensation_law/32/01,questions,토지보상법,수용·사용재결과 재결신청청구,,재결신청청구와 재결전치
+compensation_law,32,compensation_law/32/01#q1,subquestions,토지보상법,수용·사용재결과 재결신청청구,15,재결신청 부작위에 대한 구제
+compensation_law,32,compensation_law/32/01#q2,subquestions,토지보상법,손실보상청구와 재결전치,10,농업손실보상과 재결전치
+compensation_law,32,compensation_law/32/01#q3,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,15,잔여지수용청구권
+compensation_law,32,compensation_law/32/02,questions,행정구제법(행정소송법),공시가격의 불복과 하자승계,,개별공시지가 결정에 대한 불복
+compensation_law,32,compensation_law/32/02#q1,subquestions,행정구제법(행정소송법),취소소송의 제소기간,10,개별공시지가 취소소송의 제소기간
+compensation_law,32,compensation_law/32/02#q2,subquestions,행정구제법(행정소송법),공시가격의 불복과 하자승계,20,공시지가와 수용보상 간 하자승계
+compensation_law,32,compensation_law/32/03,questions,행정구제법(행정소송법),재량처분의 사법심사,,과징금 부과처분의 사법심사
+compensation_law,32,compensation_law/32/03#q1,subquestions,행정구제법(행정소송법),취소소송의 대상적격,10,변경처분과 취소소송의 대상
+compensation_law,32,compensation_law/32/03#q2,subquestions,행정구제법(행정소송법),소송참가와 판결의 효력,10,재량처분의 일부취소
+compensation_law,32,compensation_law/32/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 직무상 의무,,감정평가법인등의 성실의무
+compensation_law,32,compensation_law/32/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 직무상 의무,10,감정평가법인등의 성실의무
+compensation_law,33,compensation_law/33/01,questions,토지보상법,항고·당사자소송의 선택 및 요건,,손실보상청구의 소송형태
+compensation_law,33,compensation_law/33/01#q1,subquestions,도시 및 주거환경정비법,분양신청 통지와 이전고시,10,분양신청 통지 하자와 이전고시 효력 발생 전후의 수용재결 취소
+compensation_law,33,compensation_law/33/01#q2,subquestions,토지보상법,토지보상 평가기준과 개발이익 배제,10,사실상 사도의 인정요건과 보상평가
+compensation_law,33,compensation_law/33/01#q3,subquestions,행정구제법(행정소송법),항고·당사자소송의 선택 및 요건,20,주거이전비 청구의 소송형태
+compensation_law,33,compensation_law/33/02,questions,행정법 일반,행정입법,,행정입법·평가기준의 대외적 구속력
+compensation_law,33,compensation_law/33/02#q1,subquestions,행정법 일반,행정입법,20,행정입법·평가기준의 대외적 구속력
+compensation_law,33,compensation_law/33/02#q2,subquestions,행정구제법(행정심판법),공시지가 이의신청과 행정심판,10,공시지가 이의신청과 행정심판
+compensation_law,33,compensation_law/33/03,questions,행정절차법,행정절차,,자격취소와 청문절차
+compensation_law,33,compensation_law/33/03#q1,subquestions,행정절차법,행정절차,20,자격취소와 청문절차
+compensation_law,33,compensation_law/33/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 손해배상책임과 보장조치,,감정평가법인등의 손해배상책임
+compensation_law,33,compensation_law/33/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 손해배상책임과 보장조치,10,감정평가법인등의 손해배상책임
+compensation_law,34,compensation_law/34/01,questions,행정구제법(행정소송법),이의신청·취소소송·보상금 증감소송,,수용재결에 대한 불복
+compensation_law,34,compensation_law/34/01#q1,subquestions,토지보상법,공용수용·사업인정·공공필요,10,사업인정과 고시의 법적 성질
+compensation_law,34,compensation_law/34/01#q2,subquestions,행정구제법(행정소송법),취소소송의 대상적격,20,수용재결과 이의재결의 대상적격
+compensation_law,34,compensation_law/34/01#q3,subquestions,행정구제법(행정소송법),이의신청·취소소송·보상금 증감소송,10,보상금 증감소송
+compensation_law,34,compensation_law/34/02,questions,행정구제법(행정심판법),공시가격의 불복과 하자승계,,개별공시지가 결정에 대한 불복
+compensation_law,34,compensation_law/34/02#q1,subquestions,행정구제법(행정심판법),공시지가 이의신청과 행정심판,15,공시지가 이의신청과 행정심판
+compensation_law,34,compensation_law/34/02#q2,subquestions,행정구제법(행정소송법),공시가격의 불복과 하자승계,15,공시지가와 과세처분 간 하자승계
+compensation_law,34,compensation_law/34/03,questions,행정구제법(행정소송법),집행정지,,징계처분의 집행정지
+compensation_law,34,compensation_law/34/03#q1,subquestions,행정구제법(행정소송법),집행정지,20,징계처분의 집행정지
+compensation_law,34,compensation_law/34/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가사사무소 개설과 사무직원,,감정평가사사무소 개설요건
+compensation_law,34,compensation_law/34/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가사사무소 개설과 사무직원,10,감정평가사사무소 개설요건
+compensation_law,35,compensation_law/35/01,questions,토지보상법,환매권과 사업변경,,환매권 행사와 환매대금
+compensation_law,35,compensation_law/35/01#q1,subquestions,토지보상법,환매권과 사업변경,15,환매권과 환매대금 증액청구의 법적 성질
+compensation_law,35,compensation_law/35/01#q2,subquestions,토지보상법,환매권과 사업변경,10,환매대금 지급과 동시이행
+compensation_law,35,compensation_law/35/01#q3,subquestions,행정기본법,처분의 효력,15,행정행위의 공정력과 민사소송의 선결문제
+compensation_law,35,compensation_law/35/02,questions,행정구제법(행정소송법),공시가격의 불복과 하자승계,,개별공시지가 정정과 불복
+compensation_law,35,compensation_law/35/02#q1,subquestions,행정구제법(행정소송법),취소소송의 대상적격,15,정정신청 거부의 처분성
+compensation_law,35,compensation_law/35/02#q2,subquestions,행정구제법(행정소송법),공시가격의 불복과 하자승계,15,개별공시지가 정정의 소급효
+compensation_law,35,compensation_law/35/03,questions,감정평가 및 감정평가사에 관한 법률,지도·감독·징계·벌칙과 구제,,감정평가사 징계와 재량통제
+compensation_law,35,compensation_law/35/03#q1,subquestions,행정구제법(행정소송법),소송참가와 판결의 효력,10,재량처분의 일부취소
+compensation_law,35,compensation_law/35/03#q2,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 직무상 의무,10,감정평가법인등의 성실의무
+compensation_law,35,compensation_law/35/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 손해배상책임과 보장조치,,손해배상책임 보장조치와 제재
+compensation_law,35,compensation_law/35/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가법인등의 손해배상책임과 보장조치,10,손해배상책임 보장조치와 제재
+compensation_law,36,compensation_law/36/01,questions,토지보상법,공용수용·사업인정·공공필요,,공용수용의 공공필요와 수용권
+compensation_law,36,compensation_law/36/01#q1,subquestions,토지보상법,협의취득과 협의성립 확인,10,사업인정 전후의 협의와 협의취득
+compensation_law,36,compensation_law/36/01#q2,subquestions,토지보상법,공용수용·사업인정·공공필요,20,공용수용의 공공필요와 수용권
+compensation_law,36,compensation_law/36/01#q3,subquestions,토지보상법,영업손실보상,10,영업손실보상 요건
+compensation_law,36,compensation_law/36/02,questions,행정구제법(행정소송법),공시가격의 불복과 하자승계,,공시지가 결정에 대한 불복
+compensation_law,36,compensation_law/36/02#q1,subquestions,행정구제법(행정소송법),공시가격의 불복과 하자승계,20,공시지가와 수용보상 간 하자승계
+compensation_law,36,compensation_law/36/02#q2,subquestions,행정구제법(행정소송법),취소소송의 제소기간,10,개별공시지가 취소소송의 제소기간
+compensation_law,36,compensation_law/36/03,questions,행정구제법(행정소송법),취소소송의 대상적격,,변경처분과 취소소송의 대상
+compensation_law,36,compensation_law/36/03#q1,subquestions,행정구제법(행정소송법),취소소송의 대상적격,10,변경처분과 취소소송의 대상
+compensation_law,36,compensation_law/36/03#q2,subquestions,감정평가 및 감정평가사에 관한 법률,지도·감독·징계·벌칙과 구제,10,업무정지 대체 과징금의 부과·징수
+compensation_law,36,compensation_law/36/04,questions,행정구제법(행정소송법),취소소송의 대상적격,,행정행위로서의 인가와 기본행위의 하자
+compensation_law,36,compensation_law/36/04#q1,subquestions,행정구제법(행정소송법),취소소송의 대상적격,10,행정행위로서의 인가와 기본행위의 하자
+compensation_law,37,compensation_law/37/01,questions,토지보상법,잔여지·잔여건축물 보상과 수용청구,,잔여지·잔여건축물 손실보상
+compensation_law,37,compensation_law/37/01#q1,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,15,잔여건축물 가치하락·공사비 보상과 재결전치
+compensation_law,37,compensation_law/37/01#q2,subquestions,토지보상법,잔여지·잔여건축물 보상과 수용청구,10,잔여지수용청구와 가치하락 보상
+compensation_law,37,compensation_law/37/01#q3,subquestions,행정구제법(행정소송법),항고·당사자소송의 선택 및 요건,15,사업구역 밖 손실의 보상 대상 여부와 피고·소송 형태
+compensation_law,37,compensation_law/37/02,questions,행정구제법(행정소송법),공시가격의 불복과 하자승계,,공시지가와 과세처분 간 하자승계
+compensation_law,37,compensation_law/37/02#q1,subquestions,행정구제법(행정소송법),공시가격의 불복과 하자승계,20,공시지가와 과세처분 간 하자승계
+compensation_law,37,compensation_law/37/02#q2,subquestions,감정평가 및 감정평가사에 관한 법률,지도·감독·징계·벌칙과 구제,10,감정평가법인과 감정평가사의 벌칙·행정제재
+compensation_law,37,compensation_law/37/03,questions,행정법 일반,행정입법,,행정입법·주택가격비준표와 산정지침의 구속력
+compensation_law,37,compensation_law/37/03#q1,subquestions,행정법 일반,행정입법,20,행정입법·주택가격비준표와 산정지침의 구속력
+compensation_law,37,compensation_law/37/04,questions,감정평가 및 감정평가사에 관한 법률,감정평가사사무소 개설과 사무직원,,감정평가 사무직원의 결격사유
+compensation_law,37,compensation_law/37/04#q1,subquestions,감정평가 및 감정평가사에 관한 법률,감정평가사사무소 개설과 사무직원,10,감정평가 사무직원의 결격사유

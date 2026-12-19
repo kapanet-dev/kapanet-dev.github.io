@@ -102,7 +102,24 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
+.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) {
+  margin: .6rem 0 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .6rem;
+}
+
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
 .exam-scroll {
+  container-type: inline-size;
   max-width: 100%;
   overflow-x: auto;
   margin-block: 1rem;
@@ -113,20 +130,37 @@
 .md-typeset .exam-stats {
   width: 100%;
   border-spacing: 0;
+  border-collapse: separate;
+  --grid-line: color-mix(in srgb, var(--md-default-fg-color) 22%, var(--md-default-bg-color));
+  --grid-header: color-mix(in srgb, var(--md-default-fg-color) 6%, var(--md-default-bg-color));
   font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
 .exam-stats caption {
+  position: sticky;
+  left: 0;
+  max-width: 100cqw;
   text-align: left;
   padding-block: .5rem;
   font-weight: 700;
 }
 .exam-stats :is(th, td) {
   padding: .55rem;
-  text-align: right;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: center;
+  vertical-align: middle;
+  border-inline-end: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
 }
-.exam-stats th:first-child {
+.exam-stats tr > :first-child:not([scope="row"]),
+.exam-stats:not(:has(.exam-area)) th[scope="row"] {
+  border-inline-start: 1px solid var(--grid-line);
+}
+.exam-stats thead th {
+  border-top: 1px solid var(--grid-line);
+  white-space: nowrap;
+}
+.exam-stats:not(:has(.exam-area)) th:first-child,
+.exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
   position: sticky;
   left: 0;
   background: var(--md-default-bg-color);
@@ -135,10 +169,151 @@
   overflow-wrap: anywhere;
 }
 .exam-stats td {
-  min-width: 4rem;
-  background: linear-gradient(var(--md-typeset-a-color) 0 0)
-    left bottom / var(--share) .16rem no-repeat;
+  min-width: 3.5rem;
+  background-color: color-mix(in srgb, var(--md-typeset-a-color) calc(var(--share, 0%) * .26), transparent);
+}
+.exam-stats:has(.exam-area) thead th[scope="col"],
+.exam-stats:not(:has(.exam-area)) thead th[scope="col"],
+.exam-stats .exam-area {
+  background-color: var(--grid-header);
+}
+.exam-stats th[scope="row"] + td,
+.exam-stats tbody:last-child tr:last-child > :is(th, td) {
+  background-color: var(--kapa-card-bg);
+  font-weight: 700;
 }
 .exam-stats tbody tr:hover {
   background-color: var(--md-default-fg-color--lightest);
+}
+.exam-stats:has(.exam-area) :is(thead th:first-child, .exam-area) {
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 5rem;
+  width: clamp(5rem, 26vw, 10rem);
+  vertical-align: top;
+}
+.exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
+  min-width: clamp(5rem, 40cqw, 13rem);
+  width: clamp(5rem, 40cqw, 13rem);
+  max-width: clamp(5rem, 40cqw, 13rem);
+}
+
+@container (max-width: 24rem) {
+  .exam-stats :is(th, td) { padding: .4rem .25rem; }
+  .exam-stats td { min-width: 2.5rem; }
+  .exam-stats:has(.exam-area) :is(thead th:first-child, .exam-area) {
+    width: 3.5rem;
+    min-width: 3.5rem;
+  }
+}
+
+.md-typeset .exam-guide-table {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.md-typeset .exam-guide-table th[scope="col"]:last-child { width: 50%; }
+.md-typeset .exam-guide-table :is(th, td) { text-align: left; vertical-align: top; }
+
+.exam-items li {
+  overflow-wrap: anywhere;
+}
+.exam-items .exam-issue {
+  margin-block: .25rem .5rem;
+  padding-inline-start: .75rem;
+  border-inline-start: .15rem solid var(--md-typeset-a-color);
+}
+.exam-items summary:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+}
+
+.md-typeset .exam-stats a.exam-round {
+  display: inline-block;
+  padding: .25rem .1rem;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.exam-stats a.exam-round:focus-visible { outline: 2px solid currentColor; }
+
+.exam-path {
+  display: block;
+  margin-top: .15rem;
+  font-size: .9em;
+  line-height: 1.45;
+  font-weight: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.exam-path-short { margin-inline-start: .3em; }
+.md-typeset .exam-stats :is(.exam-path, .exam-path-short) a {
+  color: var(--md-default-fg-color--light);
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+}
+.md-typeset .exam-stats :is(.exam-path, .exam-path-short) a:is(:hover, :focus-visible) {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .kapa-hubs ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.md-typeset .kapa-audiences ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.md-typeset :is(.kapa-audiences, .kapa-hubs) a {
+  height: 100%;
+  display: block;
+  padding: .75rem .45rem;
+  text-align: center;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.kapa-audiences em {
+  color: var(--md-default-fg-color);
+  font-style: normal;
+  font-size: .82em;
+  font-weight: 400;
+}
+
+.md-typeset .kapa-skills-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .2rem;
+  margin: -.45rem 0 1rem;
+  padding: .2rem;
+  border: 1px solid var(--kapa-card-border);
+  border-radius: .55rem;
+  background: var(--kapa-card-bg);
+}
+.md-typeset .kapa-skills-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: .35rem;
+  color: var(--md-typeset-color);
+  text-decoration: none;
+  text-align: center;
+  word-break: keep-all;
+  font-size: .74rem;
+  font-weight: 600;
+}
+.md-typeset .kapa-skills-nav a[aria-current="page"] {
+  background: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+  font-weight: 700;
+}
+.md-typeset .kapa-skills-nav a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media print {
+  .kapa-skills-nav { display: none; }
 }

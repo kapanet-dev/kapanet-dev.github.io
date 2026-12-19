@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+subject,round,group_id,child_ids,points,source,source_line,allocation,major,minor
+appraisal_practice,33,appraisal_practice/33/02#q3,appraisal_practice/33/02#q3.1|appraisal_practice/33/02#q3.2,10,second/appraisal_practice/33/02.tex,24,topic,기초,거래사례비교법·임대사례비교법

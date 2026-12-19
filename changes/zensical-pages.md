@@ -1,0 +1,1 @@
+- Pages에서 MkDocs와 Zensical을 한 번씩 빌드하고 비교 검증을 통과한 Zensical 결과를 배포합니다.
