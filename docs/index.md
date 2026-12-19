@@ -46,7 +46,7 @@
 
 ### 스킬 { #skill-links }
 
-[스킬 목록](https://kapanet-dev.github.io/kapa_skills/) · [도구 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)
+[스킬 안내](skills.md) · [도구 비교](https://github.com/kapanet-dev/agent-kit/tree/main/tools)
 
 **기본 설치와 선택 거래 조회**{ #_2 }
 

@@ -105,6 +105,16 @@ def snapshot(root, origin, candidate):
 
     if candidate:
         check_hubs(pages[origin], origin)
+        skills = pages[urljoin(origin, "skills/")].select(".kapa-skills-nav a")
+        if [a["href"] for a in skills] != [
+            urljoin(origin, path)
+            for path in (
+                "skills/",
+                "kapa_skills/docs/PRACTITIONER/",
+                "kapa_skills/skills-index/",
+            )
+        ] or [a.get("aria-current") for a in skills] != ["page", None, None]:
+            raise ValueError("Check skills navigation and current page")
         guide = urljoin(origin, "practitioners/")
         links = {
             urljoin(guide, a["href"]) for a in pages[guide].select("article a[href]")

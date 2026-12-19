@@ -282,3 +282,38 @@
   font-size: .82em;
   font-weight: 400;
 }
+
+.md-typeset .kapa-skills-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .2rem;
+  margin: -.45rem 0 1rem;
+  padding: .2rem;
+  border: 1px solid var(--kapa-card-border);
+  border-radius: .55rem;
+  background: var(--kapa-card-bg);
+}
+.md-typeset .kapa-skills-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: .35rem;
+  color: var(--md-typeset-color);
+  text-decoration: none;
+  text-align: center;
+  word-break: keep-all;
+  font-size: .74rem;
+  font-weight: 600;
+}
+.md-typeset .kapa-skills-nav a[aria-current="page"] {
+  background: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+  font-weight: 700;
+}
+.md-typeset .kapa-skills-nav a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media print {
+  .kapa-skills-nav { display: none; }
+}
