@@ -317,3 +317,21 @@
 @media print {
   .kapa-skills-nav { display: none; }
 }
+
+#skill-list [data-controls]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+}
+#skill-list :is(input, select, button) {
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: .25rem;
+  padding: .35rem;
+  color: inherit;
+  background: var(--md-default-bg-color);
+  max-width: 100%;
+}
+#skill-list button { cursor: pointer; }
+#skill-list small { display: block; color: var(--md-default-fg-color--light); }
+#skill-list [hidden] { display: none; }

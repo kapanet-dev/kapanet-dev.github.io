@@ -103,15 +103,53 @@ def snapshot(root, origin, candidate):
             path.read_text(encoding="utf8"), "html.parser"
         )
 
+    skill_page = pages[urljoin(origin, "skills/")]
+    first = skill_page.select_one(".kapa-network a")
+    if (first.get_text(strip=True), first["href"]) != (
+        "스킬 문서 홈",
+        urljoin(origin, "kapa_skills/"),
+    ):
+        raise ValueError("Check skills document home")
+    if (
+        sum(
+            a["href"] == origin
+            for a in skill_page.select(".kapa-network a, .kapa-skills-nav a")
+        )
+        != 1
+    ):
+        raise ValueError("Expected exactly one hub home link")
+
     if candidate:
         check_hubs(pages[origin], origin)
+        catalog = pages[urljoin(origin, "skills/")].select_one("#skill-list")
+        rows = catalog.select("section li a")
+        links = {a["href"] for a in rows}
+        if (
+            not rows
+            or len(rows) != len(links)
+            or not all(
+                link.startswith(urljoin(origin, "kapa_skills/"))
+                and link.endswith("/SKILL/")
+                for link in links
+            )
+        ):
+            raise ValueError("Check unique skill detail links")
+        for selector in ("input[type=search]", "select", "button", "[role=status]"):
+            if not catalog.select_one(selector):
+                raise ValueError(selector)
         skills = pages[urljoin(origin, "skills/")].select(".kapa-skills-nav a")
+        if [a.get_text(strip=True) for a in skills] != [
+            "스킬 목록",
+            "실무자 가이드",
+            "허브 홈",
+        ]:
+            raise ValueError("Check skills labels")
         if [a["href"] for a in skills] != [
             urljoin(origin, path)
             for path in (
                 "skills/",
                 "kapa_skills/docs/PRACTITIONER/",
-                "kapa_skills/skills-index/",
+                "",
             )
         ] or [a.get("aria-current") for a in skills] != ["page", None, None]:
             raise ValueError("Check skills navigation and current page")
