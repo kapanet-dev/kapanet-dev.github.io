@@ -103,6 +103,22 @@ def snapshot(root, origin, candidate):
             path.read_text(encoding="utf8"), "html.parser"
         )
 
+    skill_page = pages[urljoin(origin, "skills/")]
+    first = skill_page.select_one(".kapa-network a")
+    if (first.get_text(strip=True), first["href"]) != (
+        "스킬 문서 홈",
+        urljoin(origin, "kapa_skills/"),
+    ):
+        raise ValueError("Check skills document home")
+    if (
+        sum(
+            a["href"] == origin
+            for a in skill_page.select(".kapa-network a, .kapa-skills-nav a")
+        )
+        != 1
+    ):
+        raise ValueError("Expected exactly one hub home link")
+
     if candidate:
         check_hubs(pages[origin], origin)
         catalog = pages[urljoin(origin, "skills/")].select_one("#skill-list")

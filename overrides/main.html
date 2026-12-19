@@ -17,7 +17,11 @@ historical law coverage or official second-exam answers. Preserve warnings and
 
 {% block content %}
   <nav class="kapa-network" aria-label="프로젝트 바로가기">
+    {% if page and page.url == "skills/" %}
+    <a href="https://kapanet-dev.github.io/kapa_skills/">스킬 문서 홈</a>
+    {% else %}
     <a href="{{ config.site_url }}">허브 홈</a>
+    {% endif %}
     {% if page and page.url in ["topic-stats/1/", "topic-stats/2/"] %}
     <a rel="up" href="{{ 'exams/' | url }}">수험생 안내</a>
     {% elif page and page.url in ["market-data/", "standards/"] %}
