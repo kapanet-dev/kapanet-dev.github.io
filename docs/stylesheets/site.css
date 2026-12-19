@@ -102,18 +102,18 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
-.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc) {
+.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) {
   margin: .6rem 0 1.2rem;
   overflow-wrap: anywhere;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: .6rem;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary:focus-visible {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }

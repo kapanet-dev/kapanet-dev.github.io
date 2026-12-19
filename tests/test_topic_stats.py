@@ -160,6 +160,9 @@ class CurrentStats(unittest.TestCase):
             self.assertEqual(html.count('class="exam-crosswalk"'), 1)
             block = html.split("<caption>" + last_caption, 1)[1]
             tail = block.split("</table></div>", 1)[1].strip()
+            if stage == 2:
+                self.assertTrue(tail.startswith("</details>"))
+                tail = tail.removeprefix("</details>").strip()
             self.assertTrue(
                 tail.startswith(
                     '<details class="exam-crosswalk" data-search-exclude>'
@@ -176,6 +179,23 @@ class CurrentStats(unittest.TestCase):
 
         for stage, directory, subjects in [(1, "first", FIRST), (2, "second", SECOND)]:
             html = page(stage)
+            for name in subjects.values():
+                section = html.split(f"## {name}\n\n", 1)[1].split("\n## ", 1)[0]
+                overview, detail = section.split("</details>", 1)
+                self.assertTrue(overview.startswith('<details class="exam-overview">'))
+                count = 1 if stage == 1 else 3
+                self.assertEqual(overview.count('<table class="exam-stats">'), count)
+                headers = re.findall(
+                    r'<table class="exam-stats">.*?<thead><tr>(.*?)</tr>', detail, re.S
+                )
+                self.assertEqual(len(headers), count)
+                for header in headers:
+                    self.assertTrue(
+                        header.startswith(
+                            '<th scope="col">영역</th><th scope="col">주제</th><th scope="col">합계</th>'
+                        ),
+                        name,
+                    )
             tables = re.findall(r'<table class="exam-stats">(.*?)</table>', html, re.S)
             self.assertEqual(len(tables), 10 if stage == 1 else 18)
             for tab in tables:
