@@ -127,14 +127,31 @@ def snapshot(root, origin, candidate):
         ):
             if urljoin(origin, path) not in links:
                 raise ValueError(path)
-        exams = urljoin(origin, "exams/")
-        destinations = {
-            urljoin(exams, a["href"]) for a in pages[exams].select("article a[href]")
+        parents = {
+            "topic-stats/1/": "exams/",
+            "topic-stats/2/": "exams/",
+            "market-data/": "practitioners/",
+            "standards/": "practitioners/",
         }
-        for stage in (1, 2):
-            path = urljoin(origin, f"topic-stats/{stage}/")
-            if path not in pages or path not in destinations:
-                raise ValueError(path)
+        for route, html in pages.items():
+            if route.endswith("/404.html"):
+                continue
+            canonical = html.select_one('link[rel="canonical"]')
+            if not canonical or canonical.get("href") != route:
+                raise ValueError(f"Invalid canonical URL for {route}")
+            if route.startswith(urljoin(origin, "updates/sets/")):
+                parents[route.removeprefix(origin)] = "updates/"
+        for child, parent in parents.items():
+            src, dst = urljoin(origin, parent), urljoin(origin, child)
+            down = {
+                urljoin(src, a["href"]) for a in pages[src].select("article a[href]")
+            }
+            up = [
+                urljoin(dst, a["href"])
+                for a in pages[dst].select('.kapa-network a[rel~="up"]')
+            ]
+            if dst not in down or up != [src]:
+                raise ValueError(f"Check both directions between {src} and {dst}")
 
     def resolve(base, value):
         url = urlsplit(urljoin(base, value))

@@ -18,6 +18,13 @@ historical law coverage or official second-exam answers. Preserve warnings and
 {% block content %}
   <nav class="kapa-network" aria-label="프로젝트 바로가기">
     <a href="{{ config.site_url }}">허브 홈</a>
+    {% if page and page.url in ["topic-stats/1/", "topic-stats/2/"] %}
+    <a rel="up" href="{{ 'exams/' | url }}">수험생 안내</a>
+    {% elif page and page.url in ["market-data/", "standards/"] %}
+    <a rel="up" href="{{ 'practitioners/' | url }}">실무자 안내</a>
+    {% elif page and page.url and page.url[:13] == "updates/sets/" %}
+    <a rel="up" href="{{ 'updates/' | url }}">업데이트 공지</a>
+    {% endif %}
     <a href="https://kapanet-dev.github.io/kapa_mcp/">MCP 설치</a>
     <a href="{{ config.site_url }}#resources">자료 안내</a>
   </nav>
