@@ -102,18 +102,18 @@
 }
 
 /* Exam statistics use the theme palette in both color schemes. */
-.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc) {
+.md-typeset details:is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) {
   margin: .6rem 0 1.2rem;
   overflow-wrap: anywhere;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary {
   cursor: pointer;
   min-height: 44px;
   padding-block: .6rem;
 }
 
-.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc) > summary:focus-visible {
+.md-typeset :is(.exam-crosswalk, .exam-guide, .exam-toc, .exam-overview) > summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
@@ -130,18 +130,34 @@
 .md-typeset .exam-stats {
   width: 100%;
   border-spacing: 0;
+  border-collapse: separate;
+  --grid-line: color-mix(in srgb, var(--md-default-fg-color) 22%, var(--md-default-bg-color));
+  --grid-header: color-mix(in srgb, var(--md-default-fg-color) 6%, var(--md-default-bg-color));
   font-size: .75rem;
   font-variant-numeric: tabular-nums;
 }
 .exam-stats caption {
+  position: sticky;
+  left: 0;
+  max-width: 100cqw;
   text-align: left;
   padding-block: .5rem;
   font-weight: 700;
 }
 .exam-stats :is(th, td) {
   padding: .55rem;
-  text-align: right;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: center;
+  vertical-align: middle;
+  border-inline-end: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+}
+.exam-stats tr > :first-child:not([scope="row"]),
+.exam-stats:not(:has(.exam-area)) th[scope="row"] {
+  border-inline-start: 1px solid var(--grid-line);
+}
+.exam-stats thead th {
+  border-top: 1px solid var(--grid-line);
+  white-space: nowrap;
 }
 .exam-stats:not(:has(.exam-area)) th:first-child,
 .exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
@@ -153,26 +169,42 @@
   overflow-wrap: anywhere;
 }
 .exam-stats td {
-  min-width: 4rem;
-  background: linear-gradient(var(--md-typeset-a-color) 0 0)
-    left bottom / var(--share) .16rem no-repeat;
+  min-width: 3.5rem;
+  background-color: color-mix(in srgb, var(--md-typeset-a-color) calc(var(--share, 0%) * .26), transparent);
+}
+.exam-stats:has(.exam-area) thead th[scope="col"],
+.exam-stats:not(:has(.exam-area)) thead th[scope="col"],
+.exam-stats .exam-area {
+  background-color: var(--grid-header);
+}
+.exam-stats th[scope="row"] + td,
+.exam-stats tbody:last-child tr:last-child > :is(th, td) {
+  background-color: var(--kapa-card-bg);
+  font-weight: 700;
 }
 .exam-stats tbody tr:hover {
   background-color: var(--md-default-fg-color--lightest);
-}
-.exam-stats tbody + tbody tr:first-child > * {
-  border-top: 2px solid var(--md-default-fg-color--light);
 }
 .exam-stats:has(.exam-area) :is(thead th:first-child, .exam-area) {
   text-align: left;
   overflow-wrap: anywhere;
   min-width: 5rem;
   width: clamp(5rem, 26vw, 10rem);
+  vertical-align: top;
 }
 .exam-stats:has(.exam-area) :is(thead th:nth-child(2), th[scope="row"]) {
   min-width: clamp(5rem, 40cqw, 13rem);
   width: clamp(5rem, 40cqw, 13rem);
   max-width: clamp(5rem, 40cqw, 13rem);
+}
+
+@container (max-width: 24rem) {
+  .exam-stats :is(th, td) { padding: .4rem .25rem; }
+  .exam-stats td { min-width: 2.5rem; }
+  .exam-stats:has(.exam-area) :is(thead th:first-child, .exam-area) {
+    width: 3.5rem;
+    min-width: 3.5rem;
+  }
 }
 
 .md-typeset .exam-guide-table {

@@ -248,7 +248,7 @@ def table(title, rounds, groups, totals, topics=False, *, subject, paths=None):
     peak = max((max(row.values()) for _, row in rows), default=1)
     out = [
         f'<div class="exam-scroll" role="region" tabindex="0" aria-label="{title}">',
-        f'<table class="exam-stats"><caption>{title} · 회차별 막대 최댓값 {peak}</caption><thead><tr>',
+        f'<table class="exam-stats"><caption>{title} · 값이 클수록 배경색이 진해집니다 (최대 {peak}, 합계 제외)</caption><thead><tr>',
     ]
     out.extend(f'<th scope="col">{h}</th>' for h in headers)
     out.append("</tr></thead>")
@@ -552,18 +552,25 @@ def on_page_markdown(markdown, page, **kwargs):
     )
     for subject, name in (FIRST if first else SECOND).items():
         result.append(f"## {name}\n\n")
-        if first:
-            result.append(render(data, subject, "questions", name + " 영역별 문항 수"))
-            result.append(
-                render(data, subject, "questions", name + " 주제별 문항 수", True)
-            )
-        else:
-            for metric, title in [
+        metrics = (
+            [("questions", "영역별 문항 수")]
+            if first
+            else [
                 ("questions", "대문항 수"),
                 ("subquestions", "소문항 수"),
                 ("known_points", "배점(점)"),
-            ]:
-                result.append(render(data, subject, metric, name + " " + title))
+            ]
+        )
+        result.append(
+            f'<details class="exam-overview"><summary>{name} 영역별 합계 보기</summary>'
+        )
+        for metric, title in metrics:
+            result.append(render(data, subject, metric, name + " " + title).strip())
+        result.append("</details>\n\n")
+        if first:
+            result.append(
+                render(data, subject, "questions", name + " 주제별 문항 수", True)
+            )
         result.append(crosswalk(subject))
         if subject == "compensation_law":
             result.append(topic_guide(data["admin_topics.csv"]))
