@@ -165,6 +165,26 @@ def snapshot(root, origin, candidate):
         ):
             if urljoin(origin, path) not in links:
                 raise ValueError(path)
+        exam = urljoin(origin, "exams/")
+        required = {
+            exam: {
+                urljoin(origin, "kapa_skills/laws/by-name/"),
+                "https://www.law.go.kr/",
+            },
+            urljoin(origin, "resources/"): {
+                "https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp",
+            },
+        }
+        for src, targets in required.items():
+            actual = {
+                urljoin(src, a["href"]) for a in pages[src].select("article a[href]")
+            }
+            if missing := targets - actual:
+                raise ValueError(f"Missing direct links on {src}: {missing}")
+        for src in (origin, guide):
+            for a in pages[src].select("article a[href]"):
+                if urljoin(src, a["href"]).startswith(urljoin(origin, "topic-stats/")):
+                    raise ValueError(f"Link to exam statistics via {exam} from {src}")
         parents = {
             "topic-stats/1/": "exams/",
             "topic-stats/2/": "exams/",
