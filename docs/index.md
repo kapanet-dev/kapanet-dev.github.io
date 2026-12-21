@@ -34,7 +34,7 @@
 
 ### 시험 안내 { #exam-links }
 
-[기출문제](https://github.com/kapanet-dev/kapa_exam#readme) · [1차 정답](https://github.com/kapanet-dev/kapa_exam/tree/main/first) · [개정판](https://github.com/kapanet-dev/kapa_exam/tree/main/first/revised) · [2차 문제](https://github.com/kapanet-dev/kapa_exam/tree/main/second) · [1차 통계](topic-stats/1.md) · [2차 통계](topic-stats/2.md)
+[기출문제·정답, 출제 통계와 시험 법령](exams.md)
 
 ### 시장 데이터 { #_7 }
 
