@@ -33,3 +33,9 @@
 어느 경로에서도 실제 자격증명·개인 경로·운영 데이터를 보내지 마세요.
 
 **English:** Check the notice for the material you plan to reuse; code licenses do not cover third-party sources. Use Issues for corrections and the private security channel for vulnerabilities.
+
+## 방문 통계
+
+운영 사이트는 Cloudflare Web Analytics를 설정한 경우 상세 페이지를 포함한 공개 문서에서 방문과 페이지 조회 수를 집계합니다. 브라우저가 Cloudflare에 페이지 주소, 유입 주소와 성능 정보를 보낼 수 있습니다. 방문 수는 고유 이용자 수와 다릅니다.
+
+현재 주소에 검색 조건이나 문서 내 위치 표시가 있거나 유입 주소가 외부 상세 경로이거나 검색 조건을 포함하면 집계에서 제외합니다. 브라우저에서 Do Not Track(DNT) 또는 Global Privacy Control(GPC)을 켜면 분석 스크립트를 불러오지 않습니다.
