@@ -169,3 +169,9 @@ Pages의 build 작업도 이 명령을 한 번 실행합니다. Git이 추적하
 - 통계 CSV와 명세, 동결 표본과 기준 JSON, 배포 잠금 파일, 시험 원문과 생성된 사이트는 Python 소스가 아니므로 수정하지 않습니다. 표본 추출기와 테스트 입력을 만드는 Python 코드는 검사합니다. 현재 추적하는 생성·외부 복제 Python 파일은 없습니다.
 
 개별 수기 파일을 고칠 때는 `python -m ruff check --isolated --target-version py312 --fix --no-unsafe-fixes 경로`와 `python -m ruff format --isolated --target-version py312 경로`를 사용한 뒤 전체 검사를 다시 실행합니다.
+
+### 방문·조회 통계
+
+Cloudflare Web Analytics에서 수동 설치를 선택하고 공개 비콘 토큰(16진수 32자리)을 GitHub Actions 저장소 변수 `CLOUDFLARE_WEB_ANALYTICS_TOKEN`에 등록합니다. API 키를 사용하지 마세요. 자동 삽입은 끕니다. 변수를 삭제하고 main을 다시 배포하면 비활성화됩니다. 로컬·PR 빌드는 원본을 유지합니다.
+
+집계 대상은 `tools/analytics.mjs`의 사이트맵과 실제 index.html이 일치하는 공개 문서 목록으로 한정합니다. 관리·오류·검색·비공개 경로, 검색 조건, 앵커, 허용되지 않은 유입 경로와 DNT/GPC 신호는 제외되므로 전체 트래픽보다 적을 수 있습니다. 새 경로는 주소에 사용자 입력이 포함되지 않는지 확인한 뒤 추가하세요. 빌드 후 `node --test tests/analytics.test.mjs`로 가상 토큰과 격리된 복사본을 검증합니다.
