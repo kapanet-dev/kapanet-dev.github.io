@@ -31,6 +31,8 @@ theme:
 extra_css:
   - stylesheets/site.css
 markdown_extensions:
+  - fenced_code
+  - tables
   - md_in_html
   - attr_list
 nav:
@@ -44,6 +46,7 @@ nav:
   - 업데이트 공지: updates/index.md
 not_in_nav: |
   topic-stats/*.md
+  skills/**
 plugins:
   - search:
       lang: ko

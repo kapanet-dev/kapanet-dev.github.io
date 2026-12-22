@@ -50,7 +50,7 @@ def catalog(repo):
             )
             desc = escape(" ".join(meta["description"].split()))
             name = escape(meta["name"])
-            href = "https://kapanet-dev.github.io/kapa_skills/" + path[:-3] + "/"
+            href = "/skills/" + path[:-3] + "/"
             groups[root].append(
                 f'<li><a href="{escape(href)}">{desc}</a> ({name})</li>'
             )

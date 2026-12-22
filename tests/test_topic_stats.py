@@ -39,8 +39,13 @@ class HubResources(unittest.TestCase):
         import tempfile
         from tools import zensical_parity
 
-        with tempfile.TemporaryDirectory() as directory, patch("subprocess.run") as run:
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(zensical_parity, "stage_skills") as stage,
+            patch("subprocess.run") as run,
+        ):
             zensical_parity.build(Path(directory), baseline=False)
+            stage.assert_called_once()
             run.assert_called_once()
             self.assertEqual(
                 run.call_args.args[0][1:],
