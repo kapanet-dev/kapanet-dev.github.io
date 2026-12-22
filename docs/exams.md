@@ -19,4 +19,4 @@
 
 ## 시험 법령 확인
 
-[법령명으로 찾기](https://kapanet-dev.github.io/kapa_skills/laws/by-name/)에서 관련 조문을 찾고, [국가법령정보센터](https://www.law.go.kr/)의 연혁에서 해당 회차의 출제 기준일에 시행된 조문을 확인하세요.
+[법령명으로 찾기](skills/references/index.md)에서 관련 조문을 찾고, [국가법령정보센터](https://www.law.go.kr/)의 연혁에서 해당 회차의 출제 기준일에 시행된 조문을 확인하세요.

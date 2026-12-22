@@ -14,4 +14,4 @@
 
 ## 검토 근거 남기기
 
-[스킬 안내](skills.md)에서 업무에 맞는 도구를 고르고 [실무자 가이드](https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/)에 따라 사용한 조문, 자료 판본과 사례 선정 이유를 기록하세요.
+[스킬 안내](skills.md)에서 업무에 맞는 도구를 고르고 [실무자 가이드](skills/guide/index.md)에 따라 사용한 조문, 자료 판본과 사례 선정 이유를 기록하세요.

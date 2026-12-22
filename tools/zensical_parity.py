@@ -3,6 +3,7 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from tests import check_stats_site
+from tools.skill_pages import stage as stage_skills
 from tools.topic_stats import on_page_markdown
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def build(work, *, baseline=True):
     for name in ("docs", "overrides"):
         shutil.copytree(ROOT / name, work / name)
+    repo = Path(os.environ.get("SKILLS_REPO", ROOT.parent / "kapa_skills"))
+    stage_skills(repo, work / "docs" / "skills")
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf8"))
     if config.pop("hooks") != ["tools/topic_stats.py"]:
         raise ValueError("Review Markdown hooks before comparing")
@@ -48,7 +52,7 @@ def build(work, *, baseline=True):
                 "-d",
                 str(work / "baseline"),
             ],
-            cwd=ROOT,
+            cwd=work,
             check=True,
         )
     subprocess.run(
@@ -83,8 +87,9 @@ def check_hubs(html, origin):
             [urljoin(origin, a["href"]) for a in links], routes[expected]
         )
     checks.assertIsNotNone(html.select_one("article #resources"))
-    home = html.select_one(".kapa-network a")
-    checks.assertEqual((home.get_text(strip=True), home["href"]), ("허브 홈", origin))
+    checks.assertEqual(
+        urljoin(origin, html.select_one("header a.md-logo")["href"]), origin
+    )
     wiki = "https://github.com/kapanet-dev/kapanet-dev.github.io/wiki"
     checks.assertEqual(
         html.select_one(f'article a[href="{wiki}"]').get_text(strip=True), "허브 위키"
@@ -103,33 +108,45 @@ def snapshot(root, origin, candidate):
             path.read_text(encoding="utf8"), "html.parser"
         )
 
-    skill_page = pages[urljoin(origin, "skills/")]
-    first = skill_page.select_one(".kapa-network a")
-    if (first.get_text(strip=True), first["href"]) != (
-        "스킬 문서 홈",
-        urljoin(origin, "kapa_skills/"),
-    ):
-        raise ValueError("Check skills document home")
-    if (
-        sum(
-            a["href"] == origin
-            for a in skill_page.select(".kapa-network a, .kapa-skills-nav a")
-        )
-        != 1
-    ):
-        raise ValueError("Expected exactly one hub home link")
+    listing = urljoin(origin, "skills/")
+    guide_url = urljoin(listing, "guide/")
+    for route in (listing, guide_url):
+        if route not in pages:
+            raise ValueError(route)
+    for route, page in pages.items():
+        if not route.startswith(listing):
+            continue
+        logo = page.select_one("header a.md-logo")
+        if not logo or urljoin(route, logo["href"]) != origin:
+            raise ValueError(f"Check hub logo on {route}")
+        tabs = page.select(".kapa-skills-nav a")
+        if [(a.get_text(strip=True), urljoin(route, a["href"])) for a in tabs] != [
+            ("스킬 목록", listing),
+            ("실무자 가이드", guide_url),
+            ("법령·기준 색인", urljoin(listing, "references/")),
+        ] or any(
+            (a.get("aria-current") == "page") != (urljoin(route, a["href"]) == route)
+            for a in tabs
+        ):
+            raise ValueError(f"Check skills navigation on {route}")
+        for a in page.select(".kapa-network a, article a[href]"):
+            target = urljoin(route, a["href"])
+            if (
+                target.startswith(urljoin(origin, "kapa_skills/"))
+                or a.get_text(strip=True) == "허브 홈"
+            ):
+                raise ValueError(f"Unexpected skills exit on {route}: {target}")
 
     if candidate:
         check_hubs(pages[origin], origin)
         catalog = pages[urljoin(origin, "skills/")].select_one("#skill-list")
         rows = catalog.select("section li a")
-        links = {a["href"] for a in rows}
+        links = {urljoin(listing, a["href"]) for a in rows}
         if (
             not rows
             or len(rows) != len(links)
             or not all(
-                link.startswith(urljoin(origin, "kapa_skills/"))
-                and link.endswith("/SKILL/")
+                link.startswith(listing) and link in pages and link.endswith("/SKILL/")
                 for link in links
             )
         ):
@@ -137,22 +154,6 @@ def snapshot(root, origin, candidate):
         for selector in ("input[type=search]", "select", "button", "[role=status]"):
             if not catalog.select_one(selector):
                 raise ValueError(selector)
-        skills = pages[urljoin(origin, "skills/")].select(".kapa-skills-nav a")
-        if [a.get_text(strip=True) for a in skills] != [
-            "스킬 목록",
-            "실무자 가이드",
-            "허브 홈",
-        ]:
-            raise ValueError("Check skills labels")
-        if [a["href"] for a in skills] != [
-            urljoin(origin, path)
-            for path in (
-                "skills/",
-                "kapa_skills/docs/PRACTITIONER/",
-                "",
-            )
-        ] or [a.get("aria-current") for a in skills] != ["page", None, None]:
-            raise ValueError("Check skills navigation and current page")
         guide = urljoin(origin, "practitioners/")
         links = {
             urljoin(guide, a["href"]) for a in pages[guide].select("article a[href]")
@@ -161,14 +162,14 @@ def snapshot(root, origin, candidate):
             "market-data/",
             "standards/",
             "skills/",
-            "kapa_skills/docs/PRACTITIONER/",
+            "skills/guide/",
         ):
             if urljoin(origin, path) not in links:
                 raise ValueError(path)
         exam = urljoin(origin, "exams/")
         required = {
             exam: {
-                urljoin(origin, "kapa_skills/laws/by-name/"),
+                urljoin(origin, "skills/references/"),
                 "https://www.law.go.kr/",
             },
             urljoin(origin, "resources/"): {

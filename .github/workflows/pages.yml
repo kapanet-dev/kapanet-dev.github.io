@@ -40,8 +40,10 @@ jobs:
           git -C "$RUNNER_TEMP/skills" fetch --depth=1 https://github.com/kapanet-dev/kapa_skills.git "$sha"
           python tools/skills.py "$RUNNER_TEMP/skills" --check
       - name: Compare strict builds and stage validated Zensical output
+        env:
+          SKILLS_REPO: ${{ runner.temp }}/skills
         run: python -m tools.zensical_parity --output site
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site

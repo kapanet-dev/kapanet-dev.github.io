@@ -283,6 +283,10 @@
   font-weight: 400;
 }
 
+/* Keep the home link next to the drawer toggle on small screens. */
+@media screen and (max-width: 76.234375em) {
+  .md-header .md-header__button.md-logo { display: inline-flex; }
+}
 .md-typeset .kapa-skills-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
