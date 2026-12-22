@@ -39,3 +39,7 @@
 운영 사이트는 Cloudflare Web Analytics를 설정한 경우 상세 페이지를 포함한 공개 문서에서 방문과 페이지 조회 수를 집계합니다. 브라우저가 Cloudflare에 페이지 주소, 유입 주소와 성능 정보를 보낼 수 있습니다. 방문 수는 고유 이용자 수와 다릅니다.
 
 현재 주소에 검색 조건이나 문서 내 위치 표시가 있거나 유입 주소가 외부 상세 경로이거나 검색 조건을 포함하면 집계에서 제외합니다. 브라우저에서 Do Not Track(DNT) 또는 Global Privacy Control(GPC)을 켜면 분석 스크립트를 불러오지 않습니다.
+
+## 광고와 개인정보·쿠키
+
+운영 허브의 공개 문서는 Google AdSense 광고 스크립트를 불러옵니다. 이때 Google과 광고 파트너가 IP 주소와 페이지 주소 등 개인정보를 처리하고 광고 게재·개인화·효과 측정에 쿠키를 사용할 수 있습니다. 위 방문 통계 거부 설정은 광고에 적용되지 않습니다. [Google의 데이터 이용 안내](https://policies.google.com/technologies/partner-sites?hl=ko)와 [광고 설정](https://myadcenter.google.com/)에서 자세한 내용과 선택 방법을 확인하세요.

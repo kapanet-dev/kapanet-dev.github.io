@@ -38,12 +38,23 @@ function measure(token, routes) {
 
 export function inject(root, env) {
   const token = env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
-  if (!token || env.GITHUB_ACTIONS !== "true" ||
+  if (env.GITHUB_ACTIONS !== "true" ||
       env.GITHUB_REPOSITORY !== "kapanet-dev/kapanet-dev.github.io" ||
       env.GITHUB_REF !== "refs/heads/main" ||
       !["push", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return;
-  if (!/^[a-f0-9]{32}$/i.test(token)) throw new Error("Invalid public beacon token");
   const pages = publicRoutes(root);
+  const adsense = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>';
+  for (const [route] of pages) {
+    const file = join(root, route, "index.html");
+    const html = readFileSync(file, "utf8");
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+    const count = html.split("adsbygoogle.js").length - 1;
+    if (count === 1 && head?.includes(adsense)) continue;
+    if (count || head === undefined) throw new Error("Unexpected AdSense markup in " + route);
+    writeFileSync(file, html.replace(/<\/head>/i, end => adsense + end));
+  }
+  if (!token) return;
+  if (!/^[a-f0-9]{32}$/i.test(token)) throw new Error("Invalid public beacon token");
   const routes = pages.map(([, path]) => path).sort();
   const js = `(${measure})("${token}",${JSON.stringify(routes)});`;
   writeFileSync(join(root, "visitors.js"), js, { flag: "wx" });

@@ -17,14 +17,19 @@ test("Pages deployment and browser privacy gates", t => {
     GITHUB_REPOSITORY: "kapanet-dev/kapanet-dev.github.io",
     GITHUB_EVENT_NAME: "push", CLOUDFLARE_WEB_ANALYTICS_TOKEN: token };
   for (const override of [{ GITHUB_ACTIONS: "" }, { GITHUB_EVENT_NAME: "pull_request" },
-    { GITHUB_REF: "refs/heads/test" }, { CLOUDFLARE_WEB_ANALYTICS_TOKEN: "" }]) {
+    { GITHUB_REF: "refs/heads/test" }, { GITHUB_REPOSITORY: "other/fork" }]) {
     inject(dir, { ...env, ...override });
+    assert.ok(!read("index.html").includes("adsbygoogle.js"));
     assert.ok(!existsSync(join(dir, "visitors.js")));
     assert.ok(!read("index.html").includes("visitors.js"));
   }
+  const adsOnly = { ...env, CLOUDFLARE_WEB_ANALYTICS_TOKEN: "" };
+  inject(dir, adsOnly);
+  assert.ok(!existsSync(join(dir, "visitors.js")));
+  assert.ok(read("index.html").includes("adsbygoogle.js"));
   assert.throws(() => inject(dir, { ...env, CLOUDFLARE_WEB_ANALYTICS_TOKEN: "<script>" }));
   const origin = "https://kapanet-dev.github.io";
-  const blocked = ["admin", "nested/private", "search", "error", "_hidden", "404"];
+  const blocked = ["preview", "admin", "nested/private", "search", "error", "_hidden", "404"];
   const original = read('sitemap.xml');
   let xml = original;
   for (const path of blocked) {
@@ -36,6 +41,7 @@ test("Pages deployment and browser privacy gates", t => {
   inject(dir, env);
   for (const path of blocked) assert.equal(read(path + "/index.html"), "</body>");
   assert.ok(!read("404.html").includes("visitors.js"));
+  assert.ok(!read("404.html").includes("adsbygoogle.js"));
   const js = read("visitors.js");
   const detail = origin + "/skills/guide/";
   function load(href, referrer = "", navigator = {}) {
@@ -48,7 +54,10 @@ test("Pages deployment and browser privacy gates", t => {
     return scripts;
   }
   for (const [, url] of original.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    assert.ok(read(decodeURI(new URL(url).pathname) + "index.html").includes("/visitors.js"));
+    const html = read(decodeURI(new URL(url).pathname) + "index.html");
+    assert.ok(html.includes("/visitors.js"));
+    assert.equal(html.split("adsbygoogle.js").length, 2);
+    assert.ok(html.split("</head>")[0].includes('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>'));
     const [script] = load(new URL(url).href, detail);
     assert.deepEqual(JSON.parse(script.dataset.cfBeacon), { token, spa: false });
   }
