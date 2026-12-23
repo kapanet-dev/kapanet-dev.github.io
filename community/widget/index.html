@@ -14,7 +14,7 @@
 <label>공개 닉네임<input name="nickname" required maxlength="24" minlength="2"></label>
 <label><input type="checkbox" required> <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리 안내</a>를 확인하고 신청 정보 수집에 동의합니다.</label>
 <div id="challenge"></div><button>관리자에게 신청</button></form>
-<form id="login" method="post"><h3>승인 회원 로그인</h3><label>이메일<input name="email" type="email" required></label><button>로그인 코드 받기</button></form>
+<form id="invite" method="post"><h3>첫 로그인</h3><label>승인된 이메일<input type="email" name="email" required></label><label>초대 메일의 코드<input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><button>초대 확인 및 로그인</button></form><form id="login" method="post"><h3>두 번째 로그인부터</h3><label>이메일<input name="email" type="email" required></label><button>로그인 코드 받기</button></form>
 <form method="post" id="verify" hidden><label>이메일 인증 코드<input name="code" autocomplete="one-time-code" inputmode="numeric" required></label><button>로그인</button></form>
 </details>
 <form hidden id="compose"><label>공개 댓글<textarea name="body" required maxlength="1500" placeholder="개인정보나 평가 대상의 상세 주소는 적지 마세요."></textarea></label><button>등록</button></form>

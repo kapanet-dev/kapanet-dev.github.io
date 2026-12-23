@@ -92,14 +92,16 @@ async function start() {
     byId("verify").hidden=false;
     say("승인된 이메일로 받은 코드를 입력하세요.");
   });
-  bind("verify",async data => {
-    const result = await request("/auth/v1/verify",{email,token:data.code.trim(),type:"email"});
+  async function verify(address, code, type) {
+    const result = await request("/auth/v1/verify",{email:address,token:code.trim(),type});
     if (!result?.access_token) throw Error();
     setSession(result);
-    byId("verify").reset();
+    byId("verify").reset(); byId("invite").reset();
     say("로그인했습니다. 이 창을 닫거나 새로 고치면 다시 로그인해야 합니다.");
     await load();
-  });
+  }
+  bind("invite", data => verify(data.email,data.code,"invite"));
+  bind("verify", data => verify(email,data.code,"email"));
   bind("logout",async () => {
     try { await request("/auth/v1/logout?scope=local"); }
     finally { setSession(null); say("이 창에서 로그아웃했습니다."); await load(); }
