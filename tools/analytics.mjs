@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 
-function publicRoutes(root) {
+export function publicRoutes(root) {
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   const urls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
     match => new URL(match[1]).href));

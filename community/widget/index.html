@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>댓글 · KAPANET-DEV</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><strong>KAPANET-DEV</strong><button id="logout" hidden>로그아웃</button></header>
+<p id="status" role="status"></p>
+<details id="account" hidden><summary>회원 신청 · 승인 회원 로그인</summary>
+<form id="apply" method="post">
+<h3>가입 신청</h3>
+<label>이메일<input name="email" type="email" required maxlength="254"></label>
+<label>공개 닉네임<input name="nickname" required maxlength="24" minlength="2"></label>
+<label><input type="checkbox" required> <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리 안내</a>를 확인하고 신청 정보 수집에 동의합니다.</label>
+<div id="challenge"></div><button>관리자에게 신청</button></form>
+<form id="login" method="post"><h3>승인 회원 로그인</h3><label>이메일<input name="email" type="email" required></label><button>로그인 코드 받기</button></form>
+<form method="post" id="verify" hidden><label>이메일 인증 코드<input name="code" autocomplete="one-time-code" inputmode="numeric" required></label><button>로그인</button></form>
+</details>
+<form hidden id="compose"><label>공개 댓글<textarea name="body" required maxlength="1500" placeholder="개인정보나 평가 대상의 상세 주소는 적지 마세요."></textarea></label><button>등록</button></form>
+<div id="list"></div><button id="more" hidden>이전 댓글 보기</button>
+</main>
+<script type="module" src="app.js"></script></html>

@@ -43,12 +43,17 @@ jobs:
         env:
           SKILLS_REPO: ${{ runner.temp }}/skills
         run: python -m tools.zensical_parity --output site
-      - run: node --test tests/analytics.test.mjs
+      - run: node --test tests/analytics.test.mjs tests/comments.test.mjs
       - name: Add AdSense and optional analytics to production Pages only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: node --input-type=module -e "import {inject} from './tools/analytics.mjs'; inject('site', process.env)"
+      - name: Attach isolated member widget when configured
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          COMMENT_ORIGIN: ${{ vars.COMMENT_ORIGIN }}
+        run: node --input-type=module -e "import {embed} from './tools/comments.mjs'; import {readFileSync} from 'node:fs'; embed('site', process.env.COMMENT_ORIGIN, JSON.parse(readFileSync('tools/comment-aliases.json','utf8')))"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
