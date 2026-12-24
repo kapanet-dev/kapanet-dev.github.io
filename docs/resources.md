@@ -42,4 +42,6 @@
 
 ## 광고와 개인정보·쿠키
 
-운영 허브의 공개 문서는 Google AdSense 광고 스크립트를 불러옵니다. 이때 Google과 광고 파트너가 IP 주소와 페이지 주소 등 개인정보를 처리하고 광고 게재·개인화·효과 측정에 쿠키를 사용할 수 있습니다. 위 방문 통계 거부 설정은 광고에 적용되지 않습니다. [Google의 데이터 이용 안내](https://policies.google.com/technologies/partner-sites?hl=ko)와 [광고 설정](https://myadcenter.google.com/)에서 자세한 내용과 선택 방법을 확인하세요.
+운영 허브의 공개 문서는 Google AdSense 광고 스크립트를 불러옵니다. Google과 제3자 광고 업체는 공개 허브에서 광고를 제공하고 효과를 측정하기 위해 IP 주소, 방문한 페이지 주소, 브라우저 정보와 쿠키 등 온라인 식별자를 처리할 수 있습니다. Google과 파트너는 이 사이트와 다른 사이트의 과거 방문 기록을 바탕으로 맞춤 광고를 표시할 수 있습니다. 회원 가입이나 댓글 작성에 동의해도 맞춤 광고에 동의한 것으로 처리하지 않습니다. 방문 통계 거부 설정과 광고 설정은 서로 별개입니다.
+
+[Google의 데이터 이용 안내](https://policies.google.com/technologies/partner-sites?hl=ko)에서 처리 방식을 확인하고 [내 광고 센터](https://myadcenter.google.com/)에서 Google 맞춤 광고를 끌 수 있습니다. [제3자 광고 선택 도구](https://optout.aboutads.info/)에서 참여 업체별 설정을 변경하거나 브라우저에서 쿠키를 제한할 수 있습니다. 맞춤 광고를 꺼도 일반 광고는 표시될 수 있습니다.
