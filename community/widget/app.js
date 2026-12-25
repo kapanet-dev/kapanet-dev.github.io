@@ -7,7 +7,7 @@ async function request(path, data, method = "POST") {
   const headers = {apikey:config.publishableKey,"Content-Type":"application/json"};
   if (session) headers.Authorization = "Bearer " + session.access_token;
   const res = await fetch(config.url+path,{method,headers,body:JSON.stringify(data),credentials:"omit"});
-  if (!res.ok) {
+  if (!res.ok || (path === "/functions/v1/apply" && res.status !== 202)) {
     if (res.status === 401 && session) {
       draftOwner = session.user?.id;
       setSession(null, true);
