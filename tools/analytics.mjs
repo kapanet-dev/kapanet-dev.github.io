@@ -43,7 +43,9 @@ export function inject(root, env) {
       env.GITHUB_REF !== "refs/heads/main" ||
       !["push", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return;
   const pages = publicRoutes(root);
-  const adsense = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>';
+  const publisher = 'pub-7169884833762064';
+  const adsense = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`;
+  writeFileSync(join(root, 'ads.txt'), `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
   for (const [route] of pages) {
     const file = join(root, route, "index.html");
     const html = readFileSync(file, "utf8");

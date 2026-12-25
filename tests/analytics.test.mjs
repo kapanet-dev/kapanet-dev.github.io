@@ -19,12 +19,14 @@ test("Pages deployment and browser privacy gates", t => {
   for (const override of [{ GITHUB_ACTIONS: "" }, { GITHUB_EVENT_NAME: "pull_request" },
     { GITHUB_REF: "refs/heads/test" }, { GITHUB_REPOSITORY: "other/fork" }]) {
     inject(dir, { ...env, ...override });
+    assert.ok(!existsSync(join(dir, "ads.txt")));
     assert.ok(!read("index.html").includes("adsbygoogle.js"));
     assert.ok(!existsSync(join(dir, "visitors.js")));
     assert.ok(!read("index.html").includes("visitors.js"));
   }
   const adsOnly = { ...env, CLOUDFLARE_WEB_ANALYTICS_TOKEN: "" };
   inject(dir, adsOnly);
+  assert.equal(read("ads.txt"), "google.com, pub-7169884833762064, DIRECT, f08c47fec0942fa0\n");
   assert.ok(!existsSync(join(dir, "visitors.js")));
   assert.ok(read("index.html").includes("adsbygoogle.js"));
   assert.throws(() => inject(dir, { ...env, CLOUDFLARE_WEB_ANALYTICS_TOKEN: "<script>" }));
@@ -39,6 +41,7 @@ test("Pages deployment and browser privacy gates", t => {
   }
   writeFileSync(join(dir, "sitemap.xml"), xml);
   inject(dir, env);
+  assert.equal(read("ads.txt"), "google.com, pub-7169884833762064, DIRECT, f08c47fec0942fa0\n");
   for (const path of blocked) assert.equal(read(path + "/index.html"), "</body>");
   assert.ok(!read("404.html").includes("visitors.js"));
   assert.ok(!read("404.html").includes("adsbygoogle.js"));
@@ -57,7 +60,7 @@ test("Pages deployment and browser privacy gates", t => {
     const html = read(decodeURI(new URL(url).pathname) + "index.html");
     assert.ok(html.includes("/visitors.js"));
     assert.equal(html.split("adsbygoogle.js").length, 2);
-    assert.ok(html.split("</head>")[0].includes('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>'));
+    assert.ok(html.split("</head>")[0].includes('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7169884833762064" crossorigin="anonymous"></script>'));
     const [script] = load(new URL(url).href, detail);
     assert.deepEqual(JSON.parse(script.dataset.cfBeacon), { token, spa: false });
   }
