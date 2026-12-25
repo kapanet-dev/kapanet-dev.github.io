@@ -57,7 +57,7 @@ test("Pages deployment and browser privacy gates", t => {
     const html = read(decodeURI(new URL(url).pathname) + "index.html");
     assert.ok(html.includes("/visitors.js"));
     assert.equal(html.split("adsbygoogle.js").length, 2);
-    assert.ok(html.split("</head>")[0].includes('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>'));
+    assert.ok(html.split("</head>")[0].includes('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7169884833762064" crossorigin="anonymous"></script>'));
     const [script] = load(new URL(url).href, detail);
     assert.deepEqual(JSON.parse(script.dataset.cfBeacon), { token, spa: false });
   }
