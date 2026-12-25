@@ -3,6 +3,7 @@
 
 설치 전에 데이터셋 카드와 파일 목록에서 출처, 수록 기간과 지역, 갱신일, 컬럼 정의, 제외 사항과 이용조건을 확인하고 필요한 파일과 판본을 기록하세요.
 
+- [공시가격 3종과 개별지 제공 현황](#official-prices)
 - [시장 데이터](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)
 - [시장 통계](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats)
 - [한국부동산원 R-ONE 통계](https://huggingface.co/datasets/kapanet-dev/rone-stats)
@@ -12,6 +13,19 @@
 데이터셋 탐색과 선택형 로컬 거래 조회 서버 `kapa-data`의 설치는 별개입니다. 서버는 별도 등록과 검증된 로컬 ACTIVE 스냅샷이 필요하며 외부 사용자에게 스냅샷 제공은 추후 예정입니다. [스킬](skills.md)의 설치 안내와 결과 해석을 확인하세요.
 
 시험 자료는 [자료와 이용 안내](resources.md)에서 원문을 확인하세요. [1차](topic-stats/1.md)·[2차](topic-stats/2.md) 통계는 영역별 문항 수와 2차 소문항 수·배점을 집계한 과거 기술통계이며 공식 분류나 미래 출제 예측이 아닙니다. 통계 페이지의 집계 단위와 회차를 함께 읽으세요.
+
+## 공시가격 { #official-prices }
+
+**2026년 1월 1일 기준** 전국 17개 시도별 원천 건수와 공시가격 산술평균을 제공합니다. 자료명을 선택하면 해당 통계와 출처를 확인할 수 있습니다.
+
+| 자료 | 평균 가격 단위 | 집계 대상 |
+| --- | --- | --- |
+| [표준지공시지가](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-standard-land) | 원/㎡ | 표준지 600,000필지 |
+| [표준주택가격](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-standard-house) | 원/호 | 표준주택 250,000호 |
+| [공동주택가격](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-apartment) | 원/호 | 공동주택 15,851,336호 |
+
+**개별공시지가(개별지)는 준비 중입니다.** 현재 공개된 세 자료에는 다른 연도, 시군구별 통계, 주소와 개별 물건 가격이 없습니다. 예를 들어 부산광역시의 공동주택 평균은 확인할 수 있지만 해운대구나 특정 아파트의 공시가격은 조회할 수 없습니다.
+
 ## 거래 자료를 확인하는 순서
 
 1. [판본 목록](https://huggingface.co/datasets/kapanet-dev/kapa-market-data/commits/main)에서 분석할 커밋을 선택합니다.
