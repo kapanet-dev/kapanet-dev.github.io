@@ -30,7 +30,7 @@ test("Pages deployment and browser privacy gates", t => {
   assert.ok(!existsSync(join(dir, "visitors.js")));
   assert.ok(read("index.html").includes("adsbygoogle.js"));
   assert.throws(() => inject(dir, { ...env, CLOUDFLARE_WEB_ANALYTICS_TOKEN: "<script>" }));
-  const origin = "https://kapanet-dev.github.io";
+  const origin = "https://kapanet.dev";
   const blocked = ["preview", "admin", "nested/private", "search", "error", "_hidden", "404"];
   const original = read('sitemap.xml');
   let xml = original;
@@ -90,7 +90,7 @@ test("analytics checks the script hostname", t => {
   ]) {
     const dir = mkdtempSync(join(tmpdir(), "hub-host-"));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
-    writeFileSync(join(dir, "sitemap.xml"), "<loc>https://kapanet-dev.github.io/</loc>");
+    writeFileSync(join(dir, "sitemap.xml"), "<loc>https://kapanet.dev/</loc>");
     const file = join(dir, "index.html");
     writeFileSync(file, `<head><script async src='${src}'></script></head><body></body>`);
     if (duplicate) assert.throws(() => inject(dir, env), /Unexpected analytics markup/, src);

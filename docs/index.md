@@ -18,7 +18,7 @@
 
 </nav>
 
-- **두 분야 모두** 에이전트가 [스킬](skills.md)로 검토 순서를 잡고 [MCP](https://kapanet-dev.github.io/kapa_mcp/)로 기출과 법령 원문을 찾을 수 있습니다.
+- **두 분야 모두** 에이전트가 [스킬](skills.md)로 검토 순서를 잡고 [MCP](https://kapanet.dev/kapa_mcp/)로 기출과 법령 원문을 찾을 수 있습니다.
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
 >
@@ -50,7 +50,7 @@
 
 **기본 설치와 선택 거래 조회**{ #_2 }
 
-[로컬 조회 도구](https://kapanet-dev.github.io/kapa_mcp/) · [설치](https://kapanet-dev.github.io/kapa_mcp/install/) · [문제 해결](https://kapanet-dev.github.io/kapa_mcp/maintenance/) · [선택 거래 조회](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)
+[로컬 조회 도구](https://kapanet.dev/kapa_mcp/) · [설치](https://kapanet.dev/kapa_mcp/install/) · [문제 해결](https://kapanet.dev/kapa_mcp/maintenance/) · [선택 거래 조회](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)
 
 ### 위키 모음 { #_5 }
 

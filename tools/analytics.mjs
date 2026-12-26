@@ -12,7 +12,7 @@ function publicRoutes(root) {
     const parts = entry.split(sep);
     if (parts.pop() !== "index.html" || parts.some(part => excluded.test(part))) continue;
     const route = "/" + parts.map(part => part + "/").join("");
-    const url = new URL(route, "https://kapanet-dev.github.io");
+    const url = new URL(route, "https://kapanet.dev");
     if (urls.has(url.href)) routes.push([route, url.pathname]);
   }
   if (!routes.length) throw new Error("No public pages in sitemap");
@@ -20,7 +20,7 @@ function publicRoutes(root) {
 }
 // Serialized into the deployment artifact. Keep this function self-contained.
 function measure(token, routes) {
-  const origin = "https://kapanet-dev.github.io";
+  const origin = "https://kapanet.dev";
   const allowed = url => routes.some(route => url === origin + route);
   const from = document.referrer;
   if (window.top !== window || !allowed(location.href)) return;
@@ -40,7 +40,7 @@ function hasBeacon(html) {
   const sources = /<script\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
   for (const [, double, single, bare] of html.matchAll(sources)) {
     const src = double ?? single ?? bare;
-    const base = "https://kapanet-dev.github.io";
+    const base = "https://kapanet.dev";
     if (URL.canParse(src, base) && new URL(src, base).hostname === "static.cloudflareinsights.com")
       return true;
   }
