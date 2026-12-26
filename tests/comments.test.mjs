@@ -19,7 +19,8 @@ test("separate stable threads on public routes only",t=>{
     mkdirSync(join(root,r),{recursive:true});
     writeFileSync(join(root,r,"index.html"),template);
   }
-  writeFileSync(join(root,"sitemap.xml"),routes.map(x=>"<loc>https://kapanet-dev.github.io/"+x+"</loc>").join(""));
+  const base=readFileSync("mkdocs.yml","utf8").match(/^site_url:\s*(https:\/\/\S+\/)\s*$/m)[1];
+  writeFileSync(join(root,"sitemap.xml"),routes.map(x=>"<loc>"+base+x+"</loc>").join(""));
   const html=r=>readFileSync(join(root,r,"index.html"),"utf8");
   assert.equal(embed(root,origin),2);
   assert.equal(html("private"),template);

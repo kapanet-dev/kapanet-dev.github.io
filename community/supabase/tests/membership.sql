@@ -6,6 +6,8 @@ insert into public.applications(id,email,nickname,status) values
 insert into auth.users(id,email) values
  ('72000000-0000-4000-8000-000000000011','one@example.invalid'),
  ('72000000-0000-4000-8000-000000000012','two@example.invalid');
+insert into public.applications(email,nickname,status) values
+ ('ONE@example.invalid','past','rejected'),('other@example.invalid','other','rejected');
 set local request.jwt.claim.sub='72000000-0000-4000-8000-000000000011';
 set local role anon;
 do $$ begin
@@ -53,7 +55,8 @@ do $$ begin
   if exists(select from auth.users where id=auth.uid())
     or exists(select from public.members where id=auth.uid())
     or exists(select from public.comments where author_id=auth.uid())
-    or exists(select from public.applications where email='one@example.invalid')
+    or exists(select from public.applications where lower(email)='one@example.invalid')
+    or not exists(select from public.applications where email='other@example.invalid')
     or not exists(select from auth.users where email='two@example.invalid')
     then raise exception 'withdrawal scope'; end if;
 end $$;
@@ -67,6 +70,11 @@ do $$ begin
   perform member_hub_private.manage_membership((select id from public.applications where email='one@example.invalid'),'unblock');
   update public.applications set status='approved' where email='one@example.invalid' and status='pending';
   insert into auth.users(id,email) values(gen_random_uuid(),'one@example.invalid');
+  perform member_hub_private.manage_membership('72000000-0000-4000-8000-000000000002','block');
+  update auth.users set banned_until=now()+interval '7 days' where email='two@example.invalid';
+  perform member_hub_private.manage_membership('72000000-0000-4000-8000-000000000002','unblock');
+  if not exists(select from auth.users where email='two@example.invalid'
+    and banned_until=now()+interval '7 days') then raise exception 'separate ban lost'; end if;
   perform member_hub_private.manage_membership('72000000-0000-4000-8000-000000000002','cancel');
   if exists(select from auth.users where email='two@example.invalid') then raise exception 'cancel failed'; end if;
   insert into public.applications(email,nickname) values('two@example.invalid','again');
