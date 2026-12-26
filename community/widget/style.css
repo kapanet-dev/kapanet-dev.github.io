@@ -1,1 +1,4 @@
 body{font:16px/1.6 system-ui,sans-serif;color:#213646;background:#f8fafb;margin:0}main{padding:1rem;max-width:48rem;margin:auto}header{display:flex;align-items:center;justify-content:space-between;color:#086957}article,form,details{background:white;border:1px solid #cedbd9;border-radius:.65rem;padding:.85rem;margin:.6rem 0}summary,button{cursor:pointer}button{color:white;background:#086957;padding:.5rem .9rem;border:0;border-radius:.4rem;font:inherit}button:disabled{opacity:.5}input:not([type=checkbox]),textarea{display:block;width:100%;box-sizing:border-box;padding:.6rem;margin-bottom:.7rem;border:1px solid #869996;border-radius:.3rem;font:inherit}textarea{min-height:6rem}article p{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#526364}#status{overflow-wrap:anywhere}h3{margin-top:0}
+#withdrawal summary{color:#982525}
+#withdraw{border:0;padding:0;margin:0}
+#withdraw button{display:block;background:#982525;margin-top:.85rem}

@@ -13,9 +13,15 @@ test("invite confirmation precedes subsequent passwordless login",async()=>{
       addEventListener(event,fn){this[event]=fn;},replaceChildren(){}});
   }
   const calls=[];
+  let withdrawalStatus=200, lastHeaders;
   let expired=false, listFailure=false, uid="one";
   const fetch=async (path,opts)=>{
     if(path==="config.json") return {json:()=>({url:"https://app.supabase.co",publishableKey:"sb_publishable_test",turnstileSiteKey:"test"})};
+    lastHeaders=opts.headers;
+    if(path.endsWith("/withdraw_membership")){
+      calls.push([path,opts.method,opts.body,opts.headers.Authorization]);
+      return new Response(null,{status:withdrawalStatus});
+    }
     calls.push([path,opts.body && JSON.parse(opts.body)]);
     if (expired && path.endsWith("/comments")) return new Response("",{status:401});
     if (listFailure && path.endsWith("/page_comments")) return new Response("",{status:503});
@@ -52,6 +58,32 @@ test("invite confirmation precedes subsequent passwordless login",async()=>{
   assert.equal(compose.cleared,true);
   expired=false;
   listFailure=true;
+  await nodes.get("logout").click(event);
+  await submit("login",{email});
+  await submit("verify",{code:"55555555"});
+  assert.equal(compose.hidden,false);
+  assert.match(nodes.get("status").textContent,/로그인했습니다.*목록/);
   await submit("compose",{body:"sent"});
   assert.match(nodes.get("status").textContent,/댓글은 등록됐습니다/);
+  const panel=nodes.get("withdrawal");
+  assert.equal(panel.hidden,false);
+  const before=calls.length;
+  await submit("withdraw",{});
+  assert.equal(calls.length,before);
+  await submit("withdraw",{confirmed:"yes"});
+  assert.equal(compose.hidden,false);
+  assert.match(nodes.get("status").textContent,/탈퇴 결과/);
+  withdrawalStatus=204;
+  compose.cleared=false;
+  await submit("withdraw",{confirmed:"yes"});
+  assert.deepEqual(calls[before+1],["https://app.supabase.co/rest/v1/rpc/withdraw_membership","POST","{}","Bearer test"]);
+  assert.equal(lastHeaders.Authorization,undefined);
+  assert.equal(panel.hidden,true);
+  assert.equal(compose.hidden,true);
+  assert.equal(compose.cleared,true);
+  assert.equal(nodes.get("account").hidden,false);
+  assert.match(nodes.get("status").textContent,/탈퇴가 완료/);
+  const after=calls.length;
+  await submit("withdraw",{confirmed:"yes"});
+  assert.equal(calls.length,after);
 });

@@ -7,7 +7,7 @@ async function request(path, data, method = "POST") {
   const headers = {apikey:config.publishableKey,"Content-Type":"application/json"};
   if (session) headers.Authorization = "Bearer " + session.access_token;
   const res = await fetch(config.url+path,{method,headers,body:JSON.stringify(data),credentials:"omit"});
-  if (!res.ok || (path === "/functions/v1/apply" && res.status !== 202)) {
+  if (!res.ok || (path === "/rest/v1/rpc/withdraw_membership" && res.status !== 204) || (path === "/functions/v1/apply" && res.status !== 202)) {
     if (res.status === 401 && session) {
       draftOwner = session.user?.id;
       setSession(null, true);
@@ -24,6 +24,9 @@ function setSession(value, expired = false) {
     draftOwner = undefined;
   }
   session = value;
+  byId("withdrawal").hidden = !value;
+  byId("withdrawal").open = false;
+  byId("withdraw").reset();
   byId("account").hidden = !!value;
   byId("compose").hidden = byId("logout").hidden = !value;
   byId("verify").hidden = true;
@@ -41,6 +44,7 @@ function bind(id, fn) {
     try { await fn(form ? Object.fromEntries(new FormData(el)) : {}); }
     catch {
       if (draftOwner) say("세션이 만료됐습니다. 같은 계정으로 다시 로그인하면 초안이 복원됩니다.");
+      else if (id === "withdraw") say("탈퇴 결과를 확인하지 못했습니다. 계정 상태를 확인해 주세요.");
       else if (id === "compose") say("등록 여부를 확인하지 못했습니다. 다시 등록하기 전 목록을 확인하세요.");
       else if (id === "apply") say("신청을 처리하지 못했습니다. 입력 내용과 자동 가입 방지 인증을 확인하세요.");
       else say("처리하지 못했습니다. 승인 상태와 인증 코드, 연결 상태를 확인하세요.");
@@ -132,13 +136,35 @@ async function start() {
     byId("draft").focus();
     byId("verify").reset(); byId("invite").reset();
     say("로그인했습니다. 이 창을 닫거나 새로 고치면 다시 로그인해야 합니다.");
-    await load();
+    try { await load(); }
+    catch {
+      if (session === result) say("로그인했습니다. 댓글 목록을 불러오지 못했습니다.");
+      else if (draftOwner) say("세션이 만료됐습니다. 다시 로그인해 주세요.");
+    }
   }
   bind("invite", data => verify(data.email,data.code,"invite"));
   bind("verify", data => verify(email,data.code,"email"));
   bind("logout",async () => {
     try { await request("/auth/v1/logout?scope=local"); }
     finally { setSession(null); say("이 창에서 로그아웃했습니다."); await load(); }
+  });
+  bind("withdraw",async data => {
+    if (!session || data.confirmed !== "yes") return;
+    const member = session;
+    byId("logout").disabled = true;
+    try {
+      await request("/rest/v1/rpc/withdraw_membership",{});
+      if (session && session !== member) return;
+      setSession(null);
+      email = undefined;
+      byId("login").reset();
+      byId("more").hidden = true;
+      say("회원 탈퇴가 완료됐습니다.");
+      try { await load(); }
+      catch { if (!session) say("회원 탈퇴가 완료됐습니다. 댓글 목록을 불러오지 못했습니다."); }
+    } finally {
+      byId("logout").disabled = false;
+    }
   });
   bind("compose",async data => {
     if (!data.body.trim()) return say("내용을 입력하세요.");

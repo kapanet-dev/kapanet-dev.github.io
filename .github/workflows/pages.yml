@@ -43,7 +43,8 @@ jobs:
         env:
           SKILLS_REPO: ${{ runner.temp }}/skills
         run: python -m tools.zensical_parity --output site
-      - run: node --test tests/analytics.test.mjs tests/comments.test.mjs tests/member-login.test.mjs
+      - run: node --test tests/analytics.test.mjs tests/comments.test.mjs tests/member-login.test.mjs tests/apply.test.mjs
+      - run: python -I -B -m unittest discover -s community/admin -p test_manage_membership.py
       - name: Add AdSense and optional analytics to production Pages only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
