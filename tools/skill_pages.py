@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote, urlsplit
 from tools import skills
 
 GITHUB = "https://github.com/kapanet-dev/kapa_skills"
-HUB = "https://kapanet-dev.github.io/skills/"
+HUB = "https://kapanet.dev/skills/"
 LINK = re.compile(r"(?<=\]\()([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)(?=\))")
 
 
@@ -39,7 +39,10 @@ def stage(repo: Path, dest: Path) -> None:
     def resolve(source: str, href: str) -> str:
         if href == GITHUB:
             return f"{GITHUB}/tree/{sha}"
-        if href.rstrip("/") == "https://kapanet-dev.github.io/kapa_skills":
+        if href.rstrip("/") in (
+            "https://kapanet.dev/kapa_skills",
+            "https://kapanet-dev.github.io/kapa_skills",
+        ):
             return HUB
         url = urlsplit(href)
         if href.startswith(GITHUB + "/blob/"):
