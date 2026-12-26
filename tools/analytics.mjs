@@ -36,6 +36,17 @@ function measure(token, routes) {
   document.head.append(script);
 }
 
+function hasBeacon(html) {
+  const sources = /<script\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  for (const [, double, single, bare] of html.matchAll(sources)) {
+    const src = double ?? single ?? bare;
+    const base = "https://kapanet-dev.github.io";
+    if (URL.canParse(src, base) && new URL(src, base).hostname === "static.cloudflareinsights.com")
+      return true;
+  }
+  return false;
+}
+
 export function inject(root, env) {
   const token = env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
   if (env.GITHUB_ACTIONS !== "true" ||
@@ -64,7 +75,7 @@ export function inject(root, env) {
   for (const [route] of pages) {
     const file = join(root, route, "index.html");
     const html = readFileSync(file, "utf8");
-    if (!html.includes("</body>") || html.includes("static.cloudflareinsights.com"))
+    if (!html.includes("</body>") || hasBeacon(html))
       throw new Error("Unexpected analytics markup in " + route);
     writeFileSync(file, html.replace("</body>", () => tag + "</body>"));
   }

@@ -75,3 +75,26 @@ test("Pages deployment and browser privacy gates", t => {
   assert.equal(load(detail, "https://example.org/path").length, 0);
   assert.equal(load(detail, "https://example.org/").length, 1);
 });
+
+test("analytics checks the script hostname", t => {
+  const env = { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "kapanet-dev/kapanet-dev.github.io",
+    GITHUB_EVENT_NAME: "push", CLOUDFLARE_WEB_ANALYTICS_TOKEN: "a".repeat(32) };
+  const host = "static.cloudflareinsights.com";
+  for (const [src, duplicate] of [
+    [`https://${host}/beacon.min.js`, true],
+    [`//${host.toUpperCase()}/beacon.min.js`, true],
+    [`https://${host}.example/a.js`, false],
+    [`https://other.example/a.js?q=${host}`, false],
+    [`https://${host}@other.example/a.js`, false],
+  ]) {
+    const dir = mkdtempSync(join(tmpdir(), "hub-host-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    writeFileSync(join(dir, "sitemap.xml"), "<loc>https://kapanet-dev.github.io/</loc>");
+    const file = join(dir, "index.html");
+    writeFileSync(file, `<head><script async src='${src}'></script></head><body></body>`);
+    if (duplicate) assert.throws(() => inject(dir, env), /Unexpected analytics markup/, src);
+    else inject(dir, env);
+    assert.equal(readFileSync(file, "utf8").includes("/visitors.js"), !duplicate, src);
+  }
+});
