@@ -17,6 +17,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from tests import check_stats_site
+from tools.search_metadata import apply_metadata
 from tools.skill_pages import stage as stage_skills
 from tools.topic_stats import on_page_markdown
 
@@ -138,6 +139,7 @@ def snapshot(root, origin, candidate):
                 raise ValueError(f"Unexpected skills exit on {route}: {target}")
 
     if candidate:
+        apply_metadata(root, origin, pages)
         check_hubs(pages[origin], origin)
         catalog = pages[urljoin(origin, "skills/")].select_one("#skill-list")
         rows = catalog.select("section li a")
