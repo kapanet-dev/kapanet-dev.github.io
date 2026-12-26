@@ -27,6 +27,29 @@ def page(stage):
 
 
 class HubResources(unittest.TestCase):
+    def test_first_difficulty_guide(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        resources = (docs / "resources.md").read_text(encoding="utf-8")
+        first = (
+            (docs / "exams.md").read_text(encoding="utf-8").split("## 2차 논술형")[0]
+        )
+        url = "https://huggingface.co/datasets/kapanet-dev/kapa-exam-1st-difficulty"
+        self.assertIn(f"]({url})", resources)
+        self.assertIn("](exams.md#first-difficulty)", resources)
+        guide = first.split("{ #first-difficulty }")[1]
+        self.assertIn(f"]({url}/tree/0bbcdd991d2d12c1a12e0adfa9fe271977903710)", guide)
+        for condition in (
+            "932문항",
+            "eligible = 1",
+            "review_state = accepted",
+            "`valid`",
+            "`answer-changed`",
+            "`revised`",
+            "as_of",
+        ):
+            with self.subTest(condition=condition):
+                self.assertIn(condition, guide)
+
     def test_local_preview(self):
         readme = Path(__file__).resolve().parents[1] / "README.md"
         text = readme.read_text(encoding="utf-8")

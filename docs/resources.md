@@ -4,6 +4,7 @@
 ## 원문을 최종 기준으로
 
 - **1차 기출문제·정답**: [kapa_exam 1차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/first/README.md)의 출처와 정확성 안내를 확인하세요. 수록 정답은 공식 최종 정답의 전사본이며 변환·전사 오류가 있을 수 있습니다.
+- **1차 문항 난이도** — [Hugging Face 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-exam-1st-difficulty)에서 문항을 고르기 전에 [조판 후보 선정 조건](exams.md#first-difficulty)을 확인하세요.
 - **2차 기출문제**: [kapa_exam 2차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/second/README.md)를 확인하세요. 논술형 시험의 공식 정답은 공개되지 않으며 저장소에도 정답·해설이 없습니다.
 - **실무기준·관계법령**: [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)의 입구와 읽기 규칙을 따르세요. 요약만으로 판단하지 말고 원문과 판본을 확인하세요.
 - **로컬 MCP(`kapa`)**: [kapa_mcp 설치 사이트](https://kapanet-dev.github.io/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 설치·문제 해결은 그곳만 기준입니다. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
