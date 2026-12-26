@@ -12,7 +12,7 @@ export function publicRoutes(root) {
     const parts = entry.split(sep);
     if (parts.pop() !== "index.html" || parts.some(part => excluded.test(part))) continue;
     const route = "/" + parts.map(part => part + "/").join("");
-    const url = new URL(route, "https://kapanet-dev.github.io");
+    const url = new URL(route, "https://kapanet.dev");
     if (urls.has(url.href)) routes.push([route, url.pathname]);
   }
   if (!routes.length) throw new Error("No public pages in sitemap");
@@ -20,7 +20,7 @@ export function publicRoutes(root) {
 }
 // Serialized into the deployment artifact. Keep this function self-contained.
 function measure(token, routes) {
-  const origin = "https://kapanet-dev.github.io";
+  const origin = "https://kapanet.dev";
   const allowed = url => routes.some(route => url === origin + route);
   const from = document.referrer;
   if (window.top !== window || !allowed(location.href)) return;
@@ -36,6 +36,17 @@ function measure(token, routes) {
   document.head.append(script);
 }
 
+function hasBeacon(html) {
+  const sources = /<script\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+  for (const [, double, single, bare] of html.matchAll(sources)) {
+    const src = double ?? single ?? bare;
+    const base = "https://kapanet.dev";
+    if (URL.canParse(src, base) && new URL(src, base).hostname === "static.cloudflareinsights.com")
+      return true;
+  }
+  return false;
+}
+
 export function inject(root, env) {
   const token = env.CLOUDFLARE_WEB_ANALYTICS_TOKEN;
   if (env.GITHUB_ACTIONS !== "true" ||
@@ -43,7 +54,9 @@ export function inject(root, env) {
       env.GITHUB_REF !== "refs/heads/main" ||
       !["push", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return;
   const pages = publicRoutes(root);
-  const adsense = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222046841522478" crossorigin="anonymous"></script>';
+  const publisher = 'pub-7169884833762064';
+  const adsense = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`;
+  writeFileSync(join(root, 'ads.txt'), `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
   for (const [route] of pages) {
     const file = join(root, route, "index.html");
     const html = readFileSync(file, "utf8");
@@ -62,7 +75,7 @@ export function inject(root, env) {
   for (const [route] of pages) {
     const file = join(root, route, "index.html");
     const html = readFileSync(file, "utf8");
-    if (!html.includes("</body>") || html.includes("static.cloudflareinsights.com"))
+    if (!html.includes("</body>") || hasBeacon(html))
       throw new Error("Unexpected analytics markup in " + route);
     writeFileSync(file, html.replace("</body>", () => tag + "</body>"));
   }
