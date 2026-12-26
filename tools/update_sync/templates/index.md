@@ -12,4 +12,4 @@ KAPA 플러그인과 로컬 MCP의 **운영 세트**를 공지합니다. 운영 
 
 @@SETS@@
 
-각 저장소의 변경 내용은 [kapa_mcp 릴리스](https://github.com/kapanet-dev/kapa_mcp/releases)와 각 CHANGELOG에서 확인하세요. 설치와 문제 해결은 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)만 따릅니다.
+각 저장소의 변경 내용은 [kapa_mcp 릴리스](https://github.com/kapanet-dev/kapa_mcp/releases)와 각 CHANGELOG에서 확인하세요. 설치와 문제 해결은 [kapa_mcp 설치 안내](https://kapanet.dev/kapa_mcp/)만 따릅니다.
