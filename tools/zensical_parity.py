@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -234,6 +235,10 @@ def snapshot(root, origin, candidate):
         for tag in html.select("[href], [src]"):
             resolve(route, tag.get("href", tag.get("src")))
         article = html.select_one("article")
+        for notice in article.find_all(string=re.compile(r"Unofficial project")):
+            language = notice.find_parent(lang=True)
+            if language is None or language["lang"].split("-")[0].lower() != "en":
+                raise ValueError(f"Missing English language on disclaimer at {route}")
         links = sorted(resolve(route, a["href"]) for a in article.select("a[href]"))
         tables = [
             [

@@ -87,6 +87,12 @@ def stage(repo: Path, dest: Path) -> None:
         if not heading:
             raise ValueError(f"Missing skill heading: {source}")
         title = json.dumps(heading[1].strip(), ensure_ascii=False)
+        body = re.sub(
+            r"^(> *)[*](Unofficial project [^*\r\n]+)[*] *$",
+            r'\1<em lang="en">\2</em>',
+            body,
+            flags=re.M,
+        )
         file.write_text(f"---\ntitle: {title}\n---\n{body.lstrip()}", encoding="utf-8")
 
     render_index(index, dest, pages)
