@@ -4,9 +4,10 @@
 ## 원문을 최종 기준으로
 
 - **1차 기출문제·정답**: [kapa_exam 1차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/first/README.md)의 출처와 정확성 안내를 확인하세요. 수록 정답은 공식 최종 정답의 전사본이며 변환·전사 오류가 있을 수 있습니다.
+- **1차 문항 난이도** — [Hugging Face 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-exam-1st-difficulty)에서 문항을 고르기 전에 [조판 후보 선정 조건](exams.md#first-difficulty)을 확인하세요.
 - **2차 기출문제**: [kapa_exam 2차 README](https://github.com/kapanet-dev/kapa_exam/blob/main/second/README.md)를 확인하세요. 논술형 시험의 공식 정답은 공개되지 않으며 저장소에도 정답·해설이 없습니다.
 - **실무기준·관계법령**: [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)의 입구와 읽기 규칙을 따르세요. 요약만으로 판단하지 말고 원문과 판본을 확인하세요.
-- **로컬 MCP(`kapa`)**: [kapa_mcp 설치 사이트](https://kapanet-dev.github.io/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 설치·문제 해결은 그곳만 기준입니다. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
+- **로컬 MCP(`kapa`)**: [kapa_mcp 설치 사이트](https://kapanet.dev/kapa_mcp/)에서 설치 범위와 안전 경계를 확인하세요. 설치·문제 해결은 그곳만 기준입니다. 저장소 공개는 공개 endpoint·터널 운영 허용을 뜻하지 않습니다.
 - **시장 자료**: 개별 거래와 시장 통계의 수집 대상은 전국입니다. 전국 집계와 지역별 수치는 별개입니다. 부산의 월세지수를 이용하려면 해당 판본에 지역과 조사월이 수록됐는지 먼저 확인하세요. [공개 데이터셋](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)과 [kapa_runtime README](https://github.com/kapanet-dev/kapa_runtime#readme)의 범위·제외·미확인 사항을 확인하세요. 선택 조회 서버 `kapa-data`는 `kapa`와 별도 등록이며 [로컬 데이터 조회 MCP 안내](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)를 따릅니다. 조회 0건과 ACTIVE 스냅샷 부재·손상은 다른 상태입니다.
 
 시험 관련 원본은 [Q-Net 감정평가사](https://www.q-net.or.kr/cst003.do?id=cst00309&gSite=L&gId=60)에서 확인하세요.
@@ -42,4 +43,6 @@
 
 ## 광고와 개인정보·쿠키
 
-운영 허브의 공개 문서는 Google AdSense 광고 스크립트를 불러옵니다. 이때 Google과 광고 파트너가 IP 주소와 페이지 주소 등 개인정보를 처리하고 광고 게재·개인화·효과 측정에 쿠키를 사용할 수 있습니다. 위 방문 통계 거부 설정은 광고에 적용되지 않습니다. [Google의 데이터 이용 안내](https://policies.google.com/technologies/partner-sites?hl=ko)와 [광고 설정](https://myadcenter.google.com/)에서 자세한 내용과 선택 방법을 확인하세요.
+운영 허브의 공개 문서는 Google AdSense 광고 스크립트를 불러옵니다. Google과 제3자 광고 업체는 공개 허브에서 광고를 제공하고 효과를 측정하기 위해 IP 주소, 방문한 페이지 주소, 브라우저 정보와 쿠키 등 온라인 식별자를 처리할 수 있습니다. Google과 파트너는 이 사이트와 다른 사이트의 과거 방문 기록을 바탕으로 맞춤 광고를 표시할 수 있습니다. 회원 가입이나 댓글 작성에 동의해도 맞춤 광고에 동의한 것으로 처리하지 않습니다. 방문 통계 거부 설정과 광고 설정은 서로 별개입니다.
+
+[Google의 데이터 이용 안내](https://policies.google.com/technologies/partner-sites?hl=ko)에서 처리 방식을 확인하고 [내 광고 센터](https://myadcenter.google.com/)에서 Google 맞춤 광고를 끌 수 있습니다. [제3자 광고 선택 도구](https://optout.aboutads.info/)에서 참여 업체별 설정을 변경하거나 브라우저에서 쿠키를 제한할 수 있습니다. 맞춤 광고를 꺼도 일반 광고는 표시될 수 있습니다.

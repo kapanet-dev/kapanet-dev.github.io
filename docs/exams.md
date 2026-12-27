@@ -10,6 +10,17 @@
 
 [1차 출제 주제 통계](topic-stats/1.md)에서 영역별 문항 수를 확인할 수 있습니다.
 
+### 모의고사 조판용 난이도 { #first-difficulty }
+
+[Hugging Face 1차 문항 난이도](https://huggingface.co/datasets/kapanet-dev/kapa-exam-1st-difficulty/tree/0bbcdd991d2d12c1a12e0adfa9fe271977903710)는 제19~37회 영어 제외 5과목을 다룹니다.
+이 판본의 3,480문항 중 **932문항**이 조판 후보입니다. 미검토 2,548문항에도 난이도가 있으므로 점수만 보고 고르지 마세요.
+
+1. `eligible = 1`인 문항만 고르세요. 개정 대장에서 승인한 문항(`review_state = accepted`) 중 `status`가 원문 유지(`valid`), 정답 변경(`answer-changed`), 개정(`revised`)인 경우입니다.
+2. 난이도 1~4로 문제 구성을 조절하세요. 난이도는 실제 정답률을 뜻하지 않으며 문항당 배점 2.5점과 공식 정답에 영향을 주지 않습니다. 2차 통계에도 합산하지 않습니다.
+3. 문항별 판단 기준일(`as_of`) 이후의 법령과 판례 변경을 확인하세요. 개정 문항은 개정 TeX를 사용하세요.
+
+MCP에서 문서를 읽을 수 있어도 난이도별 조판 후보를 조회하는 전용 기능은 없습니다. 위 데이터셋에서 직접 필터링하세요.
+
 ## 2차 논술형
 
 [회차별 기출문제](https://github.com/kapanet-dev/kapa_exam/tree/main/second)에는 정답과 해설이 없습니다.

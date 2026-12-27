@@ -4,7 +4,7 @@
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
 >
-> *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
+> <em lang="en">Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.</em>
 
 **상태: 현재 운영 세트** · 공지일 2026-12-11
 
@@ -35,7 +35,7 @@
 
 ## 설치·갱신·되돌리기
 
-- 설치·갱신·문제 해결은 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/) 한 곳만 따르세요. 플러그인을 고정판으로 설치할 때는 위 플러그인 태그와 커밋을 쓰고, 절차는 [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)를 따르세요.
+- 설치·갱신·문제 해결은 [kapa_mcp 설치 안내](https://kapanet.dev/kapa_mcp/) 한 곳만 따르세요. 플러그인을 고정판으로 설치할 때는 위 플러그인 태그와 커밋을 쓰고, 절차는 [kapa_skills README](https://github.com/kapanet-dev/kapa_skills#readme)를 따르세요.
 - 되돌리기는 예전 공지로 돌아가는 것이 아닙니다. 이전 판을 다시 시험해 **더 높은 번호의 새 세트**로 승격하고, 문제가 된 세트는 새 세트의 기록에서 철회합니다. 철회된 세트로 설치하거나 되돌리지 마세요.
 - 세트 목록과 상태는 [업데이트 공지](../../index.md)에서 확인하세요.
 

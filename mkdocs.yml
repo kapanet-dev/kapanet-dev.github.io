@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 site_name: KAPANET-DEV
 site_description: 감정평가사 시험·실무 자료와 도구를 연결하는 KAPANET-DEV 프로젝트 안내
-site_url: https://kapanet-dev.github.io/
+site_url: https://kapanet.dev/
 repo_url: https://github.com/kapanet-dev/kapanet-dev.github.io
 repo_name: kapanet-dev/kapanet-dev.github.io
 strict: true

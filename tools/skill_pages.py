@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote, urlsplit
 from tools import skills
 
 GITHUB = "https://github.com/kapanet-dev/kapa_skills"
-HUB = "https://kapanet-dev.github.io/skills/"
+HUB = "https://kapanet.dev/skills/"
 LINK = re.compile(r"(?<=\]\()([^()\n]*(?:\([^()\n]*\)[^()\n]*)*)(?=\))")
 
 
@@ -39,7 +39,10 @@ def stage(repo: Path, dest: Path) -> None:
     def resolve(source: str, href: str) -> str:
         if href == GITHUB:
             return f"{GITHUB}/tree/{sha}"
-        if href.rstrip("/") == "https://kapanet-dev.github.io/kapa_skills":
+        if href.rstrip("/") in (
+            "https://kapanet.dev/kapa_skills",
+            "https://kapanet-dev.github.io/kapa_skills",
+        ):
             return HUB
         url = urlsplit(href)
         if href.startswith(GITHUB + "/blob/"):
@@ -84,6 +87,12 @@ def stage(repo: Path, dest: Path) -> None:
         if not heading:
             raise ValueError(f"Missing skill heading: {source}")
         title = json.dumps(heading[1].strip(), ensure_ascii=False)
+        body = re.sub(
+            r"^(> *)[*](Unofficial project [^*\r\n]+)[*] *$",
+            r'\1<em lang="en">\2</em>',
+            body,
+            flags=re.M,
+        )
         file.write_text(f"---\ntitle: {title}\n---\n{body.lstrip()}", encoding="utf-8")
 
     render_index(index, dest, pages)

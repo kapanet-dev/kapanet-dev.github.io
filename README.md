@@ -9,7 +9,7 @@
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapanet-dev.github.io/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapanet-dev.github.io)
 
 감정평가사 시험·실무 자료와 도구를 소개하는 `kapanet-dev` 개인 계정의 프로젝트 허브입니다. KAPANET-DEV 운영자가 관리합니다.
-Zensical로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet-dev.github.io/>입니다.
+Zensical로 정적 사이트를 생성합니다. 사이트 주소는 <https://kapanet.dev/>입니다.
 
 [수험생 안내](docs/exams.md)와 [실무자 안내](docs/practitioners.md)는 홈 카드와 상단 탭, 모바일 메뉴에서 한 번에 엽니다. 시장 데이터, 법령·실무기준, 스킬도 각 화면에서 바로 열 수 있습니다. 자세한 내용은 [시작하기](docs/index.md)에서 역할별 안내와 공지를 확인하세요. 이 저장소의 README는 허브를 로컬에서 만들고 검증하는 방법을 설명합니다.
 
