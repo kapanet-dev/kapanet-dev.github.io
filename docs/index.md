@@ -24,6 +24,15 @@
 >
 > <em lang="en">Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.</em>
 
+## Claude·Codex와 함께 시작하기 { #agents }
+
+웹을 읽을 수 있는 에이전트에 **https://kapanet.dev/** 와 함께 아래 예시 중 하나를 전달하세요. 자료를 열 수 없다면 필요한 원문이나 파일명을 먼저 알려 달라고 요청하세요.
+
+- [시험 문제 풀이와 답안 구성](exams.md#agent-exam) — 회차와 문항을 지정해 출제 당시 근거와 현행 기준을 비교합니다.
+- [평가 근거와 비교사례 검토](practitioners.md#agent-work) — 평가 목적과 기준시점에 맞춰 적용 요건과 사례 선정 이유를 정리합니다.
+
+**MCP를 설치했다면** 연결된 도구 목록을 먼저 확인하세요. 기본 [MCP](https://kapanet.dev/kapa_mcp/install/)에서 `kapa_route_task`로 작업 경로를 찾고, 기출은 `kapa_search_questions`, 법령·판례는 `kapa_search_knowledge`로 검색한 뒤 원문을 대조하세요. 설치 판본과 웹 공개판의 날짜가 다르면 답변에 사용한 판본을 밝히세요.
+
 ## 공지와 업데이트 { #_3 }
 
 [업데이트 공지](updates/index.md) · [릴리스](https://github.com/kapanet-dev/kapa_mcp/releases) · [조회 도구 변경 이력](https://github.com/kapanet-dev/kapa_mcp/blob/main/CHANGELOG.md) · [스킬 변경 이력](https://github.com/kapanet-dev/kapa_skills/blob/main/CHANGELOG.md)
