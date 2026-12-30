@@ -7,7 +7,8 @@
 | 공시가격 확인 | [공시가격 3종](../../market-data.md#official-prices) | 기준일과 시도별 집계 범위, 표준지와 주택의 가격 단위 |
 | 비교사례 찾기 | [개별 거래](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 국토교통부 아파트 매매·전월세 신고 건별 금액, 면적, 계약월과 해제·정정 여부 |
 | 거래 동향 파악 | [시장 통계](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 선택한 실거래 판본에서 집계한 지역별 월간 거래량과 가격 분포 |
-| 시점별 변화 확인 | [한국부동산원 R-ONE](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 주간 아파트 매매·전세 지수와 월간 토지 지가변동률의 대상·기준시점·단위 |
+| 물가·공사비 비교 | [KOSIS 월간 지수](../../market-data.md#indices) | 생산자물가와 건설공사비를 각각 같은 항목·기준년으로 비교 |
+| 시점별 변화 확인 | [한국부동산원 R-ONE](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 주간 아파트 매매·전세 지수(전국 집계·서울만)와 월간 토지 지가변동률의 대상·기준시점·단위 |
 
 주간 아파트 가격지수는 토지 지가변동률을 대신할 수 없습니다. 최신 월은 잠정치일 수 있으며, 집계값만으로 개별 물건의 가격을 판단할 수 없습니다.
 
