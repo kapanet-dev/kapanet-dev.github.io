@@ -171,6 +171,10 @@ def snapshot(root, origin, candidate):
                 raise ValueError(path)
         exam = urljoin(origin, "exams/")
         required = {
+            urljoin(origin, "skills/guide/"): {
+                urljoin(origin, "practitioners/#agent-work"),
+                "https://kapanet.dev/kapa_mcp/",
+            },
             exam: {
                 urljoin(origin, "skills/references/"),
                 "https://www.law.go.kr/",
