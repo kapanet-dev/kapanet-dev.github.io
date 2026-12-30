@@ -47,7 +47,7 @@
 
 ### 시장 데이터 { #_7 }
 
-[공시가격 3종](market-data.md#official-prices) · [시장 데이터 이용 안내](market-data.md) · [거래 자료](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) · [시장 통계](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) · [부동산원 통계](https://huggingface.co/datasets/kapanet-dev/rone-stats)
+[공시가격 3종](market-data.md#official-prices) · [시장 데이터 이용 안내](market-data.md) · [거래 자료](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) · [시장 통계](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) · [부동산원 통계](https://huggingface.co/datasets/kapanet-dev/rone-stats) · [KOSIS 월간 지수](market-data.md#indices)
 
 ### 법령·실무기준 { #law-links }
 

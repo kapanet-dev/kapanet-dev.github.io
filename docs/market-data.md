@@ -7,12 +7,34 @@
 - [시장 데이터](https://huggingface.co/datasets/kapanet-dev/kapa-market-data)
 - [시장 통계](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats)
 - [한국부동산원 R-ONE 통계](https://huggingface.co/datasets/kapanet-dev/rone-stats)
+- [KOSIS 월간 지수와 R-ONE 통계 조회](#indices)
 
 개별 매매·임대차 거래는 전국 시군구를 대상으로 수집합니다. 공개 판본마다 거래 유형별로 수록된 지역과 기간이 다를 수 있습니다. 전국 집계와 지역별 수치를 구분하고 이용할 지역과 시기가 해당 판본에 있는지 확인하세요. 범위를 확인할 수 없다면 거래가 없다고 결론 내리지 마세요. 원자료 제공기관의 이용조건과 출처를 확인하세요.
 
 데이터셋 탐색과 선택형 로컬 거래 조회 서버 `kapa-data`의 설치는 별개입니다. 서버는 별도 등록과 검증된 로컬 ACTIVE 스냅샷이 필요하며 외부 사용자에게 스냅샷 제공은 추후 예정입니다. [스킬](skills.md)의 설치 안내와 결과 해석을 확인하세요.
 
 시험 자료는 [자료와 이용 안내](resources.md)에서 원문을 확인하세요. [1차](topic-stats/1.md)·[2차](topic-stats/2.md) 통계는 영역별 문항 수와 2차 소문항 수·배점을 집계한 과거 기술통계이며 공식 분류나 미래 출제 예측이 아닙니다. 통계 페이지의 집계 단위와 회차를 함께 읽으세요.
+
+## KOSIS 월간 지수와 R-ONE 통계 조회 { #indices }
+
+두 자료 모두 원천 기관의 API 키 없이 Hugging Face에서 조회할 수 있습니다. 인용할 때는 선택한 표와 항목, 기간, 판본을 기록하세요.
+
+### KOSIS
+
+[kosis-stats](https://huggingface.co/datasets/kapanet-dev/kosis-stats)에서 아래 config를 선택하고 `train` split을 여세요. 같은 항목·분류의 `yyyymm`별 `index_value`를 비교하세요.
+
+| 전국 월간 지수(2020년 = 100) | config | 수록 월 | 행 수 |
+| --- | --- | --- | ---: |
+| 생산자물가지수 | `producer_price_index` | 202610–202611 | 1,050 |
+| 건설공사비지수 | `construction_cost_index` | 202609–202610 | 48 |
+
+두 지수의 공통 월은 2026년 10월뿐입니다. 서로 다른 지수를 이어서 9월부터 11월까지의 변동률을 계산하지 마세요. `indices.parquet`는 두 표를 담은 기존 직접 파일 조회용 호환본입니다. 두 config의 결과에 합산하면 1,098행이 중복됩니다.
+
+### 한국부동산원 R-ONE
+
+[고정 안내 카드](https://huggingface.co/datasets/kapanet-dev/rone-stats/blob/c92b865b541b855453e59cf05ac1980e598282fb/README.md)에서 표를 고르고 [데이터 판본](https://huggingface.co/datasets/kapanet-dev/rone-stats/tree/ee1f1c74a6985186dca7e5311c01915b18cbd539)의 `metadata/tables.json`에서 대상 지역·주기·기간을 확인하세요. 233표, 5,567,525행은 전체 수록량입니다.
+
+주간 아파트 매매(`sale`)와 전세(`jeonse`)는 2025년 51주부터 2026년 50주까지 52주간 **전국 집계와 서울만** 수록합니다. 전국 값을 다른 지역 값으로 쓰거나 주간 지수를 월간 지가변동률과 연결하지 마세요.
 
 ## 공시가격 { #official-prices }
 
