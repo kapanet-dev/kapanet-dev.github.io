@@ -43,7 +43,7 @@ jobs:
         env:
           SKILLS_REPO: ${{ runner.temp }}/skills
         run: python -m tools.zensical_parity --output site
-      - run: node --test tests/analytics.test.mjs tests/comments.test.mjs tests/member-login.test.mjs tests/apply.test.mjs
+      - run: node --test tests/public_deployment.test.mjs tests/analytics.test.mjs tests/comments.test.mjs tests/member-login.test.mjs tests/apply.test.mjs
       - run: python -I -B -m unittest discover -s community/admin -p test_manage_membership.py
       - name: Add AdSense and optional analytics to production Pages only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -75,3 +75,25 @@ jobs:
       - name: Deploy static documentation
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify-public:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify public SEO and advertising after deployment
+        run: |
+          for attempt in 1 2 3; do
+            if node tools/check_public_deployment.mjs; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 10
+            fi
+          done
+          exit 1
