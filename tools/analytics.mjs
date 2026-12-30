@@ -2,6 +2,8 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 
+export const publisher = 'pub-7169884833762064';
+
 export function publicRoutes(root) {
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   const urls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
@@ -54,7 +56,6 @@ export function inject(root, env) {
       env.GITHUB_REF !== "refs/heads/main" ||
       !["push", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return;
   const pages = publicRoutes(root);
-  const publisher = 'pub-7169884833762064';
   const adsense = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`;
   writeFileSync(join(root, 'ads.txt'), `google.com, ${publisher}, DIRECT, f08c47fec0942fa0\n`);
   for (const [route] of pages) {
